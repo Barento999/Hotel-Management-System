@@ -61,7 +61,7 @@ export default function Select({
         </div>
       </div>
       {error && (
-        <p className="text-xs text-alert-500 dark:text-alert-400">{error}</p>
+        <p className="text-sm text-alert-500 dark:text-alert-400">{error}</p>
       )}
     </div>
   );

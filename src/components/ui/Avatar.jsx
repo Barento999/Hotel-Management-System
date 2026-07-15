@@ -8,7 +8,7 @@ const sizeMap = {
 };
 
 const statusColors = {
-  online: 'bg-green-500',
+  online: 'bg-emerald-500',
   offline: 'bg-cream-400 dark:bg-navy-500',
   away: 'bg-amber-500',
 };
@@ -16,7 +16,7 @@ const statusColors = {
 const bgColors = [
   'bg-navy-500',
   'bg-gold-500',
-  'bg-green-500',
+  'bg-emerald-500',
   'bg-amber-500',
   'bg-alert-500',
   'bg-purple-500',

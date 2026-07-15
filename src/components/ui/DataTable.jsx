@@ -2,6 +2,14 @@ import { useState } from 'react';
 import { ArrowUp, ArrowDown, ArrowUpDown } from 'lucide-react';
 import LoadingSkeleton from './LoadingSkeleton';
 import EmptyState from './EmptyState';
+import CellErrorBoundary from './CellErrorBoundary';
+
+function toDisplay(val) {
+  if (val === null || val === undefined) return '-';
+  if (typeof val === 'string' || typeof val === 'number' || typeof val === 'boolean') return String(val);
+  if (typeof val === 'object') return val?.name || val?.full_name || val?.label || JSON.stringify(val);
+  return String(val);
+}
 
 export default function DataTable({
   columns = [],
@@ -58,7 +66,7 @@ export default function DataTable({
               <th
                 key={col.key}
                 className={`
-                  px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider
+                  px-4 py-3 text-left text-sm font-semibold uppercase tracking-wider
                   text-cream-600 dark:text-navy-300
                   ${col.sortable ? 'cursor-pointer select-none hover:text-navy-800 dark:hover:text-cream-100' : ''}
                   ${col.width || ''}
@@ -97,7 +105,9 @@ export default function DataTable({
                   key={col.key}
                   className={`px-4 py-3 text-navy-800 dark:text-cream-100 ${col.width || ''}`}
                 >
-                  {col.render ? col.render(row[col.key], row) : row[col.key]}
+                  <CellErrorBoundary key={`${row.id || rowIndex}-${col.key}`}>
+                    {col.render ? col.render(row[col.key], row) : toDisplay(row[col.key])}
+                  </CellErrorBoundary>
                 </td>
               ))}
             </tr>

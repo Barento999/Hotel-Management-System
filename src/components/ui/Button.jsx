@@ -3,7 +3,7 @@ import { Loader2 } from 'lucide-react';
 const variants = {
   primary: 'bg-gold-500 text-navy-900 hover:bg-gold-600 active:bg-gold-700 shadow-sm font-semibold',
   secondary: 'bg-navy-600 text-cream-100 hover:bg-navy-700 active:bg-navy-800 shadow-sm dark:bg-navy-500 dark:hover:bg-navy-600',
-  success: 'bg-green-500 text-white hover:bg-green-600 active:bg-green-700 shadow-sm dark:bg-green-600 dark:hover:bg-green-700',
+  success: 'bg-emerald-500 text-white hover:bg-emerald-600 active:bg-emerald-700 shadow-sm dark:bg-emerald-600 dark:hover:bg-emerald-700',
   warning: 'bg-amber-500 text-white hover:bg-amber-600 active:bg-amber-700 shadow-sm',
   danger: 'bg-alert-500 text-white hover:bg-alert-600 active:bg-alert-700 shadow-sm dark:bg-alert-500 dark:hover:bg-alert-600',
   ghost: 'text-navy-600 hover:bg-cream-200 active:bg-cream-300 dark:text-cream-300 dark:hover:bg-navy-700 dark:active:bg-navy-600',

@@ -13,7 +13,7 @@ export default function LoadingPage() {
           <div className="w-2 h-2 bg-blue-600 rounded-full animate-bounce" />
         </div>
         <p className="text-sm text-slate-400 dark:text-slate-500 font-medium">
-          Loading HotelManager...
+          Loading Grand Prestige...
         </p>
       </div>
     </div>

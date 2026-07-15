@@ -1,7 +1,7 @@
-import { NavLink, useNavigate } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext';
-import { SIDEBAR_NAV } from '../../constants';
-import { Hotel, LogOut, ChevronLeft } from 'lucide-react';
+import { NavLink, useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
+import { SIDEBAR_NAV } from "../../constants";
+import { Hotel, LogOut, ChevronLeft } from "lucide-react";
 
 export default function Sidebar({ open, onClose }) {
   const { user, logout } = useAuth();
@@ -10,11 +10,11 @@ export default function Sidebar({ open, onClose }) {
 
   const handleLogout = () => {
     logout();
-    navigate('/login');
+    navigate("/login");
   };
 
   const visibleCategories = SIDEBAR_NAV.filter((cat) =>
-    cat.items.some((item) => item.roles.includes(role))
+    cat.items.some((item) => item.roles.includes(role)),
   ).map((cat) => ({
     ...cat,
     items: cat.items.filter((item) => item.roles.includes(role)),
@@ -30,8 +30,8 @@ export default function Sidebar({ open, onClose }) {
       )}
 
       <aside
-        className={`fixed lg:static inset-y-0 left-0 z-50 w-56 bg-white dark:bg-navy-900 border-r border-cream-300 dark:border-navy-800 flex flex-col transition-transform duration-300 ease-in-out
-          ${open ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}
+        className={`fixed lg:static inset-y-0 left-0 z-50 w-75 bg-white dark:bg-navy-900 border-r border-cream-300 dark:border-navy-800 flex flex-col transition-transform duration-300 ease-in-out
+          ${open ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}`}
       >
         <div className="flex items-center justify-between px-4 h-14 border-b border-cream-200 dark:border-navy-800">
           <div className="flex items-center gap-2">
@@ -53,7 +53,7 @@ export default function Sidebar({ open, onClose }) {
         <nav className="flex-1 overflow-y-auto py-4 px-3">
           {visibleCategories.map((cat) => (
             <div key={cat.category} className="mb-5">
-              <p className="px-3 mb-1 text-[10px] font-semibold uppercase tracking-wider text-cream-600 dark:text-navy-500">
+              <p className="px-3 mb-1 text-xs font-semibold uppercase tracking-wider text-cream-600 dark:text-navy-500">
                 {cat.category}
               </p>
               <div className="space-y-0.5">
@@ -62,13 +62,13 @@ export default function Sidebar({ open, onClose }) {
                     key={item.path}
                     to={item.path}
                     onClick={onClose}
-                    end={item.path === '/'}
+                    end={item.path === "/"}
                     className={({ isActive }) =>
                       `flex items-center gap-2.5 px-3 py-2 rounded-md text-sm font-medium transition-all duration-150
                       ${
                         isActive
-                          ? 'bg-navy-50 dark:bg-navy-800 text-navy-800 dark:text-cream-100'
-                          : 'text-cream-700 dark:text-navy-300 hover:bg-navy-50 dark:hover:bg-navy-800 hover:text-navy-800 dark:hover:text-cream-100'
+                          ? "bg-navy-50 dark:bg-navy-800 text-navy-800 dark:text-cream-100"
+                          : "text-cream-700 dark:text-navy-300 hover:bg-navy-50 dark:hover:bg-navy-800 hover:text-navy-800 dark:hover:text-cream-100"
                       }`
                     }
                   >
@@ -85,15 +85,15 @@ export default function Sidebar({ open, onClose }) {
           <div className="flex items-center gap-2.5 mb-2 px-1">
             <div className="w-8 h-8 rounded-full bg-cream-200 dark:bg-navy-800 flex items-center justify-center flex-shrink-0">
               <span className="text-xs font-semibold text-navy-700 dark:text-cream-300">
-                {user?.full_name?.charAt(0) || 'U'}
+                {user?.full_name?.charAt(0) || "U"}
               </span>
             </div>
             <div className="flex-1 min-w-0">
               <p className="truncate text-sm font-medium text-navy-800 dark:text-cream-100">
-                {user?.full_name || 'User'}
+                {user?.full_name || "User"}
               </p>
-              <p className="text-[11px] text-cream-600 dark:text-navy-400 capitalize truncate">
-                {user?.role?.replace(/_/g, ' ').toLowerCase()}
+              <p className="text-xs text-cream-600 dark:text-navy-400 capitalize truncate">
+                {user?.role?.replace(/_/g, " ").toLowerCase()}
               </p>
             </div>
           </div>

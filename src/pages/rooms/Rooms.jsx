@@ -143,8 +143,11 @@ export default function Rooms() {
     return floors.map((f) => ({ value: String(f), label: `Floor ${f}` }));
   }, [rooms]);
 
+  const str = (val) => typeof val === 'object' ? (val?.name || val?.full_name || val?.room_number || '') : String(val || '');
+
   const uniqueTypes = useMemo(() => {
-    const types = [...new Set(rooms.map((r) => r.room_type || r.room_type_name).filter(Boolean))].sort();
+    const raw = rooms.map((r) => str(r.room_type || r.room_type_name)).filter(Boolean);
+    const types = [...new Set(raw)].sort();
     return types.map((t) => ({ value: t, label: t.charAt(0).toUpperCase() + t.slice(1) }));
   }, [rooms]);
 
@@ -257,31 +260,38 @@ export default function Rooms() {
 
   const formatPrice = (val) => `$${parseFloat(val || 0).toFixed(2)}`;
 
-  const roomTypeLabel = (room) => room.room_type || room.room_type_name || '-';
+  const roomTypeLabel = (room) => str(room.room_type || room.room_type_name || '-');
 
   const tableColumns = [
     {
       key: 'room_number',
       label: 'Room #',
       sortable: true,
-      render: (val, row) => (
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center">
-            <BedDouble size={16} className="text-blue-600 dark:text-blue-400" />
+      render: (val, row) => {
+        const num = typeof val === 'object' ? '' : val;
+        return (
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center">
+              <BedDouble size={16} className="text-blue-600 dark:text-blue-400" />
+            </div>
+            <span className="font-semibold">{num || '-'}</span>
           </div>
-          <span className="font-semibold">{val}</span>
-        </div>
-      ),
+        );
+      },
     },
     { key: 'room_type', label: 'Type', sortable: true, render: (val, row) => <Badge variant="info" size="sm">{roomTypeLabel(row)}</Badge> },
-    { key: 'floor', label: 'Floor', sortable: true },
-    { key: 'price_per_night', label: 'Price/Night', sortable: true, render: (val) => <span className="font-medium">{formatPrice(val)}</span> },
-    { key: 'capacity', label: 'Capacity', sortable: true, render: (val) => <span>{val} guests</span> },
+    { key: 'floor', label: 'Floor', sortable: true, render: (val) => <span>{typeof val === 'object' ? '-' : val}</span> },
+    { key: 'price_per_night', label: 'Price/Night', sortable: true, render: (val) => <span className="font-medium">{typeof val === 'object' ? '-' : formatPrice(val)}</span> },
+    { key: 'capacity', label: 'Capacity', sortable: true, render: (val) => <span>{typeof val === 'object' ? '-' : `${val} guests`}</span> },
     {
       key: 'status',
       label: 'Status',
       sortable: true,
-      render: (val) => <Badge variant={statusBadge[val] || 'default'} dot>{val?.charAt(0).toUpperCase() + val?.slice(1)}</Badge>,
+      render: (val) => {
+        const status = str(val);
+        const display = status ? status.charAt(0).toUpperCase() + status.slice(1) : '-';
+        return <Badge variant={statusBadge[status] || 'default'} dot>{display}</Badge>;
+      },
     },
     {
       key: 'actions',
@@ -304,7 +314,7 @@ export default function Rooms() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-navy-800 dark:text-cream-100">Rooms</h1>
-          <p className="text-navy-500 dark:text-navy-400 text-sm mt-1">Manage hotel rooms, availability, and pricing</p>
+          <p className="text-sm text-cream-600 dark:text-navy-400 mt-1">Manage hotel rooms, availability, and pricing</p>
         </div>
         <Button leftIcon={Plus} onClick={openAdd}>
           Add Room
@@ -412,39 +422,39 @@ export default function Rooms() {
                       <BedDouble size={20} className="text-blue-600 dark:text-blue-400" />
                     </div>
                     <div>
-                      <h3 className="font-bold text-lg text-navy-800 dark:text-cream-100">{room.room_number}</h3>
+                      <h3 className="font-bold text-lg text-navy-800 dark:text-cream-100">{str(room.room_number)}</h3>
                       <Badge variant="info" size="sm">{roomTypeLabel(room)}</Badge>
                     </div>
                   </div>
                   <Badge variant={statusBadge[room.status] || 'default'} dot size="sm">
-                    {room.status?.charAt(0).toUpperCase() + room.status?.slice(1)}
+                    {str(room.status).charAt(0).toUpperCase() + str(room.status).slice(1) || '-'}
                   </Badge>
                 </div>
 
                 <div className="flex-1 space-y-2.5 text-sm mb-4">
                   <div className="flex items-center gap-2 text-navy-600 dark:text-navy-400">
                     <Building2 size={14} />
-                    <span>Floor {room.floor}</span>
+                    <span>Floor {str(room.floor)}</span>
                   </div>
                   <div className="flex items-center gap-2 text-navy-600 dark:text-navy-400">
                     <DollarSign size={14} />
-                    <span className="font-semibold text-navy-800 dark:text-cream-100">{formatPrice(room.price_per_night)}</span>
+                    <span className="font-semibold text-navy-800 dark:text-cream-100">{formatPrice(str(room.price_per_night))}</span>
                     <span className="text-navy-400">/ night</span>
                   </div>
                   <div className="flex items-center gap-2 text-navy-600 dark:text-navy-400">
                     <Users size={14} />
-                    <span>{room.capacity} guest{room.capacity !== 1 ? 's' : ''}</span>
+                    <span>{str(room.capacity) || '0'} guest{str(room.capacity) !== '1' ? 's' : ''}</span>
                   </div>
                   {room.room_size && (
                     <div className="flex items-center gap-2 text-navy-600 dark:text-navy-400">
                       <Ruler size={14} />
-                      <span>{room.room_size} sq ft</span>
+                      <span>{str(room.room_size)} sq ft</span>
                     </div>
                   )}
                   {room.bed_type && (
                     <div className="flex items-center gap-2 text-navy-600 dark:text-navy-400">
                       <Hash size={14} />
-                      <span className="capitalize">{room.bed_type} bed</span>
+                      <span className="capitalize">{str(room.bed_type)} bed</span>
                     </div>
                   )}
                 </div>

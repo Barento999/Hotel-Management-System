@@ -57,7 +57,7 @@ export default function Login() {
               <Hotel className="w-8 h-8 text-gold-600 dark:text-gold-400" />
             </div>
             <h1 className="text-2xl font-bold text-navy-800 dark:text-cream-100">
-              HotelManager
+              Grand Prestige
             </h1>
             <p className="text-cream-600 dark:text-navy-300 text-sm mt-1">
               Sign in to your account

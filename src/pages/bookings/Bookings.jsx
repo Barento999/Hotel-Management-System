@@ -303,67 +303,75 @@ export default function Bookings() {
       key: 'booking_number',
       label: 'Booking #',
       sortable: true,
-      render: (val, row) => (
-        <span className="font-semibold text-blue-600 dark:text-blue-400">
-          {val || `BK-${String(row.id).padStart(4, '0')}`}
-        </span>
-      ),
+      render: (val, row) => {
+        const num = typeof val === 'object' ? '' : (val || `BK-${String(row.id).padStart(4, '0')}`);
+        return <span className="font-semibold text-blue-600 dark:text-blue-400">{num}</span>;
+      },
     },
     {
       key: 'guest_name',
       label: 'Guest',
       sortable: true,
-      render: (val, row) => (
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center">
-            <User size={14} className="text-blue-600 dark:text-blue-400" />
+      render: (val, row) => {
+        const name = typeof val === 'object' ? (val?.name || val?.full_name || '') : (val || row.customer?.full_name || '');
+        return (
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center">
+              <User size={14} className="text-blue-600 dark:text-blue-400" />
+            </div>
+            <span className="font-medium">{name || '-'}</span>
           </div>
-          <span className="font-medium">{val || row.customer?.full_name || '-'}</span>
-        </div>
-      ),
+        );
+      },
     },
     {
       key: 'room_number',
       label: 'Room',
       sortable: true,
-      render: (val, row) => (
-        <div>
-          <span className="font-medium">{val || row.room?.room_number || '-'}</span>
-          <span className="text-navy-400 dark:text-navy-500 ml-1 text-xs">
-            ({row.room_type || row.room?.room_type || ''})
-          </span>
-        </div>
-      ),
+      render: (val, row) => {
+        const roomNum = typeof val === 'object' ? (val?.room_number || '') : (val || row.room?.room_number || '');
+        return (
+          <div>
+            <span className="font-medium">{roomNum || '-'}</span>
+            <span className="text-navy-400 dark:text-navy-500 ml-1 text-xs">
+              ({row.room_type || row.room?.room_type || ''})
+            </span>
+          </div>
+        );
+      },
     },
     {
       key: 'check_in_date',
       label: 'Check-in',
       sortable: true,
-      render: (val) => formatDate(val),
+      render: (val) => (typeof val === 'object' ? '-' : formatDate(val)),
     },
     {
       key: 'check_out_date',
       label: 'Check-out',
       sortable: true,
-      render: (val) => formatDate(val),
+      render: (val) => (typeof val === 'object' ? '-' : formatDate(val)),
     },
     {
       key: 'total_amount',
       label: 'Amount',
       sortable: true,
       render: (val) => (
-        <span className="font-semibold">{formatCurrency(val)}</span>
+        <span className="font-semibold">{typeof val === 'object' ? '-' : formatCurrency(val)}</span>
       ),
     },
     {
       key: 'status',
       label: 'Status',
       sortable: true,
-      render: (val) => (
-        <Badge variant={STATUS_BADGE[val] || 'default'} dot>
-          {formatStatusLabel(val)}
-        </Badge>
-      ),
+      render: (val) => {
+        const status = typeof val === 'object' ? '' : val;
+        return (
+          <Badge variant={STATUS_BADGE[status] || 'default'} dot>
+            {formatStatusLabel(status)}
+          </Badge>
+        );
+      },
     },
     {
       key: 'actions',
@@ -399,7 +407,7 @@ export default function Bookings() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-navy-800 dark:text-cream-100">Bookings</h1>
-          <p className="text-navy-500 dark:text-navy-400 text-sm mt-1">Manage reservations and check-ins</p>
+          <p className="text-sm text-cream-600 dark:text-navy-400 mt-1">Manage reservations and check-ins</p>
         </div>
         <Button leftIcon={Plus} onClick={openNewBooking}>
           New Booking

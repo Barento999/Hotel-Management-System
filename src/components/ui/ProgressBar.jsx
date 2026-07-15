@@ -1,6 +1,6 @@
 const colorMap = {
   blue: 'bg-navy-600 dark:bg-navy-500',
-  emerald: 'bg-green-500 dark:bg-green-400',
+  emerald: 'bg-emerald-500 dark:bg-emerald-400',
   amber: 'bg-amber-500 dark:bg-amber-400',
   red: 'bg-alert-500 dark:bg-alert-400',
   purple: 'bg-purple-500 dark:bg-purple-400',
@@ -9,7 +9,7 @@ const colorMap = {
 
 const bgColorMap = {
   blue: 'bg-blue-100 dark:bg-navy-900/30',
-  emerald: 'bg-green-100 dark:bg-green-900/30',
+  emerald: 'bg-emerald-100 dark:bg-emerald-900/30',
   amber: 'bg-amber-100 dark:bg-amber-900/30',
   red: 'bg-alert-100 dark:bg-alert-900/30',
   purple: 'bg-purple-100 dark:bg-purple-900/30',

@@ -11,14 +11,14 @@ const icons = {
 };
 
 const styles = {
-  success: 'bg-green-50 border-green-200 text-green-700 dark:bg-green-900/30 dark:border-green-800 dark:text-green-400',
+  success: 'bg-emerald-50 border-emerald-200 text-emerald-700 dark:bg-emerald-900/30 dark:border-emerald-800 dark:text-emerald-400',
   error: 'bg-alert-50 border-alert-200 text-alert-700 dark:bg-alert-900/30 dark:border-alert-800 dark:text-alert-400',
   warning: 'bg-amber-50 border-amber-200 text-amber-700 dark:bg-amber-900/30 dark:border-amber-800 dark:text-amber-400',
   info: 'bg-blue-50 border-blue-200 text-blue-700 dark:bg-blue-900/30 dark:border-blue-800 dark:text-blue-400',
 };
 
 const iconColors = {
-  success: 'text-green-500 dark:text-green-400',
+  success: 'text-emerald-500 dark:text-emerald-400',
   error: 'text-alert-500 dark:text-alert-400',
   warning: 'text-amber-500 dark:text-amber-400',
   info: 'text-blue-500 dark:text-blue-400',
