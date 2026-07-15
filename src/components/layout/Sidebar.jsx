@@ -30,10 +30,10 @@ export default function Sidebar({ open, onClose }) {
       )}
 
       <aside
-        className={`fixed lg:static inset-y-0 left-0 z-50 w-75 bg-white dark:bg-navy-800 border-r border-cream-300 dark:border-navy-800 flex flex-col transition-transform duration-300 ease-in-out
+        className={`fixed lg:static inset-y-0 left-0 z-50 w-75 bg-white dark:bg-navy-800 border-r border-cream-300 dark:border-navy-700 flex flex-col transition-transform duration-300 ease-in-out
           ${open ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}`}
       >
-        <div className="flex items-center justify-between px-4 h-14 border-b border-cream-200 dark:border-navy-800">
+        <div className="flex items-center justify-between px-4 h-14 border-b border-cream-200 dark:border-navy-700">
           <div className="flex items-center gap-2">
             <div className="w-7 h-7 bg-gold-500 rounded-md flex items-center justify-center">
               <Hotel className="w-4 h-4 text-navy-900" />
@@ -54,6 +54,7 @@ export default function Sidebar({ open, onClose }) {
           {visibleCategories.map((cat) => (
             <div key={cat.category} className="mb-5">
               <p className="px-3 mb-1 text-xs font-semibold uppercase tracking-wider text-cream-600 dark:text-navy-500">
+
                 {cat.category}
               </p>
               <div className="space-y-0.5">
@@ -74,8 +75,14 @@ export default function Sidebar({ open, onClose }) {
                   >
                     {({ isActive }) => (
                       <>
-                        <item.icon className={`w-4 h-4 flex-shrink-0 ${isActive ? 'text-gold-500' : 'text-cream-500 dark:text-navy-500'}`} />
-                        <span>{item.label}</span>
+                        <item.icon
+                          className={`w-4 h-4 flex-shrink-0 ${isActive ? "text-gold-500" : "text-cream-500 dark:text-navy-500"}`}
+                        />
+                        <span
+                          className={`${isActive ? "text-navy-1000 dark:text-cream-100" : "text-cream-700 dark:text-navy-300"}`}
+                        >
+                          {item.label}
+                        </span>
                       </>
                     )}
                   </NavLink>
