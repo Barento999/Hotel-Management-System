@@ -1,0 +1,115 @@
+import { useState } from 'react';
+import Input from '../components/ui/Input';
+import Select from '../components/ui/Select';
+import Button from '../components/ui/Button';
+import { PAYMENT_METHODS } from '../constants/index';
+
+const defaultValues = {
+  bookingId: '',
+  amount: '',
+  paymentMethod: '',
+  reference: '',
+  notes: '',
+};
+
+export default function PaymentForm({ bookings = [], onSubmit, onCancel, loading = false }) {
+  const [formData, setFormData] = useState(defaultValues);
+  const [errors, setErrors] = useState({});
+
+  const bookingOptions = bookings.map((b) => ({
+    value: b.id,
+    label: `${b.guestName || b.customerName || 'Guest'} — ${b.roomNumber || b.room?.roomNumber || ''}`,
+  }));
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (errors[name]) {
+      setErrors((prev) => ({ ...prev, [name]: '' }));
+    }
+  };
+
+  const validate = () => {
+    const newErrors = {};
+    if (!formData.bookingId) newErrors.bookingId = 'Booking is required';
+    if (!formData.amount || parseFloat(formData.amount) <= 0) newErrors.amount = 'Valid amount is required';
+    if (!formData.paymentMethod) newErrors.paymentMethod = 'Payment method is required';
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (validate()) {
+      onSubmit({
+        ...formData,
+        amount: parseFloat(formData.amount),
+      });
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <Select
+          label="Booking"
+          name="bookingId"
+          value={formData.bookingId}
+          onChange={handleChange}
+          options={bookingOptions}
+          placeholder="Select booking"
+          required
+          error={errors.bookingId}
+        />
+        <Input
+          label="Amount"
+          name="amount"
+          type="number"
+          min="0"
+          step="0.01"
+          value={formData.amount}
+          onChange={handleChange}
+          placeholder="0.00"
+          required
+          error={errors.amount}
+        />
+        <Select
+          label="Payment Method"
+          name="paymentMethod"
+          value={formData.paymentMethod}
+          onChange={handleChange}
+          options={PAYMENT_METHODS}
+          placeholder="Select method"
+          required
+          error={errors.paymentMethod}
+        />
+        <Input
+          label="Reference"
+          name="reference"
+          value={formData.reference}
+          onChange={handleChange}
+          placeholder="Transaction reference"
+        />
+      </div>
+      <div className="flex flex-col gap-1.5">
+        <label className="text-sm font-medium text-slate-700 dark:text-slate-300">Notes</label>
+        <textarea
+          name="notes"
+          value={formData.notes}
+          onChange={handleChange}
+          placeholder="Additional notes"
+          rows={3}
+          className="w-full px-3 py-2 text-sm rounded-lg border transition-all duration-200 bg-white text-slate-900 placeholder-slate-400 border-slate-300 hover:border-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:bg-slate-800 dark:text-slate-100 dark:placeholder-slate-500 dark:border-slate-600 dark:hover:border-slate-500 dark:focus:border-blue-400 dark:focus:ring-blue-400/20"
+        />
+      </div>
+      <div className="flex items-center justify-end gap-3 pt-2">
+        <Button variant="ghost" onClick={onCancel} disabled={loading}>
+          Cancel
+        </Button>
+        <Button type="submit" loading={loading}>
+          Record Payment
+        </Button>
+      </div>
+    </form>
+  );
+}

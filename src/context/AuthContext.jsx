@@ -1,41 +1,115 @@
-import { createContext, useContext, useState, useEffect } from 'react';
-import api from '../api/axios';
+import { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import api from '../utils/api';
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [token, setToken] = useState(localStorage.getItem('token'));
+  const [loading, setLoading] = useState(true);
+
+  const loadUser = useCallback(async () => {
+    const storedToken = localStorage.getItem('token');
+    const storedUser = localStorage.getItem('user');
+
+    if (storedToken && storedUser) {
+      try {
+        setToken(storedToken);
+        setUser(JSON.parse(storedUser));
+        const res = await api.get('/auth/profile');
+        const profileData = res.data;
+        setUser(profileData);
+        localStorage.setItem('user', JSON.stringify(profileData));
+      } catch {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        setToken(null);
+        setUser(null);
+      }
+    }
+    setLoading(false);
+  }, []);
 
   useEffect(() => {
-    if (token) {
-      api.get('/auth/profile')
-        .then((res) => setUser(res.data))
-        .catch(() => { localStorage.removeItem('token'); setToken(null); });
-    }
-  }, [token]);
+    loadUser();
+  }, [loadUser]);
 
   const login = async (email, password) => {
     const res = await api.post('/auth/login', { email, password });
-    localStorage.setItem('token', res.data.token);
-    localStorage.setItem('user', JSON.stringify(res.data.user));
-    setToken(res.data.token);
-    setUser(res.data.user);
-    return res.data;
+    const payload = res.data;
+    const newToken = payload.accessToken;
+    const userData = payload.user;
+    localStorage.setItem('token', newToken);
+    localStorage.setItem('user', JSON.stringify(userData));
+    setToken(newToken);
+    setUser(userData);
+    return payload;
   };
 
-  const logout = () => {
+  const register = async (data) => {
+    const res = await api.post('/auth/register', data);
+    const payload = res.data;
+    const newToken = payload.accessToken;
+    const userData = payload.user;
+    if (newToken) {
+      localStorage.setItem('token', newToken);
+      localStorage.setItem('user', JSON.stringify(userData));
+      setToken(newToken);
+      setUser(userData);
+    }
+    return payload;
+  };
+
+  const logout = async () => {
+    try {
+      await api.post('/auth/logout');
+    } catch {
+      // silently proceed
+    }
     localStorage.removeItem('token');
     localStorage.removeItem('user');
     setToken(null);
     setUser(null);
   };
 
+  const updateProfile = async (data) => {
+    const res = await api.put('/auth/profile', data);
+    const updated = res.data;
+    setUser(updated);
+    localStorage.setItem('user', JSON.stringify(updated));
+    return updated;
+  };
+
+  const changePassword = async (data) => {
+    const res = await api.put('/auth/change-password', data);
+    return res.data;
+  };
+
+  const isAuthenticated = !!token && !!user;
+
   return (
-    <AuthContext.Provider value={{ user, token, login, logout }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        token,
+        loading,
+        isAuthenticated,
+        login,
+        register,
+        logout,
+        updateProfile,
+        changePassword,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );
 }
 
-export const useAuth = () => useContext(AuthContext);
+export function useAuth() {
+  const context = useContext(AuthContext);
+  if (!context) {
+    throw new Error('useAuth must be used within an AuthProvider');
+  }
+  return context;
+}

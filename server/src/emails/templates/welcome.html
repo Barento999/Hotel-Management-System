@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome to Hotel Management</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f3f4f6;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f3f4f6;padding:40px 0;">
+    <tr>
+      <td align="center">
+        <table width="600" cellpadding="0" cellspacing="0" style="background-color:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 4px 6px rgba(0,0,0,0.05);">
+
+          <!-- Header -->
+          <tr>
+            <td style="background-color:#2563eb;padding:32px 40px;text-align:center;">
+              <div style="font-size:28px;font-weight:700;color:#ffffff;letter-spacing:-0.5px;">&#127976; Hotel Management</div>
+              <div style="font-size:14px;color:#bfdbfe;margin-top:4px;">Welcome Aboard</div>
+            </td>
+          </tr>
+
+          <!-- Body -->
+          <tr>
+            <td style="padding:40px;">
+              <h2 style="margin:0 0 16px;font-size:22px;color:#111827;">Welcome, {{name}}!</h2>
+              <p style="margin:0 0 24px;font-size:15px;color:#4b5563;line-height:1.6;">
+                We're excited to have you on board. Your account has been created successfully and you're ready to start managing your hotel operations.
+              </p>
+              <p style="margin:0 0 32px;font-size:15px;color:#4b5563;line-height:1.6;">
+                Click the button below to log in and get started:
+              </p>
+
+              <!-- CTA Button -->
+              <table cellpadding="0" cellspacing="0" style="margin:0 auto;">
+                <tr>
+                  <td style="background-color:#2563eb;border-radius:8px;">
+                    <a href="{{loginUrl}}" style="display:inline-block;padding:14px 32px;font-size:15px;font-weight:600;color:#ffffff;text-decoration:none;">
+                      Log In to Your Account
+                    </a>
+                  </td>
+                </tr>
+              </table>
+
+              <p style="margin:32px 0 0;font-size:13px;color:#9ca3af;text-align:center;">
+                If the button doesn't work, copy and paste this link into your browser:<br />
+                <a href="{{loginUrl}}" style="color:#2563eb;text-decoration:underline;">{{loginUrl}}</a>
+              </p>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="background-color:#f9fafb;padding:24px 40px;border-top:1px solid #e5e7eb;">
+              <p style="margin:0;font-size:12px;color:#9ca3af;text-align:center;">
+                &copy; 2025 Hotel Management System. All rights reserved.<br />
+                If you did not create this account, please ignore this email.
+              </p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
