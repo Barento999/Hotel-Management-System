@@ -135,15 +135,15 @@
 
 .dark {
   --color-bg: #0A1220;
-  --color-surface: #0D1520;
+  --color-surface: #0A1220;
   --color-surface-hover: #152035;
   --color-border: #1E2D42;
   --color-text-primary: #D4C49A;
   --color-text-secondary: #4E6A9A;
   --color-text-muted: #3A4F6A;
 
-  --color-navy-900: #0A1220;
-  --color-navy-800: #0D1520;
+  --color-navy-900: #0D1520;
+  --color-navy-800: #0A1220;
   --color-navy-700: #1E2D42;
   --color-navy-600: #1A2638;
   --color-navy-500: #3A4F6A;

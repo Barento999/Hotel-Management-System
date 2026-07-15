@@ -30,7 +30,7 @@ export default function Sidebar({ open, onClose }) {
       )}
 
       <aside
-        className={`fixed lg:static inset-y-0 left-0 z-50 w-75 bg-white dark:bg-navy-900 border-r border-cream-300 dark:border-navy-800 flex flex-col transition-transform duration-300 ease-in-out
+        className={`fixed lg:static inset-y-0 left-0 z-50 w-75 bg-white dark:bg-navy-800 border-r border-cream-300 dark:border-navy-800 flex flex-col transition-transform duration-300 ease-in-out
           ${open ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}`}
       >
         <div className="flex items-center justify-between px-4 h-14 border-b border-cream-200 dark:border-navy-800">
