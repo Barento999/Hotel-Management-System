@@ -157,16 +157,16 @@ export default function Suppliers() {
             </div>
             {detailLoading ? (
               <div className="py-4 text-center text-sm text-slate-500">Loading details...</div>
-            ) : detailData?.items?.length > 0 ? (
+            ) : (detailData?.items || []).length > 0 ? (
               <div className="pt-3 border-t border-slate-200 dark:border-slate-700">
                 <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100 mb-2">Supplied Items</h4>
-                <div className="space-y-2">{detailData.items.map((item, idx) => <div key={idx} className="flex items-center justify-between p-2 rounded-lg bg-slate-50 dark:bg-slate-800/50"><span className="text-sm font-medium text-slate-900 dark:text-slate-100">{item.name}</span><Badge variant="info" size="sm">{item.quantity || 0} units</Badge></div>)}</div>
+                <div className="space-y-2">{(detailData.items || []).map((item, idx) => <div key={idx} className="flex items-center justify-between p-2 rounded-lg bg-slate-50 dark:bg-slate-800/50"><span className="text-sm font-medium text-slate-900 dark:text-slate-100">{item.name}</span><Badge variant="info" size="sm">{item.quantity || 0} units</Badge></div>)}</div>
               </div>
             ) : <div className="pt-3 border-t border-slate-200 dark:border-slate-700"><h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100 mb-2">Supplied Items</h4><p className="text-sm text-slate-500 dark:text-slate-400">No items recorded</p></div>}
-            {detailData?.purchase_history?.length > 0 && (
+            {(detailData?.purchase_history || []).length > 0 && (
               <div className="pt-3 border-t border-slate-200 dark:border-slate-700">
                 <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100 mb-2">Purchase History</h4>
-                <div className="space-y-2">{detailData.purchase_history.map((p, idx) => <div key={idx} className="flex items-center justify-between p-2 rounded-lg bg-slate-50 dark:bg-slate-800/50"><div><p className="text-sm font-medium text-slate-900 dark:text-slate-100">{p.reference || 'N/A'}</p><p className="text-xs text-slate-500 dark:text-slate-400">{formatDate(p.date)}</p></div><span className="text-sm font-medium text-slate-900 dark:text-slate-100">{formatCurrency(p.amount)}</span></div>)}</div>
+                <div className="space-y-2">{(detailData.purchase_history || []).map((p, idx) => <div key={idx} className="flex items-center justify-between p-2 rounded-lg bg-slate-50 dark:bg-slate-800/50"><div><p className="text-sm font-medium text-slate-900 dark:text-slate-100">{p.reference || 'N/A'}</p><p className="text-xs text-slate-500 dark:text-slate-400">{formatDate(p.date)}</p></div><span className="text-sm font-medium text-slate-900 dark:text-slate-100">{formatCurrency(p.amount)}</span></div>)}</div>
               </div>
             )}
           </div>

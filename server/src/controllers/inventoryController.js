@@ -20,6 +20,15 @@ export async function createCategory(req, res) {
   }
 }
 
+export async function updateCategory(req, res) {
+  try {
+    const category = await inventoryService.updateCategory(req.params.id, req.body);
+    return success(res, category, 'Category updated');
+  } catch (err) {
+    return error(res, err.message, err.statusCode || 400);
+  }
+}
+
 export async function getItems(req, res) {
   try {
     const { page, limit, skip, sortBy, sortOrder } = parsePagination(req.query);
@@ -76,4 +85,19 @@ export async function getLowStock(req, res) {
   }
 }
 
-export default { getCategories, createCategory, getItems, createItem, updateItem, recordTransaction, getLowStock };
+export async function getTransactions(req, res) {
+  try {
+    const { page, limit, skip } = parsePagination(req.query);
+    const filters = {
+      type: req.query.type,
+      itemId: req.query.itemId,
+      search: req.query.search,
+    };
+    const result = await inventoryService.getTransactions(filters, { page, limit, skip });
+    return paginated(res, result.transactions, result.pagination.total, page, limit);
+  } catch (err) {
+    return error(res, err.message, err.statusCode || 500);
+  }
+}
+
+export default { getCategories, createCategory, updateCategory, getItems, createItem, updateItem, recordTransaction, getLowStock, getTransactions };

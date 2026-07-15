@@ -1,27 +1,40 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import api from '../../utils/api';
-import { ArrowLeft, BedDouble, Wifi, Car, Coffee, Bath, Users, CalendarCheck } from 'lucide-react';
+import { formatCurrency } from '../../utils/helpers';
+import { ArrowLeft, BedDouble, Users, CalendarCheck } from 'lucide-react';
 import LoadingSpinner from '../../components/LoadingSpinner';
 
 const STATUS_COLORS = {
-  AVAILABLE: 'bg-emerald-100 text-emerald-700',
-  OCCUPIED: 'bg-red-100 text-red-700',
-  MAINTENANCE: 'bg-amber-100 text-amber-700',
-  RESERVED: 'bg-blue-100 text-blue-700',
-  CLEANING: 'bg-purple-100 text-purple-700',
+  AVAILABLE: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400',
+  OCCUPIED: 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400',
+  MAINTENANCE: 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400',
+  RESERVED: 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400',
+  CLEANING: 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400',
 };
 
 export default function RoomDetail() {
   const { id } = useParams();
   const [room, setRoom] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
-    api.get(`/rooms/${id}`).then((r) => { setRoom(r.data.room || r.data); setLoading(false); }).catch(() => setLoading(false));
+    const fetchRoom = async () => {
+      try {
+        const res = await api.get(`/rooms/${id}`);
+        setRoom(res.data?.room || res.data);
+      } catch {
+        setError('Failed to load room details');
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchRoom();
   }, [id]);
 
   if (loading) return <LoadingSpinner className="mt-20" />;
+  if (error) return <div className="text-center py-20 text-red-500">{error}</div>;
   if (!room) return <div className="text-center py-20 text-slate-500">Room not found</div>;
 
   return (
@@ -36,8 +49,8 @@ export default function RoomDetail() {
             <h1 className="text-2xl font-bold text-slate-800 dark:text-white">Room {room.room_number}</h1>
             <p className="text-sm text-slate-500 dark:text-slate-400">{room.room_type?.name || room.type || 'Standard'}</p>
           </div>
-          <span className={`px-3 py-1 rounded-full text-xs font-medium ${STATUS_COLORS[room.status] || 'bg-gray-100 text-gray-700'}`}>
-            {room.status}
+          <span className={`px-3 py-1 rounded-full text-xs font-medium ${STATUS_COLORS[room.status] || 'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-400'}`}>
+            {room.status?.replace(/_/g, ' ')}
           </span>
         </div>
 
@@ -45,7 +58,7 @@ export default function RoomDetail() {
           {[
             { icon: BedDouble, label: 'Floor', value: room.floor || 'N/A' },
             { icon: Users, label: 'Capacity', value: `${room.capacity || 2} guests` },
-            { icon: BedDouble, label: 'Price', value: `$${room.price_per_night || room.rate || 0}/night` },
+            { icon: BedDouble, label: 'Price', value: `${formatCurrency(room.price_per_night || room.rate || 0)}/night` },
             { icon: CalendarCheck, label: 'Type', value: room.room_type?.name || room.type || 'Standard' },
           ].map((item) => (
             <div key={item.label} className="bg-slate-50 dark:bg-slate-800 rounded-lg p-4">

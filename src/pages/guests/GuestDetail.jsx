@@ -92,7 +92,7 @@ export default function GuestDetail() {
       const res = await customerService.getBookings(id);
       setBookings(Array.isArray(res.data) ? res.data : res.data?.bookings || []);
     } catch {
-      /* silent */
+      toast.error('Failed to load bookings');
     }
   }, [id]);
 

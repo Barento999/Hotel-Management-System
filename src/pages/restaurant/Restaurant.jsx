@@ -42,6 +42,7 @@ export default function Restaurant() {
   const [showCatModal, setShowCatModal] = useState(false);
   const [editingCat, setEditingCat] = useState(null);
   const [catForm, setCatForm] = useState(emptyCategory);
+  const [catFormErrors, setCatFormErrors] = useState({});
   const [catSubmitting, setCatSubmitting] = useState(false);
 
   const [orders, setOrders] = useState([]);
@@ -140,12 +141,12 @@ export default function Restaurant() {
     } catch { toast.error('Failed to update availability'); }
   };
 
-  const openAddCat = () => { setEditingCat(null); setCatForm(emptyCategory); setShowCatModal(true); };
-  const openEditCat = (cat) => { setEditingCat(cat.id); setCatForm({ name: cat.name || '', description: cat.description || '' }); setShowCatModal(true); };
+  const openAddCat = () => { setEditingCat(null); setCatForm(emptyCategory); setCatFormErrors({}); setShowCatModal(true); };
+  const openEditCat = (cat) => { setEditingCat(cat.id); setCatForm({ name: cat.name || '', description: cat.description || '' }); setCatFormErrors({}); setShowCatModal(true); };
 
   const handleCatSubmit = async (e) => {
     e.preventDefault();
-    if (!catForm.name.trim()) return;
+    if (!catForm.name.trim()) { setCatFormErrors({ name: 'Name is required' }); return; }
     setCatSubmitting(true);
     try {
       const payload = { name: catForm.name.trim(), description: catForm.description.trim() };
@@ -388,7 +389,7 @@ export default function Restaurant() {
 
       <Modal isOpen={showCatModal} onClose={() => setShowCatModal(false)} title={editingCat ? 'Edit Category' : 'Add Category'} size="sm" footer={<><Button variant="ghost" onClick={() => setShowCatModal(false)}>Cancel</Button><Button onClick={handleCatSubmit} loading={catSubmitting}>{editingCat ? 'Update' : 'Create'}</Button></>}>
         <form onSubmit={handleCatSubmit} className="space-y-4">
-          <Input label="Name" value={catForm.name} onChange={(e) => setCatForm({ ...catForm, name: e.target.value })} required />
+          <Input label="Name" value={catForm.name} onChange={(e) => setCatForm({ ...catForm, name: e.target.value })} required error={catFormErrors.name} />
           <div className="flex flex-col gap-1.5">
             <label className="text-sm font-medium text-slate-700 dark:text-slate-300">Description</label>
             <textarea value={catForm.description} onChange={(e) => setCatForm({ ...catForm, description: e.target.value })} rows={3} className="w-full px-3 py-2 text-sm rounded-lg border transition-all duration-200 bg-white text-slate-900 placeholder-slate-400 border-slate-300 hover:border-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:bg-slate-800 dark:text-slate-100 dark:placeholder-slate-500 dark:border-slate-600 dark:hover:border-slate-500 dark:focus:border-blue-400 dark:focus:ring-blue-400/20" />

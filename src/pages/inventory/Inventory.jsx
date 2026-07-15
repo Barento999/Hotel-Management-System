@@ -57,18 +57,22 @@ export default function Inventory() {
   const fetchAll = useCallback(async () => {
     setLoading(true);
     try {
-      const [itemsRes, catsRes, lowStockRes] = await Promise.allSettled([
+      const [itemsRes, catsRes, lowStockRes, txRes] = await Promise.allSettled([
         inventoryService.getItems(),
         inventoryService.getCategories(),
         inventoryService.getLowStock(),
+        inventoryService.getTransactions(),
       ]);
       if (itemsRes.status === 'fulfilled') {
         const data = Array.isArray(itemsRes.value.data) ? itemsRes.value.data : itemsRes.value.data?.items || [];
         setItems(data);
-        setTransactions(data);
       }
       if (catsRes.status === 'fulfilled') setCategories(Array.isArray(catsRes.value.data) ? catsRes.value.data : catsRes.value.data?.categories || []);
       if (lowStockRes.status === 'fulfilled') setLowStockItems(Array.isArray(lowStockRes.value.data) ? lowStockRes.value.data : lowStockRes.value.data?.items || []);
+      if (txRes.status === 'fulfilled') {
+        const txData = Array.isArray(txRes.value.data) ? txRes.value.data : txRes.value.data?.transactions || [];
+        setTransactions(txData);
+      }
     } catch {
       toast.error('Failed to load inventory data');
     } finally {
@@ -125,8 +129,9 @@ export default function Inventory() {
     if (!catForm.name.trim()) return;
     setCatSubmitting(true);
     try {
-      await inventoryService.createCategory({ name: catForm.name.trim(), description: catForm.description.trim() });
-      toast.success(editingCat ? 'Category updated' : 'Category created');
+      const payload = { name: catForm.name.trim(), description: catForm.description.trim() };
+      if (editingCat) { await inventoryService.updateCategory(editingCat, payload); toast.success('Category updated'); }
+      else { await inventoryService.createCategory(payload); toast.success('Category created'); }
       setShowCatModal(false); fetchAll();
     } catch (err) { toast.error(err.response?.data?.message || 'Operation failed'); } finally { setCatSubmitting(false); }
   };

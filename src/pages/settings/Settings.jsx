@@ -100,7 +100,7 @@ export default function Settings() {
         setBranches(branchesRes.data.branches || branchesRes.data || []);
       }
     } catch {
-      // silent
+      showError('Failed to load settings data');
     } finally {
       setLoading(false);
     }

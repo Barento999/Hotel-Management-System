@@ -25,6 +25,17 @@ export const inventoryRepository = {
     }
   },
 
+  async updateCategory(id, data) {
+    try {
+      return await prisma.inventoryCategory.update({
+        where: { id },
+        data,
+      });
+    } catch (error) {
+      throw new Error(`Error updating inventory category: ${error.message}`);
+    }
+  },
+
   async findAllItems(filters = {}, pagination = {}) {
     try {
       const { page = 1, limit = 20, skip = 0, sortBy = 'createdAt', sortOrder = 'desc' } = pagination;

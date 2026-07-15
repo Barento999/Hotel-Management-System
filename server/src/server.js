@@ -22,6 +22,10 @@ connectDatabase();
 function gracefulShutdown(signal) {
   logger.info(`${signal} received. Starting graceful shutdown...`);
 
+  if (server.closeAllConnections) {
+    server.closeAllConnections();
+  }
+
   server.close(async () => {
     logger.info('HTTP server closed');
 
@@ -39,7 +43,7 @@ function gracefulShutdown(signal) {
   setTimeout(() => {
     logger.error('Forced shutdown due to timeout');
     process.exit(1);
-  }, 10000);
+  }, 5000);
 }
 
 process.on('SIGTERM', () => gracefulShutdown('SIGTERM'));

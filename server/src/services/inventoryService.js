@@ -29,6 +29,30 @@ export const inventoryService = {
     return category;
   },
 
+  async updateCategory(id, data) {
+    const category = await prisma.inventoryCategory.findUnique({ where: { id } });
+    if (!category) {
+      throw new Error('Category not found');
+    }
+
+    if (data.name && data.name !== category.name) {
+      const existing = await prisma.inventoryCategory.findFirst({
+        where: { name: data.name, id: { not: id } },
+      });
+      if (existing) {
+        throw new Error('Category name already exists');
+      }
+    }
+
+    return await prisma.inventoryCategory.update({
+      where: { id },
+      data: {
+        name: data.name || category.name,
+        description: data.description !== undefined ? data.description : category.description,
+      },
+    });
+  },
+
   async getItems(filters = {}, pagination = {}) {
     const { page = 1, limit = 20, skip = 0, sortBy = 'createdAt', sortOrder = 'desc' } = pagination;
     const { categoryId, branchId, supplierId, search, lowStock } = filters;
@@ -185,6 +209,45 @@ export const inventoryService = {
     });
 
     return items;
+  },
+
+  async getTransactions(filters = {}, pagination = {}) {
+    const { page = 1, limit = 20, skip = 0 } = pagination;
+    const { type, itemId, search } = filters;
+
+    const where = {};
+    if (type) where.type = type;
+    if (itemId) where.itemId = itemId;
+    if (search) {
+      where.OR = [
+        { reference: { contains: search, mode: 'insensitive' } },
+        { item: { name: { contains: search, mode: 'insensitive' } } },
+      ];
+    }
+
+    const [transactions, total] = await Promise.all([
+      prisma.stockTransaction.findMany({
+        where,
+        skip,
+        take: limit,
+        orderBy: { createdAt: 'desc' },
+        include: {
+          item: { select: { id: true, name: true } },
+          performer: { select: { id: true, fullName: true } },
+        },
+      }),
+      prisma.stockTransaction.count({ where }),
+    ]);
+
+    return {
+      transactions,
+      pagination: {
+        total,
+        page,
+        limit,
+        totalPages: Math.ceil(total / limit),
+      },
+    };
   },
 };
 

@@ -30,6 +30,7 @@ export default function BookingDetail() {
 
   const [booking, setBooking] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     const fetchBooking = async () => {
@@ -38,6 +39,7 @@ export default function BookingDetail() {
         const res = await bookingService.getById(id);
         setBooking(res.data?.booking || res.data);
       } catch {
+        setError('Failed to load booking details');
         toast.error('Failed to load booking details');
       } finally {
         setLoading(false);
@@ -107,9 +109,11 @@ export default function BookingDetail() {
         </button>
         <div className="text-center py-20">
           <CalendarCheck size={48} className="mx-auto text-slate-300 dark:text-slate-600 mb-4" strokeWidth={1.5} />
-          <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100 mb-2">Booking Not Found</h2>
+          <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100 mb-2">
+            {error ? 'Error Loading Booking' : 'Booking Not Found'}
+          </h2>
           <p className="text-slate-500 dark:text-slate-400 text-sm">
-            The booking you're looking for doesn't exist or has been removed.
+            {error || "The booking you're looking for doesn't exist or has been removed."}
           </p>
           <Button className="mt-4" onClick={() => navigate('/bookings')}>
             Back to Bookings

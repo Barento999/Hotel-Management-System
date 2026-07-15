@@ -242,9 +242,9 @@ export default function Staff() {
       sortable: true,
       render: (_, row) => (
         <div className="flex items-center gap-3">
-          <Avatar name={row.full_name || `${row.first_name} ${row.last_name}`} size="sm" />
+          <Avatar name={row.full_name || [row.first_name, row.last_name].filter(Boolean).join(' ') || 'Staff'} size="sm" />
           <div>
-            <p className="font-medium text-slate-900 dark:text-slate-100">{row.full_name || `${row.first_name} ${row.last_name}`}</p>
+            <p className="font-medium text-slate-900 dark:text-slate-100">{row.full_name || [row.first_name, row.last_name].filter(Boolean).join(' ') || 'Staff'}</p>
             <p className="text-xs text-slate-500 dark:text-slate-400">{row.employee_id}</p>
           </div>
         </div>
@@ -364,9 +364,9 @@ export default function Staff() {
         {showDetail && (
           <div className="space-y-4">
             <div className="flex items-center gap-4">
-              <Avatar name={showDetail.full_name || `${showDetail.first_name} ${showDetail.last_name}`} size="xl" />
+              <Avatar name={showDetail.full_name || [showDetail.first_name, showDetail.last_name].filter(Boolean).join(' ') || 'Staff'} size="xl" />
               <div>
-                <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">{showDetail.full_name || `${showDetail.first_name} ${showDetail.last_name}`}</h3>
+                <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">{showDetail.full_name || [showDetail.first_name, showDetail.last_name].filter(Boolean).join(' ') || 'Staff'}</h3>
                 <p className="text-sm text-slate-500 dark:text-slate-400">{showDetail.employee_id}</p>
                 <Badge variant={statusVariant[showDetail.status] || 'default'} dot size="sm" className="mt-1">{showDetail.status?.replace(/_/g, ' ')}</Badge>
               </div>

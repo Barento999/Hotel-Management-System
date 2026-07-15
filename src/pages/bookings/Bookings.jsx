@@ -770,7 +770,7 @@ export default function Bookings() {
                     <div key={p.id} className="flex items-center justify-between p-2 rounded-lg bg-slate-50 dark:bg-slate-800/50">
                       <div>
                         <p className="text-sm font-medium text-slate-900 dark:text-slate-100">{formatCurrency(p.amount)}</p>
-                        <p className="text-xs text-slate-500 dark:text-slate-400">{p.payment_method} - {formatDate(p.created_at)}</p>
+                        <p className="text-xs text-slate-500 dark:text-slate-400">{p.payment_method?.replace(/_/g, ' ') || 'N/A'} - {formatDate(p.created_at)}</p>
                       </div>
                       <Badge variant={p.status === 'COMPLETED' ? 'success' : p.status === 'PENDING' ? 'warning' : 'danger'} size="sm">
                         {p.status}
