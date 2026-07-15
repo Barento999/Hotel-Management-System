@@ -5,7 +5,8 @@ exports.getAll = async (req, res) => {
     const result = await pool.query('SELECT * FROM services WHERE is_active = true ORDER BY category, name');
     res.json(result.rows);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.error('Services getAll error:', err);
+    res.status(500).json({ error: 'Failed to fetch services' });
   }
 };
 
@@ -18,7 +19,8 @@ exports.create = async (req, res) => {
     );
     res.status(201).json(result.rows[0]);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.error('Service create error:', err);
+    res.status(500).json({ error: 'Failed to create service' });
   }
 };
 
@@ -35,7 +37,8 @@ exports.orderService = async (req, res) => {
     );
     res.status(201).json(result.rows[0]);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.error('Service order error:', err);
+    res.status(500).json({ error: 'Failed to order service' });
   }
 };
 
@@ -50,6 +53,7 @@ exports.getOrdersByBooking = async (req, res) => {
     `, [req.params.bookingId]);
     res.json(result.rows);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.error('Service orders error:', err);
+    res.status(500).json({ error: 'Failed to fetch service orders' });
   }
 };

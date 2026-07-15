@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import api from '../api/axios';
 import { Plus, X, LogIn, LogOut, Ban, Eye } from 'lucide-react';
+import { useToast } from '../components/Toast';
 
 const statusColors = {
   confirmed: 'bg-blue-100 text-blue-700',
@@ -17,6 +18,7 @@ export default function Bookings() {
   const [showModal, setShowModal] = useState(false);
   const [showDetail, setShowDetail] = useState(null);
   const [form, setForm] = useState({ guest_id: '', room_id: '', check_in: '', check_out: '', notes: '' });
+  const { addToast } = useToast();
 
   const fetchBookings = () => {
     const params = filter ? { status: filter } : {};
@@ -42,7 +44,7 @@ export default function Bookings() {
       setShowModal(false);
       fetchBookings();
     } catch (err) {
-      alert(err.response?.data?.error || 'Error creating booking');
+      addToast(err.response?.data?.error || 'Error creating booking', 'error');
     }
   };
 
@@ -51,8 +53,9 @@ export default function Bookings() {
       await api.patch(`/bookings/${id}/check-in`);
       fetchBookings();
       setShowDetail(null);
+      addToast('Check-in successful', 'success');
     } catch (err) {
-      alert(err.response?.data?.error || 'Check-in failed');
+      addToast(err.response?.data?.error || 'Check-in failed', 'error');
     }
   };
 
@@ -61,14 +64,16 @@ export default function Bookings() {
       await api.patch(`/bookings/${id}/check-out`);
       fetchBookings();
       setShowDetail(null);
+      addToast('Check-out successful', 'success');
     } catch (err) {
-      alert(err.response?.data?.error || 'Check-out failed');
+      addToast(err.response?.data?.error || 'Check-out failed', 'error');
     }
   };
 
   const handleCancel = async (id) => {
     if (confirm('Cancel this booking?')) {
       await api.patch(`/bookings/${id}/cancel`);
+      addToast('Booking cancelled', 'success');
       fetchBookings();
       setShowDetail(null);
     }

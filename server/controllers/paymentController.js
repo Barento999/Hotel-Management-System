@@ -12,7 +12,8 @@ exports.getAll = async (req, res) => {
     `);
     res.json(result.rows);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.error('Payments getAll error:', err);
+    res.status(500).json({ error: 'Failed to fetch payments' });
   }
 };
 
@@ -26,7 +27,8 @@ exports.create = async (req, res) => {
     );
     res.status(201).json(result.rows[0]);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.error('Payment create error:', err);
+    res.status(500).json({ error: 'Failed to record payment' });
   }
 };
 
@@ -53,6 +55,7 @@ exports.getStats = async (req, res) => {
       recent: recent.rows,
     });
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.error('Payment stats error:', err);
+    res.status(500).json({ error: 'Failed to fetch payment stats' });
   }
 };

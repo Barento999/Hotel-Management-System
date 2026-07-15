@@ -22,7 +22,8 @@ exports.getAll = async (req, res) => {
     const result = await pool.query(query, params);
     res.json(result.rows);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.error('Bookings getAll error:', err);
+    res.status(500).json({ error: 'Failed to fetch bookings' });
   }
 };
 
@@ -39,7 +40,8 @@ exports.getById = async (req, res) => {
     if (result.rows.length === 0) return res.status(404).json({ error: 'Booking not found' });
     res.json(result.rows[0]);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.error('Booking getById error:', err);
+    res.status(500).json({ error: 'Failed to fetch booking' });
   }
 };
 
@@ -67,7 +69,8 @@ exports.create = async (req, res) => {
     res.status(201).json(booking.rows[0]);
   } catch (err) {
     await client.query('ROLLBACK');
-    res.status(500).json({ error: err.message });
+    console.error('Booking create error:', err);
+    res.status(500).json({ error: 'Failed to create booking' });
   } finally {
     client.release();
   }
@@ -89,7 +92,8 @@ exports.checkIn = async (req, res) => {
     res.json({ message: 'Checked in successfully' });
   } catch (err) {
     await client.query('ROLLBACK');
-    res.status(500).json({ error: err.message });
+    console.error('Check-in error:', err);
+    res.status(500).json({ error: 'Failed to check in' });
   } finally {
     client.release();
   }
@@ -111,7 +115,8 @@ exports.checkOut = async (req, res) => {
     res.json({ message: 'Checked out successfully' });
   } catch (err) {
     await client.query('ROLLBACK');
-    res.status(500).json({ error: err.message });
+    console.error('Check-out error:', err);
+    res.status(500).json({ error: 'Failed to check out' });
   } finally {
     client.release();
   }
@@ -133,7 +138,8 @@ exports.cancel = async (req, res) => {
     res.json({ message: 'Booking cancelled' });
   } catch (err) {
     await client.query('ROLLBACK');
-    res.status(500).json({ error: err.message });
+    console.error('Cancel error:', err);
+    res.status(500).json({ error: 'Failed to cancel booking' });
   } finally {
     client.release();
   }
@@ -174,6 +180,7 @@ exports.getStats = async (req, res) => {
       monthlyRevenue: monthlyRevenue.rows,
     });
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.error('Booking stats error:', err);
+    res.status(500).json({ error: 'Failed to fetch booking stats' });
   }
 };

@@ -14,7 +14,8 @@ exports.getAll = async (req, res) => {
     const result = await pool.query(query, params);
     res.json(result.rows);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.error('Guests getAll error:', err);
+    res.status(500).json({ error: 'Failed to fetch guests' });
   }
 };
 
@@ -24,7 +25,8 @@ exports.getById = async (req, res) => {
     if (result.rows.length === 0) return res.status(404).json({ error: 'Guest not found' });
     res.json(result.rows[0]);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.error('Guest getById error:', err);
+    res.status(500).json({ error: 'Failed to fetch guest' });
   }
 };
 
@@ -38,7 +40,8 @@ exports.create = async (req, res) => {
     );
     res.status(201).json(result.rows[0]);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.error('Guest create error:', err);
+    res.status(500).json({ error: 'Failed to create guest' });
   }
 };
 
@@ -53,7 +56,8 @@ exports.update = async (req, res) => {
     if (result.rows.length === 0) return res.status(404).json({ error: 'Guest not found' });
     res.json(result.rows[0]);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.error('Guest update error:', err);
+    res.status(500).json({ error: 'Failed to update guest' });
   }
 };
 
@@ -63,6 +67,7 @@ exports.remove = async (req, res) => {
     if (result.rows.length === 0) return res.status(404).json({ error: 'Guest not found' });
     res.json({ message: 'Guest deleted' });
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.error('Guest delete error:', err);
+    res.status(500).json({ error: 'Failed to delete guest' });
   }
 };

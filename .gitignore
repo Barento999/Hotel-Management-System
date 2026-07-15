@@ -1,6 +1,10 @@
 # Environment
 .env
+.env.local
+.env.production
 server/.env
+server/.env.local
+server/.env.production
 
 # Logs
 logs

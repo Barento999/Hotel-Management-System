@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import api from '../api/axios';
-import { Plus, X, ConciergeBell } from 'lucide-react';
+import { X, ConciergeBell } from 'lucide-react';
+import { useToast } from '../components/Toast';
 
 const categoryColors = {
   food: 'bg-orange-100 text-orange-700',
@@ -17,6 +18,7 @@ export default function Services() {
   const [orderForm, setOrderForm] = useState({ booking_id: '', service_id: '', quantity: 1 });
   const [selectedBooking, setSelectedBooking] = useState(null);
   const [bookingOrders, setBookingOrders] = useState([]);
+  const { addToast } = useToast();
 
   useEffect(() => {
     api.get('/services').then((r) => setServices(r.data));
@@ -34,8 +36,9 @@ export default function Services() {
       await api.post('/services/order', orderForm);
       setShowOrderModal(false);
       if (selectedBooking) loadOrders(selectedBooking);
+      addToast('Service ordered successfully', 'success');
     } catch (err) {
-      alert(err.response?.data?.error || 'Error ordering service');
+      addToast(err.response?.data?.error || 'Error ordering service', 'error');
     }
   };
 

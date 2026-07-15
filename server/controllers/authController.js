@@ -13,8 +13,9 @@ exports.register = async (req, res) => {
     );
     res.status(201).json(result.rows[0]);
   } catch (err) {
-    if (err.code === '23505') return res.status(400).json({ error: 'Email already exists' });
-    res.status(500).json({ error: err.message });
+    if (err.code === '23505') return res.status(409).json({ error: 'Email already exists' });
+    console.error('Register error:', err);
+    res.status(500).json({ error: 'Failed to register user' });
   }
 };
 
@@ -35,7 +36,8 @@ exports.login = async (req, res) => {
     );
     res.json({ token, user: { id: user.id, full_name: user.full_name, email: user.email, role: user.role } });
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.error('Login error:', err);
+    res.status(500).json({ error: 'Login failed' });
   }
 };
 
@@ -44,6 +46,7 @@ exports.getProfile = async (req, res) => {
     const result = await pool.query('SELECT id, full_name, email, role, created_at FROM users WHERE id = $1', [req.user.id]);
     res.json(result.rows[0]);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.error('Profile error:', err);
+    res.status(500).json({ error: 'Failed to fetch profile' });
   }
 };

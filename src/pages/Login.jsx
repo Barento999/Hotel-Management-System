@@ -4,7 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { Hotel, Eye, EyeOff } from 'lucide-react';
 
 export default function Login() {
-  const [email, setEmail] = useState('admin@hotel.com');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPass, setShowPass] = useState(false);
   const [error, setError] = useState('');
@@ -82,7 +82,7 @@ export default function Login() {
         </form>
 
         <p className="text-center text-xs text-slate-400 mt-6">
-          Default: admin@hotel.com / admin123
+          Contact your administrator for credentials
         </p>
       </div>
     </div>

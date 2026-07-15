@@ -15,7 +15,8 @@ exports.getAll = async (req, res) => {
     const result = await pool.query(query, params);
     res.json(result.rows);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.error('Rooms getAll error:', err);
+    res.status(500).json({ error: 'Failed to fetch rooms' });
   }
 };
 
@@ -25,7 +26,8 @@ exports.getById = async (req, res) => {
     if (result.rows.length === 0) return res.status(404).json({ error: 'Room not found' });
     res.json(result.rows[0]);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.error('Room getById error:', err);
+    res.status(500).json({ error: 'Failed to fetch room' });
   }
 };
 
@@ -39,8 +41,9 @@ exports.create = async (req, res) => {
     );
     res.status(201).json(result.rows[0]);
   } catch (err) {
-    if (err.code === '23505') return res.status(400).json({ error: 'Room number already exists' });
-    res.status(500).json({ error: err.message });
+    if (err.code === '23505') return res.status(409).json({ error: 'Room number already exists' });
+    console.error('Room create error:', err);
+    res.status(500).json({ error: 'Failed to create room' });
   }
 };
 
@@ -55,7 +58,8 @@ exports.update = async (req, res) => {
     if (result.rows.length === 0) return res.status(404).json({ error: 'Room not found' });
     res.json(result.rows[0]);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.error('Room update error:', err);
+    res.status(500).json({ error: 'Failed to update room' });
   }
 };
 
@@ -65,7 +69,8 @@ exports.remove = async (req, res) => {
     if (result.rows.length === 0) return res.status(404).json({ error: 'Room not found' });
     res.json({ message: 'Room deleted' });
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.error('Room delete error:', err);
+    res.status(500).json({ error: 'Failed to delete room' });
   }
 };
 
@@ -90,6 +95,7 @@ exports.getStats = async (req, res) => {
       byType: byType.rows,
     });
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.error('Room stats error:', err);
+    res.status(500).json({ error: 'Failed to fetch room stats' });
   }
 };
