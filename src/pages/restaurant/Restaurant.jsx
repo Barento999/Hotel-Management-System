@@ -203,7 +203,7 @@ export default function Restaurant() {
     { key: 'items', label: 'Items', sortable: true, render: (val) => <Badge variant="info" size="sm">{Array.isArray(val) ? val.length : val || 0} items</Badge> },
     { key: 'total', label: 'Total', sortable: true, render: (val) => <span className="font-medium">{formatCurrency(val)}</span> },
     { key: 'status', label: 'Status', sortable: true, render: (val) => <Badge variant={ORDER_STATUS_VARIANT[val] || 'default'} dot>{val}</Badge> },
-    { key: 'created_at', label: 'Created', sortable: true, render: (val) => <span className="text-sm text-slate-500 dark:text-slate-400">{formatDateTime(val)}</span> },
+    { key: 'created_at', label: 'Created', sortable: true, render: (val) => <span className="text-sm text-navy-500 dark:text-navy-400">{formatDateTime(val)}</span> },
     {
       key: 'actions', label: 'Actions',
       render: (_, row) => (
@@ -226,11 +226,11 @@ export default function Restaurant() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Restaurant</h1>
-        <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Manage menu, orders, categories, and tables</p>
+        <h1 className="text-2xl font-bold text-navy-900 dark:text-cream-100">Restaurant</h1>
+        <p className="text-navy-500 dark:text-navy-400 text-sm mt-1">Manage menu, orders, categories, and tables</p>
       </div>
 
-      <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
+      <div className="bg-white dark:bg-navy-800 rounded-xl border border-cream-200 dark:border-navy-700 shadow-sm">
         <div className="p-4"><Tabs tabs={tabList} activeTab={activeTab} onChange={setActiveTab} /></div>
       </div>
 
@@ -246,10 +246,10 @@ export default function Restaurant() {
           {loading ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
               {Array.from({ length: 8 }).map((_, i) => (
-                <div key={i} className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5 animate-pulse space-y-4">
-                  <div className="h-32 bg-slate-200 dark:bg-slate-700 rounded-lg" />
-                  <div className="h-4 bg-slate-200 dark:bg-slate-700 rounded w-2/3" />
-                  <div className="h-3 bg-slate-200 dark:bg-slate-700 rounded w-1/2" />
+                <div key={i} className="bg-white dark:bg-navy-800 rounded-xl border border-cream-200 dark:border-navy-700 p-5 animate-pulse space-y-4">
+                  <div className="h-32 bg-cream-200 dark:bg-navy-700 rounded-lg" />
+                  <div className="h-4 bg-cream-200 dark:bg-navy-700 rounded w-2/3" />
+                  <div className="h-3 bg-cream-200 dark:bg-navy-700 rounded w-1/2" />
                 </div>
               ))}
             </div>
@@ -259,23 +259,23 @@ export default function Restaurant() {
             <>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                 {paginatedMenu.map((item) => (
-                  <div key={item.id} className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden flex flex-col">
+                  <div key={item.id} className="bg-white dark:bg-navy-800 rounded-xl border border-cream-200 dark:border-navy-700 shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden flex flex-col">
                     <div className="h-32 bg-gradient-to-br from-blue-100 to-purple-100 dark:from-blue-900/30 dark:to-purple-900/30 flex items-center justify-center">
                       <UtensilsCrossed size={40} className="text-blue-300 dark:text-blue-600" />
                     </div>
                     <div className="p-4 flex-1 flex flex-col">
                       <div className="flex items-start justify-between mb-2">
-                        <h3 className="font-bold text-slate-900 dark:text-slate-100">{item.name}</h3>
+                        <h3 className="font-bold text-navy-900 dark:text-cream-100">{item.name}</h3>
                         {item.category_name && <Badge variant="info" size="sm">{item.category_name}</Badge>}
                       </div>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 mb-3 line-clamp-2 flex-1">{item.description || 'No description'}</p>
+                      <p className="text-xs text-navy-500 dark:text-navy-400 mb-3 line-clamp-2 flex-1">{item.description || 'No description'}</p>
                       <div className="flex items-center justify-between mb-3">
                         <span className="text-lg font-bold text-blue-600 dark:text-blue-400">{formatCurrency(item.price)}</span>
-                        {item.preparation_time && <span className="text-xs text-slate-400 flex items-center gap-1"><Clock size={12} />{item.preparation_time}min</span>}
+                        {item.preparation_time && <span className="text-xs text-navy-400 flex items-center gap-1"><Clock size={12} />{item.preparation_time}min</span>}
                       </div>
-                      <div className="flex items-center gap-2 pt-3 border-t border-slate-100 dark:border-slate-700">
+                      <div className="flex items-center gap-2 pt-3 border-t border-cream-100 dark:border-navy-700">
                         <Button variant="ghost" size="sm" onClick={() => toggleAvailability(item)} className="flex-1">
-                          {item.available !== false ? <ToggleRight size={14} className="text-emerald-500" /> : <ToggleLeft size={14} className="text-slate-400" />}
+                          {item.available !== false ? <ToggleRight size={14} className="text-emerald-500" /> : <ToggleLeft size={14} className="text-navy-400" />}
                           {item.available !== false ? 'Available' : 'Unavailable'}
                         </Button>
                         <Button variant="ghost" size="sm" onClick={() => openEditMenu(item)}><Edit2 size={14} /></Button>
@@ -286,7 +286,7 @@ export default function Restaurant() {
               </div>
               {menuTotalPages > 1 && (
                 <div className="flex items-center justify-between pt-2">
-                  <span className="text-sm text-slate-500 dark:text-slate-400">Page {menuCurrentPage} of {menuTotalPages}</span>
+                  <span className="text-sm text-navy-500 dark:text-navy-400">Page {menuCurrentPage} of {menuTotalPages}</span>
                   <Pagination currentPage={menuCurrentPage} totalPages={menuTotalPages} onPageChange={setMenuCurrentPage} />
                 </div>
               )}
@@ -298,7 +298,7 @@ export default function Restaurant() {
       {activeTab === 'categories' && (
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <p className="text-sm text-slate-500 dark:text-slate-400">{categories.length} categor{categories.length !== 1 ? 'ies' : 'y'}</p>
+            <p className="text-sm text-navy-500 dark:text-navy-400">{categories.length} categor{categories.length !== 1 ? 'ies' : 'y'}</p>
             <Button leftIcon={Plus} onClick={openAddCat}>Add Category</Button>
           </div>
           {loading ? <LoadingSkeleton rows={3} columns={3} /> : categories.length === 0 ? (
@@ -311,8 +311,8 @@ export default function Restaurant() {
                     <div className="w-10 h-10 bg-purple-100 dark:bg-purple-900/30 rounded-lg flex items-center justify-center mb-3"><Tag size={20} className="text-purple-600 dark:text-purple-400" /></div>
                     <Button variant="ghost" size="sm" onClick={() => openEditCat(cat)}><Edit2 size={14} /></Button>
                   </div>
-                  <h3 className="font-bold text-slate-900 dark:text-slate-100 mb-1">{cat.name}</h3>
-                  <p className="text-sm text-slate-500 dark:text-slate-400 mb-3">{cat.description || 'No description'}</p>
+                  <h3 className="font-bold text-navy-900 dark:text-cream-100 mb-1">{cat.name}</h3>
+                  <p className="text-sm text-navy-500 dark:text-navy-400 mb-3">{cat.description || 'No description'}</p>
                   <Badge variant="default" size="sm">{menuItems.filter((m) => m.category_id === cat.id).length} items</Badge>
                 </Card>
               ))}
@@ -337,7 +337,7 @@ export default function Restaurant() {
               <DataTable columns={orderColumns} data={paginatedOrders} />
               {orderTotalPages > 1 && (
                 <div className="flex items-center justify-between pt-2">
-                  <span className="text-sm text-slate-500 dark:text-slate-400">Page {orderCurrentPage} of {orderTotalPages}</span>
+                  <span className="text-sm text-navy-500 dark:text-navy-400">Page {orderCurrentPage} of {orderTotalPages}</span>
                   <Pagination currentPage={orderCurrentPage} totalPages={orderTotalPages} onPageChange={setOrderCurrentPage} />
                 </div>
               )}
@@ -356,9 +356,9 @@ export default function Restaurant() {
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-4">
             {diningTables.map((table) => (
               <div key={table.id} className={`p-5 rounded-xl border-2 text-center transition-all duration-200 hover:shadow-md ${table.status === 'AVAILABLE' ? 'border-emerald-300 bg-emerald-50 dark:border-emerald-700 dark:bg-emerald-900/20' : ''} ${table.status === 'OCCUPIED' ? 'border-red-300 bg-red-50 dark:border-red-700 dark:bg-red-900/20' : ''} ${table.status === 'RESERVED' ? 'border-amber-300 bg-amber-50 dark:border-amber-700 dark:bg-amber-900/20' : ''}`}>
-                <p className="text-2xl font-bold text-slate-900 dark:text-slate-100 mb-1">{table.number}</p>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mb-2">Table {table.number}</p>
-                <p className="text-xs text-slate-600 dark:text-slate-300 mb-2">{table.capacity} seats</p>
+                <p className="text-2xl font-bold text-navy-900 dark:text-cream-100 mb-1">{table.number}</p>
+                <p className="text-xs text-navy-500 dark:text-navy-400 mb-2">Table {table.number}</p>
+                <p className="text-xs text-navy-600 dark:text-cream-300 mb-2">{table.capacity} seats</p>
                 <Badge variant={TABLE_STATUS_VARIANT[table.status] || 'default'} size="sm" dot>{table.status}</Badge>
               </div>
             ))}
@@ -370,17 +370,17 @@ export default function Restaurant() {
         <form onSubmit={handleMenuSubmit} className="space-y-4">
           <Input label="Name" value={menuForm.name} onChange={(e) => setMenuForm({ ...menuForm, name: e.target.value })} required error={menuFormErrors.name} />
           <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-medium text-slate-700 dark:text-slate-300">Description</label>
-            <textarea value={menuForm.description} onChange={(e) => setMenuForm({ ...menuForm, description: e.target.value })} rows={3} className="w-full px-3 py-2 text-sm rounded-lg border transition-all duration-200 bg-white text-slate-900 placeholder-slate-400 border-slate-300 hover:border-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:bg-slate-800 dark:text-slate-100 dark:placeholder-slate-500 dark:border-slate-600 dark:hover:border-slate-500 dark:focus:border-blue-400 dark:focus:ring-blue-400/20" />
+            <label className="text-sm font-medium text-navy-700 dark:text-cream-300">Description</label>
+            <textarea value={menuForm.description} onChange={(e) => setMenuForm({ ...menuForm, description: e.target.value })} rows={3} className="w-full px-3 py-2 text-sm rounded-lg border transition-all duration-200 bg-white text-navy-900 placeholder-navy-400 border-cream-300 hover:border-navy-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:bg-navy-800 dark:text-cream-100 dark:placeholder-navy-500 dark:border-navy-600 dark:hover:border-navy-500 dark:focus:border-blue-400 dark:focus:ring-blue-400/20" />
           </div>
           <div className="grid grid-cols-2 gap-4">
             <Input label="Price" type="number" step="0.01" min="0" value={menuForm.price} onChange={(e) => setMenuForm({ ...menuForm, price: e.target.value })} required error={menuFormErrors.price} />
             <Select label="Category" options={categoryOptions} value={menuForm.category_id} onChange={(e) => setMenuForm({ ...menuForm, category_id: e.target.value })} placeholder="Select category" />
           </div>
           <Input label="Preparation Time (minutes)" type="number" min="1" value={menuForm.preparation_time} onChange={(e) => setMenuForm({ ...menuForm, preparation_time: e.target.value })} placeholder="e.g. 15" />
-          <div className="flex items-center justify-between p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
-            <div><p className="text-sm font-medium text-slate-700 dark:text-slate-300">Available</p><p className="text-xs text-slate-500 dark:text-slate-400">Show on menu</p></div>
-            <button type="button" onClick={() => setMenuForm({ ...menuForm, available: !menuForm.available })} className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${menuForm.available ? 'bg-blue-600' : 'bg-slate-300 dark:bg-slate-600'}`}>
+          <div className="flex items-center justify-between p-3 rounded-lg border border-cream-200 dark:border-navy-700 bg-cream-50 dark:bg-navy-800/50">
+            <div><p className="text-sm font-medium text-navy-700 dark:text-cream-300">Available</p><p className="text-xs text-navy-500 dark:text-navy-400">Show on menu</p></div>
+            <button type="button" onClick={() => setMenuForm({ ...menuForm, available: !menuForm.available })} className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${menuForm.available ? 'bg-blue-600' : 'bg-cream-300 dark:bg-navy-600'}`}>
               <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${menuForm.available ? 'translate-x-6' : 'translate-x-1'}`} />
             </button>
           </div>
@@ -391,8 +391,8 @@ export default function Restaurant() {
         <form onSubmit={handleCatSubmit} className="space-y-4">
           <Input label="Name" value={catForm.name} onChange={(e) => setCatForm({ ...catForm, name: e.target.value })} required error={catFormErrors.name} />
           <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-medium text-slate-700 dark:text-slate-300">Description</label>
-            <textarea value={catForm.description} onChange={(e) => setCatForm({ ...catForm, description: e.target.value })} rows={3} className="w-full px-3 py-2 text-sm rounded-lg border transition-all duration-200 bg-white text-slate-900 placeholder-slate-400 border-slate-300 hover:border-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:bg-slate-800 dark:text-slate-100 dark:placeholder-slate-500 dark:border-slate-600 dark:hover:border-slate-500 dark:focus:border-blue-400 dark:focus:ring-blue-400/20" />
+            <label className="text-sm font-medium text-navy-700 dark:text-cream-300">Description</label>
+            <textarea value={catForm.description} onChange={(e) => setCatForm({ ...catForm, description: e.target.value })} rows={3} className="w-full px-3 py-2 text-sm rounded-lg border transition-all duration-200 bg-white text-navy-900 placeholder-navy-400 border-cream-300 hover:border-navy-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:bg-navy-800 dark:text-cream-100 dark:placeholder-navy-500 dark:border-navy-600 dark:hover:border-navy-500 dark:focus:border-blue-400 dark:focus:ring-blue-400/20" />
           </div>
         </form>
       </Modal>
@@ -402,7 +402,7 @@ export default function Restaurant() {
           <Select label="Table" options={diningTables.filter((t) => t.status === 'AVAILABLE').map((t) => ({ value: t.number, label: `Table ${t.number} (${t.capacity} seats)` }))} value={orderForm.table_number} onChange={(e) => setOrderForm({ ...orderForm, table_number: e.target.value })} placeholder="Select table" error={orderFormErrors.table_number} />
           <div>
             <div className="flex items-center justify-between mb-2">
-              <label className="text-sm font-medium text-slate-700 dark:text-slate-300">Order Items</label>
+              <label className="text-sm font-medium text-navy-700 dark:text-cream-300">Order Items</label>
               <Button type="button" variant="ghost" size="sm" leftIcon={Plus} onClick={addOrderItem}>Add Item</Button>
             </div>
             {orderFormErrors.items && <p className="text-xs text-red-500 mb-2">{orderFormErrors.items}</p>}
@@ -411,17 +411,17 @@ export default function Restaurant() {
                 <div key={idx} className="flex items-center gap-2">
                   <Select options={menuItems.filter((m) => m.available !== false).map((m) => ({ value: m.id, label: `${m.name} - ${formatCurrency(m.price)}` }))} value={item.menu_item_id} onChange={(e) => updateOrderItem(idx, 'menu_item_id', e.target.value)} placeholder="Select item" className="flex-1" />
                   <div className="flex items-center gap-1">
-                    <button type="button" onClick={() => updateOrderItem(idx, 'quantity', Math.max(1, item.quantity - 1))} className="p-1 rounded bg-slate-100 dark:bg-slate-700"><Minus size={14} /></button>
+                    <button type="button" onClick={() => updateOrderItem(idx, 'quantity', Math.max(1, item.quantity - 1))} className="p-1 rounded bg-cream-100 dark:bg-navy-700"><Minus size={14} /></button>
                     <span className="w-8 text-center text-sm font-medium">{item.quantity}</span>
-                    <button type="button" onClick={() => updateOrderItem(idx, 'quantity', item.quantity + 1)} className="p-1 rounded bg-slate-100 dark:bg-slate-700"><PlusIcon size={14} /></button>
+                    <button type="button" onClick={() => updateOrderItem(idx, 'quantity', item.quantity + 1)} className="p-1 rounded bg-cream-100 dark:bg-navy-700"><PlusIcon size={14} /></button>
                   </div>
                   {orderForm.items.length > 1 && <button type="button" onClick={() => removeOrderItem(idx)} className="p-1 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded"><X size={14} /></button>}
                 </div>
               ))}
             </div>
           </div>
-          <div className="flex items-center justify-between p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
-            <span className="font-medium text-slate-900 dark:text-slate-100">Total</span>
+          <div className="flex items-center justify-between p-3 rounded-lg border border-cream-200 dark:border-navy-700 bg-cream-50 dark:bg-navy-800/50">
+            <span className="font-medium text-navy-900 dark:text-cream-100">Total</span>
             <span className="text-lg font-bold text-blue-600 dark:text-blue-400">{formatCurrency(orderTotal)}</span>
           </div>
         </form>

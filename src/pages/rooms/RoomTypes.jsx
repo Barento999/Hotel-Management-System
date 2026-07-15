@@ -171,15 +171,15 @@ export default function RoomTypes() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Room Types</h1>
-          <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Define and manage room categories and pricing</p>
+          <h1 className="text-2xl font-bold text-navy-900 dark:text-cream-100">Room Types</h1>
+          <p className="text-navy-500 dark:text-navy-400 text-sm mt-1">Define and manage room categories and pricing</p>
         </div>
         <Button leftIcon={Plus} onClick={openAdd}>
           Add Room Type
         </Button>
       </div>
 
-      <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm p-4">
+      <div className="bg-white dark:bg-navy-800 rounded-xl border border-cream-200 dark:border-navy-700 shadow-sm p-4">
         <SearchInput
           value={search}
           onChange={setSearch}
@@ -188,7 +188,7 @@ export default function RoomTypes() {
       </div>
 
       <div className="flex items-center justify-between">
-        <p className="text-sm text-slate-500 dark:text-slate-400">
+        <p className="text-sm text-navy-500 dark:text-navy-400">
           {filtered.length} room type{filtered.length !== 1 ? 's' : ''} found
         </p>
       </div>
@@ -196,17 +196,17 @@ export default function RoomTypes() {
       {loading ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6 animate-pulse space-y-4">
+            <div key={i} className="bg-white dark:bg-navy-800 rounded-xl border border-cream-200 dark:border-navy-700 p-6 animate-pulse space-y-4">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 bg-slate-200 dark:bg-slate-700 rounded-xl" />
+                <div className="w-12 h-12 bg-cream-200 dark:bg-navy-700 rounded-xl" />
                 <div className="space-y-2 flex-1">
-                  <div className="h-5 bg-slate-200 dark:bg-slate-700 rounded w-1/2" />
-                  <div className="h-3 bg-slate-200 dark:bg-slate-700 rounded w-2/3" />
+                  <div className="h-5 bg-cream-200 dark:bg-navy-700 rounded w-1/2" />
+                  <div className="h-3 bg-cream-200 dark:bg-navy-700 rounded w-2/3" />
                 </div>
               </div>
               <div className="space-y-2">
-                <div className="h-3 bg-slate-200 dark:bg-slate-700 rounded w-full" />
-                <div className="h-3 bg-slate-200 dark:bg-slate-700 rounded w-3/4" />
+                <div className="h-3 bg-cream-200 dark:bg-navy-700 rounded w-full" />
+                <div className="h-3 bg-cream-200 dark:bg-navy-700 rounded w-3/4" />
               </div>
             </div>
           ))}
@@ -225,7 +225,7 @@ export default function RoomTypes() {
             {paginated.map((rt) => (
               <div
                 key={rt.id}
-                className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition-all duration-200 p-6 flex flex-col"
+                className="bg-white dark:bg-navy-800 rounded-xl border border-cream-200 dark:border-navy-700 shadow-sm hover:shadow-md transition-all duration-200 p-6 flex flex-col"
               >
                 <div className="flex items-start justify-between mb-4">
                   <div className="flex items-center gap-3">
@@ -233,7 +233,7 @@ export default function RoomTypes() {
                       <Layers size={22} className="text-purple-600 dark:text-purple-400" />
                     </div>
                     <div>
-                      <h3 className="font-bold text-lg text-slate-900 dark:text-slate-100">{rt.name}</h3>
+                      <h3 className="font-bold text-lg text-navy-900 dark:text-cream-100">{rt.name}</h3>
                       <Badge variant={rt.is_active ? 'success' : 'danger'} size="sm" dot>
                         {rt.is_active ? 'Active' : 'Inactive'}
                       </Badge>
@@ -242,25 +242,25 @@ export default function RoomTypes() {
                 </div>
 
                 {rt.description && (
-                  <p className="text-sm text-slate-500 dark:text-slate-400 mb-4 line-clamp-2">{rt.description}</p>
+                  <p className="text-sm text-navy-500 dark:text-navy-400 mb-4 line-clamp-2">{rt.description}</p>
                 )}
 
                 <div className="flex-1 space-y-2.5 text-sm mb-4">
-                  <div className="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+                  <div className="flex items-center gap-2 text-navy-600 dark:text-navy-400">
                     <DollarSign size={15} className="text-emerald-500" />
-                    <span className="font-semibold text-slate-900 dark:text-slate-100">{formatPrice(rt.base_price)}</span>
-                    <span className="text-slate-400">/ night base</span>
+                    <span className="font-semibold text-navy-900 dark:text-cream-100">{formatPrice(rt.base_price)}</span>
+                    <span className="text-navy-400">/ night base</span>
                   </div>
-                  <div className="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+                  <div className="flex items-center gap-2 text-navy-600 dark:text-navy-400">
                     <Users size={15} className="text-blue-500" />
                     <span>{rt.capacity} guest{rt.capacity !== 1 ? 's' : ''} capacity</span>
                   </div>
-                  <div className="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+                  <div className="flex items-center gap-2 text-navy-600 dark:text-navy-400">
                     <BedDouble size={15} className="text-amber-500" />
                     <span className="capitalize">{rt.bed_type} bed</span>
                   </div>
                   {rt.room_size && (
-                    <div className="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+                    <div className="flex items-center gap-2 text-navy-600 dark:text-navy-400">
                       <Ruler size={15} className="text-violet-500" />
                       <span>{rt.room_size} sq ft</span>
                     </div>
@@ -272,20 +272,20 @@ export default function RoomTypes() {
                     {parseAmenities(rt.amenities).slice(0, 4).map((a, i) => (
                       <span
                         key={i}
-                        className="px-2 py-0.5 text-xs rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-400"
+                        className="px-2 py-0.5 text-xs rounded-full bg-cream-100 dark:bg-navy-700 text-navy-600 dark:text-navy-400"
                       >
                         {a.replace(/_/g, ' ')}
                       </span>
                     ))}
                     {parseAmenities(rt.amenities).length > 4 && (
-                      <span className="px-2 py-0.5 text-xs rounded-full bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400">
+                      <span className="px-2 py-0.5 text-xs rounded-full bg-cream-100 dark:bg-navy-700 text-navy-500 dark:text-navy-400">
                         +{parseAmenities(rt.amenities).length - 4} more
                       </span>
                     )}
                   </div>
                 )}
 
-                <div className="flex items-center gap-2 pt-3 border-t border-slate-100 dark:border-slate-700">
+                <div className="flex items-center gap-2 pt-3 border-t border-cream-100 dark:border-navy-700">
                   <Button variant="ghost" size="sm" leftIcon={Edit2} className="flex-1" onClick={() => openEdit(rt)}>
                     Edit
                   </Button>
@@ -305,14 +305,14 @@ export default function RoomTypes() {
 
           {totalPages > 1 && (
             <div className="flex items-center justify-between pt-2">
-              <span className="text-sm text-slate-500 dark:text-slate-400">
+              <span className="text-sm text-navy-500 dark:text-navy-400">
                 Page {currentPage} of {totalPages}
               </span>
               <div className="flex items-center gap-3">
                 <select
                   value={perPage}
                   onChange={(e) => setPerPage(Number(e.target.value))}
-                  className="text-sm border border-slate-300 dark:border-slate-600 rounded-lg px-2 py-1 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300"
+                  className="text-sm border border-cream-300 dark:border-navy-600 rounded-lg px-2 py-1 bg-white dark:bg-navy-800 text-navy-700 dark:text-cream-300"
                 >
                   <option value={10}>10 / page</option>
                   <option value={25}>25 / page</option>
@@ -350,13 +350,13 @@ export default function RoomTypes() {
           />
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Description</label>
+            <label className="block text-sm font-medium text-navy-700 dark:text-cream-300 mb-1.5">Description</label>
             <textarea
               value={form.description}
               onChange={(e) => setForm({ ...form, description: e.target.value })}
               rows={3}
               placeholder="Describe this room type..."
-              className="w-full px-3 py-2 text-sm rounded-lg border transition-all duration-200 bg-white text-slate-900 placeholder-slate-400 border-slate-300 hover:border-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:bg-slate-800 dark:text-slate-100 dark:placeholder-slate-500 dark:border-slate-600 dark:hover:border-slate-500 dark:focus:border-blue-400 dark:focus:ring-blue-400/20"
+              className="w-full px-3 py-2 text-sm rounded-lg border transition-all duration-200 bg-white text-navy-900 placeholder-navy-400 border-cream-300 hover:border-navy-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:bg-navy-800 dark:text-cream-100 dark:placeholder-navy-500 dark:border-navy-600 dark:hover:border-navy-500 dark:focus:border-blue-400 dark:focus:ring-blue-400/20"
             />
           </div>
 
@@ -403,15 +403,15 @@ export default function RoomTypes() {
             placeholder="Comma-separated, e.g. wifi, tv, ac, minibar"
           />
 
-          <div className="flex items-center justify-between p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
+          <div className="flex items-center justify-between p-3 rounded-lg border border-cream-200 dark:border-navy-700 bg-cream-50 dark:bg-navy-800/50">
             <div>
-              <p className="text-sm font-medium text-slate-700 dark:text-slate-300">Active</p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">Show this room type in the system</p>
+              <p className="text-sm font-medium text-navy-700 dark:text-cream-300">Active</p>
+              <p className="text-xs text-navy-500 dark:text-navy-400">Show this room type in the system</p>
             </div>
             <button
               type="button"
               onClick={() => setForm({ ...form, is_active: !form.is_active })}
-              className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${form.is_active ? 'bg-blue-600' : 'bg-slate-300 dark:bg-slate-600'}`}
+              className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${form.is_active ? 'bg-blue-600' : 'bg-cream-300 dark:bg-navy-600'}`}
             >
               <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${form.is_active ? 'translate-x-6' : 'translate-x-1'}`} />
             </button>

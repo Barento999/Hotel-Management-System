@@ -218,8 +218,8 @@ export default function Settings() {
   const renderHotelInfo = () => (
     <div className="space-y-6">
       <div>
-        <h2 className="text-lg font-semibold text-slate-800 dark:text-white mb-1">Hotel Information</h2>
-        <p className="text-sm text-slate-500 dark:text-slate-400">Update your hotel's basic information</p>
+        <h2 className="text-lg font-semibold text-navy-800 dark:text-white mb-1">Hotel Information</h2>
+        <p className="text-sm text-navy-500 dark:text-navy-400">Update your hotel's basic information</p>
       </div>
       <div className="grid gap-4 md:grid-cols-2">
         <Input label="Hotel Name" value={hotelInfo.name} onChange={(e) => setHotelInfo({ ...hotelInfo, name: e.target.value })} placeholder="Grand Hotel" />
@@ -231,15 +231,15 @@ export default function Settings() {
         <Input label="Country" value={hotelInfo.country} onChange={(e) => setHotelInfo({ ...hotelInfo, country: e.target.value })} placeholder="United States" />
       </div>
       <div>
-        <label className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-2 block">Logo</label>
+        <label className="text-sm font-medium text-navy-700 dark:text-cream-300 mb-2 block">Logo</label>
         <div className="flex items-center gap-4">
           {hotelInfo.logo && (
-            <img src={hotelInfo.logo} alt="Logo" className="w-16 h-16 rounded-lg object-cover border border-slate-200 dark:border-slate-700" />
+            <img src={hotelInfo.logo} alt="Logo" className="w-16 h-16 rounded-lg object-cover border border-cream-200 dark:border-navy-700" />
           )}
           <input
             type="file"
             accept="image/*"
-            className="text-sm text-slate-600 dark:text-slate-400 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-blue-50 file:text-blue-600 dark:file:bg-blue-900/30 dark:file:text-blue-400 hover:file:bg-blue-100"
+            className="text-sm text-navy-600 dark:text-navy-400 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-blue-50 file:text-blue-600 dark:file:bg-blue-900/30 dark:file:text-blue-400 hover:file:bg-blue-100"
           />
         </div>
       </div>
@@ -253,8 +253,8 @@ export default function Settings() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-lg font-semibold text-slate-800 dark:text-white mb-1">Branches</h2>
-          <p className="text-sm text-slate-500 dark:text-slate-400">Manage your hotel branches</p>
+          <h2 className="text-lg font-semibold text-navy-800 dark:text-white mb-1">Branches</h2>
+          <p className="text-sm text-navy-500 dark:text-navy-400">Manage your hotel branches</p>
         </div>
         <Button
           leftIcon={Plus}
@@ -265,37 +265,37 @@ export default function Settings() {
         </Button>
       </div>
       {branches.length === 0 ? (
-        <div className="text-center py-12 text-slate-400">
-          <Building2 className="w-10 h-10 mx-auto mb-3 text-slate-300 dark:text-slate-600" />
+        <div className="text-center py-12 text-navy-400">
+          <Building2 className="w-10 h-10 mx-auto mb-3 text-cream-300 dark:text-navy-600" />
           <p>No branches added yet</p>
         </div>
       ) : (
         <div className="space-y-3">
           {branches.map((branch) => (
-            <div key={branch.id} className="flex items-center justify-between p-4 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+            <div key={branch.id} className="flex items-center justify-between p-4 rounded-xl border border-cream-200 dark:border-navy-700 hover:bg-cream-50 dark:hover:bg-navy-800/50 transition-colors">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center">
                   <Building2 className="w-5 h-5 text-blue-600 dark:text-blue-400" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <p className="text-sm font-medium text-slate-800 dark:text-white">{branch.name}</p>
+                    <p className="text-sm font-medium text-navy-800 dark:text-white">{branch.name}</p>
                     {branch.isMain && <Badge variant="info" size="sm">Main</Badge>}
                   </div>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">{branch.address}{branch.city ? `, ${branch.city}` : ''}</p>
-                  {branch.phone && <p className="text-xs text-slate-400">{branch.phone}</p>}
+                  <p className="text-xs text-navy-500 dark:text-navy-400">{branch.address}{branch.city ? `, ${branch.city}` : ''}</p>
+                  {branch.phone && <p className="text-xs text-navy-400">{branch.phone}</p>}
                 </div>
               </div>
               <div className="flex items-center gap-1">
                 <button
                   onClick={() => { setEditingBranch(branch); setBranchForm({ name: branch.name, address: branch.address || '', city: branch.city || '', phone: branch.phone || '', isMain: branch.isMain || false }); setBranchModal(true); }}
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors"
+                  className="p-1.5 rounded-lg text-navy-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors"
                 >
                   <Edit2 size={16} />
                 </button>
                 <button
                   onClick={() => handleDeleteBranch(branch)}
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+                  className="p-1.5 rounded-lg text-navy-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
                 >
                   <Trash2 size={16} />
                 </button>
@@ -310,8 +310,8 @@ export default function Settings() {
   const renderBilling = () => (
     <div className="space-y-6">
       <div>
-        <h2 className="text-lg font-semibold text-slate-800 dark:text-white mb-1">Billing Settings</h2>
-        <p className="text-sm text-slate-500 dark:text-slate-400">Configure tax, currency and invoice settings</p>
+        <h2 className="text-lg font-semibold text-navy-800 dark:text-white mb-1">Billing Settings</h2>
+        <p className="text-sm text-navy-500 dark:text-navy-400">Configure tax, currency and invoice settings</p>
       </div>
       <div className="grid gap-4 md:grid-cols-2">
         <Input
@@ -334,12 +334,12 @@ export default function Settings() {
           placeholder="INV"
         />
         <div className="flex flex-col gap-1.5">
-          <label className="text-sm font-medium text-slate-700 dark:text-slate-300">Invoice Template</label>
+          <label className="text-sm font-medium text-navy-700 dark:text-cream-300">Invoice Template</label>
           <div className="relative">
             <select
               value={billing.invoice_template}
               onChange={(e) => setBilling({ ...billing, invoice_template: e.target.value })}
-              className="w-full px-3 py-2 text-sm rounded-lg border appearance-none transition-all duration-200 bg-white text-slate-900 border-slate-300 hover:border-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:bg-slate-800 dark:text-slate-100 dark:border-slate-600 dark:hover:border-slate-500 dark:focus:border-blue-400"
+              className="w-full px-3 py-2 text-sm rounded-lg border appearance-none transition-all duration-200 bg-white text-navy-900 border-cream-300 hover:border-navy-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:bg-navy-800 dark:text-cream-100 dark:border-navy-600 dark:hover:border-navy-500 dark:focus:border-blue-400"
             >
               {INVOICE_TEMPLATES.map((t) => (
                 <option key={t.value} value={t.value}>{t.label}</option>
@@ -369,19 +369,19 @@ export default function Settings() {
     return (
       <div className="space-y-6">
         <div>
-          <h2 className="text-lg font-semibold text-slate-800 dark:text-white mb-1">Notification Settings</h2>
-          <p className="text-sm text-slate-500 dark:text-slate-400">Configure your notification preferences</p>
+          <h2 className="text-lg font-semibold text-navy-800 dark:text-white mb-1">Notification Settings</h2>
+          <p className="text-sm text-navy-500 dark:text-navy-400">Configure your notification preferences</p>
         </div>
         <div className="space-y-3">
           {toggles.map((t) => (
-            <div key={t.key} className="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl">
+            <div key={t.key} className="flex items-center justify-between p-4 bg-cream-50 dark:bg-navy-800/50 rounded-xl">
               <div>
-                <p className="text-sm font-medium text-slate-800 dark:text-white">{t.label}</p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">{t.desc}</p>
+                <p className="text-sm font-medium text-navy-800 dark:text-white">{t.label}</p>
+                <p className="text-xs text-navy-500 dark:text-navy-400">{t.desc}</p>
               </div>
               <button
                 onClick={() => setNotifications({ ...notifications, [t.key]: !notifications[t.key] })}
-                className={`relative w-12 h-6 rounded-full transition-colors ${notifications[t.key] ? 'bg-blue-600' : 'bg-slate-300 dark:bg-slate-600'}`}
+                className={`relative w-12 h-6 rounded-full transition-colors ${notifications[t.key] ? 'bg-blue-600' : 'bg-cream-300 dark:bg-navy-600'}`}
               >
                 <span className={`absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform ${notifications[t.key] ? 'translate-x-6' : ''}`} />
               </button>
@@ -398,28 +398,28 @@ export default function Settings() {
   const renderAppearance = () => (
     <div className="space-y-6">
       <div>
-        <h2 className="text-lg font-semibold text-slate-800 dark:text-white mb-1">Appearance</h2>
-        <p className="text-sm text-slate-500 dark:text-slate-400">Customize the look and feel</p>
+        <h2 className="text-lg font-semibold text-navy-800 dark:text-white mb-1">Appearance</h2>
+        <p className="text-sm text-navy-500 dark:text-navy-400">Customize the look and feel</p>
       </div>
-      <div className="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl">
+      <div className="p-4 bg-cream-50 dark:bg-navy-800/50 rounded-xl">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             {appearance.dark_mode ? <Moon className="w-5 h-5 text-blue-600" /> : <Sun className="w-5 h-5 text-amber-500" />}
             <div>
-              <p className="text-sm font-medium text-slate-800 dark:text-white">Dark Mode</p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">Toggle dark mode</p>
+              <p className="text-sm font-medium text-navy-800 dark:text-white">Dark Mode</p>
+              <p className="text-xs text-navy-500 dark:text-navy-400">Toggle dark mode</p>
             </div>
           </div>
           <button
             onClick={() => setAppearance({ ...appearance, dark_mode: !appearance.dark_mode })}
-            className={`relative w-12 h-6 rounded-full transition-colors ${appearance.dark_mode ? 'bg-blue-600' : 'bg-slate-300 dark:bg-slate-600'}`}
+            className={`relative w-12 h-6 rounded-full transition-colors ${appearance.dark_mode ? 'bg-blue-600' : 'bg-cream-300 dark:bg-navy-600'}`}
           >
             <span className={`absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform ${appearance.dark_mode ? 'translate-x-6' : ''}`} />
           </button>
         </div>
       </div>
       <div>
-        <label className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-3 block">Sidebar Theme</label>
+        <label className="text-sm font-medium text-navy-700 dark:text-cream-300 mb-3 block">Sidebar Theme</label>
         <div className="flex gap-3">
           {SIDEBAR_THEMES.map((s) => (
             <button
@@ -428,7 +428,7 @@ export default function Settings() {
               className={`px-4 py-2 rounded-lg border text-sm font-medium transition-all ${
                 appearance.sidebar_theme === s.value
                   ? 'border-blue-600 bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400 dark:border-blue-400'
-                  : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-slate-300'
+                  : 'border-cream-200 dark:border-navy-700 text-navy-600 dark:text-navy-400 hover:border-cream-300'
               }`}
             >
               {s.label}
@@ -437,13 +437,13 @@ export default function Settings() {
         </div>
       </div>
       <div>
-        <label className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-3 block">Accent Color</label>
+        <label className="text-sm font-medium text-navy-700 dark:text-cream-300 mb-3 block">Accent Color</label>
         <div className="flex gap-3">
           {ACCENT_COLORS.map((c) => (
             <button
               key={c.value}
               onClick={() => setAppearance({ ...appearance, accent_color: c.value })}
-              className={`w-10 h-10 rounded-full transition-all ${appearance.accent_color === c.value ? 'ring-2 ring-offset-2 ring-slate-400 dark:ring-offset-slate-800 scale-110' : 'hover:scale-105'}`}
+              className={`w-10 h-10 rounded-full transition-all ${appearance.accent_color === c.value ? 'ring-2 ring-offset-2 ring-navy-400 dark:ring-offset-navy-800 scale-110' : 'hover:scale-105'}`}
               style={{ backgroundColor: c.value }}
               title={c.name}
             />
@@ -459,20 +459,20 @@ export default function Settings() {
   const renderBackup = () => (
     <div className="space-y-6">
       <div>
-        <h2 className="text-lg font-semibold text-slate-800 dark:text-white mb-1">Backup & Restore</h2>
-        <p className="text-sm text-slate-500 dark:text-slate-400">Manage your data backups</p>
+        <h2 className="text-lg font-semibold text-navy-800 dark:text-white mb-1">Backup & Restore</h2>
+        <p className="text-sm text-navy-500 dark:text-navy-400">Manage your data backups</p>
       </div>
       <div className="grid gap-4 md:grid-cols-2">
-        <div className="p-6 rounded-xl border border-slate-200 dark:border-slate-700 space-y-4">
+        <div className="p-6 rounded-xl border border-cream-200 dark:border-navy-700 space-y-4">
           <div className="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center">
             <Database className="w-6 h-6 text-blue-600 dark:text-blue-400" />
           </div>
           <div>
-            <h3 className="text-sm font-semibold text-slate-800 dark:text-white">Create Backup</h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Download a complete backup of your data</p>
+            <h3 className="text-sm font-semibold text-navy-800 dark:text-white">Create Backup</h3>
+            <p className="text-xs text-navy-500 dark:text-navy-400 mt-1">Download a complete backup of your data</p>
           </div>
           {backupDate && (
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-navy-500 dark:text-navy-400">
               Last backup: {new Date(backupDate).toLocaleString()}
             </p>
           )}
@@ -480,19 +480,19 @@ export default function Settings() {
             Create Backup
           </Button>
         </div>
-        <div className="p-6 rounded-xl border border-slate-200 dark:border-slate-700 space-y-4">
+        <div className="p-6 rounded-xl border border-cream-200 dark:border-navy-700 space-y-4">
           <div className="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-900/30 flex items-center justify-center">
             <Database className="w-6 h-6 text-amber-600 dark:text-amber-400" />
           </div>
           <div>
-            <h3 className="text-sm font-semibold text-slate-800 dark:text-white">Restore from Backup</h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Restore your data from a previous backup</p>
+            <h3 className="text-sm font-semibold text-navy-800 dark:text-white">Restore from Backup</h3>
+            <p className="text-xs text-navy-500 dark:text-navy-400 mt-1">Restore your data from a previous backup</p>
           </div>
           <div>
             <input
               type="file"
               accept=".json,.zip"
-              className="text-sm text-slate-600 dark:text-slate-400 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-amber-50 file:text-amber-600 dark:file:bg-amber-900/30 dark:file:text-amber-400 hover:file:bg-amber-100 mb-3"
+              className="text-sm text-navy-600 dark:text-navy-400 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-amber-50 file:text-amber-600 dark:file:bg-amber-900/30 dark:file:text-amber-400 hover:file:bg-amber-100 mb-3"
             />
             <br />
             <Button leftIcon={Upload} onClick={handleRestore} variant="outline" size="sm">
@@ -519,8 +519,8 @@ export default function Settings() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-800 dark:text-white">Settings</h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400">Manage application preferences</p>
+        <h1 className="text-2xl font-bold text-navy-800 dark:text-white">Settings</h1>
+        <p className="text-sm text-navy-500 dark:text-navy-400">Manage application preferences</p>
       </div>
 
       <div className="flex flex-col md:flex-row gap-6">
@@ -533,7 +533,7 @@ export default function Settings() {
                 className={`flex items-center gap-3 w-full px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                   activeTab === tab.key
                     ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400'
-                    : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800'
+                    : 'text-navy-600 dark:text-navy-400 hover:bg-cream-50 dark:hover:bg-navy-800'
                 }`}
               >
                 <tab.icon className="w-4 h-4" />
@@ -543,11 +543,11 @@ export default function Settings() {
           </nav>
         </div>
 
-        <div className="flex-1 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 p-6">
+        <div className="flex-1 bg-white dark:bg-navy-900 rounded-xl border border-cream-200 dark:border-navy-700 p-6">
           {loading ? (
             <div className="space-y-4">
               {Array.from({ length: 4 }).map((_, i) => (
-                <div key={i} className="h-12 bg-slate-100 dark:bg-slate-800 rounded-lg animate-pulse" />
+                <div key={i} className="h-12 bg-cream-100 dark:bg-navy-800 rounded-lg animate-pulse" />
               ))}
             </div>
           ) : (
@@ -597,11 +597,11 @@ export default function Settings() {
           <div className="flex items-center gap-3">
             <button
               onClick={() => setBranchForm({ ...branchForm, isMain: !branchForm.isMain })}
-              className={`relative w-12 h-6 rounded-full transition-colors ${branchForm.isMain ? 'bg-blue-600' : 'bg-slate-300 dark:bg-slate-600'}`}
+              className={`relative w-12 h-6 rounded-full transition-colors ${branchForm.isMain ? 'bg-blue-600' : 'bg-cream-300 dark:bg-navy-600'}`}
             >
               <span className={`absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform ${branchForm.isMain ? 'translate-x-6' : ''}`} />
             </button>
-            <span className="text-sm text-slate-700 dark:text-slate-300">Main Branch</span>
+            <span className="text-sm text-navy-700 dark:text-cream-300">Main Branch</span>
           </div>
         </div>
       </Modal>

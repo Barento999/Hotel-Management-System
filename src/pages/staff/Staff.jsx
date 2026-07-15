@@ -244,8 +244,8 @@ export default function Staff() {
         <div className="flex items-center gap-3">
           <Avatar name={row.full_name || [row.first_name, row.last_name].filter(Boolean).join(' ') || 'Staff'} size="sm" />
           <div>
-            <p className="font-medium text-slate-900 dark:text-slate-100">{row.full_name || [row.first_name, row.last_name].filter(Boolean).join(' ') || 'Staff'}</p>
-            <p className="text-xs text-slate-500 dark:text-slate-400">{row.employee_id}</p>
+            <p className="font-medium text-navy-900 dark:text-cream-100">{row.full_name || [row.first_name, row.last_name].filter(Boolean).join(' ') || 'Staff'}</p>
+            <p className="text-xs text-navy-500 dark:text-navy-400">{row.employee_id}</p>
           </div>
         </div>
       ),
@@ -272,13 +272,13 @@ export default function Staff() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Staff</h1>
-          <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Manage hotel employees and roles</p>
+          <h1 className="text-2xl font-bold text-navy-900 dark:text-cream-100">Staff</h1>
+          <p className="text-navy-500 dark:text-navy-400 text-sm mt-1">Manage hotel employees and roles</p>
         </div>
         <Button leftIcon={Plus} onClick={openAdd}>Add Employee</Button>
       </div>
 
-      <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
+      <div className="bg-white dark:bg-navy-800 rounded-xl border border-cream-200 dark:border-navy-700 shadow-sm">
         <div className="p-4">
           <Tabs tabs={tabList} activeTab={activeTab} onChange={handleTabChange} />
         </div>
@@ -305,7 +305,7 @@ export default function Staff() {
           <DataTable columns={columns} data={paginatedEmployees} />
           {totalPages > 1 && (
             <div className="flex items-center justify-between pt-2">
-              <span className="text-sm text-slate-500 dark:text-slate-400">Page {currentPage} of {totalPages}</span>
+              <span className="text-sm text-navy-500 dark:text-navy-400">Page {currentPage} of {totalPages}</span>
               <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setCurrentPage} />
             </div>
           )}
@@ -326,7 +326,7 @@ export default function Staff() {
       >
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>
-            <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100 mb-3">Personal Information</h4>
+            <h4 className="text-sm font-semibold text-navy-900 dark:text-cream-100 mb-3">Personal Information</h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Input label="First Name" value={form.first_name} onChange={(e) => setForm({ ...form, first_name: e.target.value })} required error={formErrors.first_name} />
               <Input label="Last Name" value={form.last_name} onChange={(e) => setForm({ ...form, last_name: e.target.value })} required error={formErrors.last_name} />
@@ -336,7 +336,7 @@ export default function Staff() {
             </div>
           </div>
           <div>
-            <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100 mb-3">Employment Details</h4>
+            <h4 className="text-sm font-semibold text-navy-900 dark:text-cream-100 mb-3">Employment Details</h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Input label="Employee ID" value={form.employee_id} onChange={(e) => setForm({ ...form, employee_id: e.target.value })} leftIcon={Briefcase} required error={formErrors.employee_id} />
               <Select label="Department" options={deptOptions} value={form.department_id} onChange={(e) => setForm({ ...form, department_id: e.target.value })} placeholder="Select department" />
@@ -348,11 +348,11 @@ export default function Staff() {
             </div>
           </div>
           {!editing && (
-            <div className="flex items-center gap-4 p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
-              <Upload size={20} className="text-slate-400" />
+            <div className="flex items-center gap-4 p-3 rounded-lg border border-cream-200 dark:border-navy-700 bg-cream-50 dark:bg-navy-800/50">
+              <Upload size={20} className="text-navy-400" />
               <div className="flex-1">
-                <p className="text-sm font-medium text-slate-700 dark:text-slate-300">Profile Photo</p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">Upload a profile photo (optional)</p>
+                <p className="text-sm font-medium text-navy-700 dark:text-cream-300">Profile Photo</p>
+                <p className="text-xs text-navy-500 dark:text-navy-400">Upload a profile photo (optional)</p>
               </div>
               <Button variant="ghost" size="sm">Browse</Button>
             </div>
@@ -366,25 +366,25 @@ export default function Staff() {
             <div className="flex items-center gap-4">
               <Avatar name={showDetail.full_name || [showDetail.first_name, showDetail.last_name].filter(Boolean).join(' ') || 'Staff'} size="xl" />
               <div>
-                <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">{showDetail.full_name || [showDetail.first_name, showDetail.last_name].filter(Boolean).join(' ') || 'Staff'}</h3>
-                <p className="text-sm text-slate-500 dark:text-slate-400">{showDetail.employee_id}</p>
+                <h3 className="text-lg font-bold text-navy-900 dark:text-cream-100">{showDetail.full_name || [showDetail.first_name, showDetail.last_name].filter(Boolean).join(' ') || 'Staff'}</h3>
+                <p className="text-sm text-navy-500 dark:text-navy-400">{showDetail.employee_id}</p>
                 <Badge variant={statusVariant[showDetail.status] || 'default'} dot size="sm" className="mt-1">{showDetail.status?.replace(/_/g, ' ')}</Badge>
               </div>
             </div>
             <div className="grid grid-cols-2 gap-4 text-sm">
               <div className="space-y-2">
-                <div className="flex items-center gap-2 text-slate-600 dark:text-slate-400"><Mail size={14} /><span>{showDetail.email}</span></div>
-                <div className="flex items-center gap-2 text-slate-600 dark:text-slate-400"><Phone size={14} /><span>{showDetail.phone || 'N/A'}</span></div>
-                <div className="flex items-center gap-2 text-slate-600 dark:text-slate-400"><Briefcase size={14} /><span>{showDetail.position || 'N/A'}</span></div>
+                <div className="flex items-center gap-2 text-navy-600 dark:text-navy-400"><Mail size={14} /><span>{showDetail.email}</span></div>
+                <div className="flex items-center gap-2 text-navy-600 dark:text-navy-400"><Phone size={14} /><span>{showDetail.phone || 'N/A'}</span></div>
+                <div className="flex items-center gap-2 text-navy-600 dark:text-navy-400"><Briefcase size={14} /><span>{showDetail.position || 'N/A'}</span></div>
               </div>
               <div className="space-y-2">
-                <div className="flex items-center gap-2 text-slate-600 dark:text-slate-400"><Building2 size={14} /><span>{showDetail.department_name || 'N/A'}</span></div>
-                <div className="flex items-center gap-2 text-slate-600 dark:text-slate-400"><DollarSign size={14} /><span>{formatCurrency(showDetail.salary)}</span></div>
-                <div className="flex items-center gap-2 text-slate-600 dark:text-slate-400"><Calendar size={14} /><span>Hired {formatDate(showDetail.hire_date)}</span></div>
+                <div className="flex items-center gap-2 text-navy-600 dark:text-navy-400"><Building2 size={14} /><span>{showDetail.department_name || 'N/A'}</span></div>
+                <div className="flex items-center gap-2 text-navy-600 dark:text-navy-400"><DollarSign size={14} /><span>{formatCurrency(showDetail.salary)}</span></div>
+                <div className="flex items-center gap-2 text-navy-600 dark:text-navy-400"><Calendar size={14} /><span>Hired {formatDate(showDetail.hire_date)}</span></div>
               </div>
             </div>
-            <div className="pt-3 border-t border-slate-200 dark:border-slate-700">
-              <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100 mb-2">Role & Shift</h4>
+            <div className="pt-3 border-t border-cream-200 dark:border-navy-700">
+              <h4 className="text-sm font-semibold text-navy-900 dark:text-cream-100 mb-2">Role & Shift</h4>
               <div className="flex gap-2">
                 <Badge variant="purple">{ROLES.find((r) => r.value === showDetail.role)?.label || showDetail.role}</Badge>
                 <Badge variant="info">{showDetail.shift}</Badge>

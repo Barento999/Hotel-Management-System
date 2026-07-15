@@ -114,8 +114,8 @@ export default function Departments() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Departments</h1>
-          <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Manage hotel departments and their heads</p>
+          <h1 className="text-2xl font-bold text-navy-900 dark:text-cream-100">Departments</h1>
+          <p className="text-navy-500 dark:text-navy-400 text-sm mt-1">Manage hotel departments and their heads</p>
         </div>
         <Button leftIcon={Plus} onClick={openAdd}>Add Department</Button>
       </div>
@@ -127,10 +127,10 @@ export default function Departments() {
       {loading ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6 animate-pulse space-y-4">
-              <div className="h-5 bg-slate-200 dark:bg-slate-700 rounded w-1/2" />
-              <div className="h-4 bg-slate-200 dark:bg-slate-700 rounded w-full" />
-              <div className="h-4 bg-slate-200 dark:bg-slate-700 rounded w-2/3" />
+            <div key={i} className="bg-white dark:bg-navy-800 rounded-xl border border-cream-200 dark:border-navy-700 p-6 animate-pulse space-y-4">
+              <div className="h-5 bg-cream-200 dark:bg-navy-700 rounded w-1/2" />
+              <div className="h-4 bg-cream-200 dark:bg-navy-700 rounded w-full" />
+              <div className="h-4 bg-cream-200 dark:bg-navy-700 rounded w-2/3" />
             </div>
           ))}
         </div>
@@ -150,15 +150,15 @@ export default function Departments() {
                     <Button variant="ghost" size="sm" onClick={() => handleDelete(dept.id)} className="text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20"><Trash2 size={14} /></Button>
                   </div>
                 </div>
-                <h3 className="font-bold text-lg text-slate-900 dark:text-slate-100 mb-1">{dept.name}</h3>
-                <p className="text-sm text-slate-500 dark:text-slate-400 mb-4 line-clamp-2">{dept.description || 'No description'}</p>
+                <h3 className="font-bold text-lg text-navy-900 dark:text-cream-100 mb-1">{dept.name}</h3>
+                <p className="text-sm text-navy-500 dark:text-navy-400 mb-4 line-clamp-2">{dept.description || 'No description'}</p>
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+                  <div className="flex items-center gap-2 text-sm text-navy-600 dark:text-navy-400">
                     <UserCog size={14} /><span>{dept.head_name || 'No head assigned'}</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <Users size={14} className="text-slate-400" />
-                    <span className="text-sm font-medium text-slate-700 dark:text-slate-300">{dept.employee_count ?? 0}</span>
+                    <Users size={14} className="text-navy-400" />
+                    <span className="text-sm font-medium text-navy-700 dark:text-cream-300">{dept.employee_count ?? 0}</span>
                   </div>
                 </div>
               </div>
@@ -182,8 +182,8 @@ export default function Departments() {
         <form onSubmit={handleSubmit} className="space-y-4">
           <Input label="Department Name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="e.g. Front Office" required error={formErrors.name} />
           <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-medium text-slate-700 dark:text-slate-300">Description</label>
-            <textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} rows={3} placeholder="Department description..." className="w-full px-3 py-2 text-sm rounded-lg border transition-all duration-200 bg-white text-slate-900 placeholder-slate-400 border-slate-300 hover:border-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:bg-slate-800 dark:text-slate-100 dark:placeholder-slate-500 dark:border-slate-600 dark:hover:border-slate-500 dark:focus:border-blue-400 dark:focus:ring-blue-400/20" />
+            <label className="text-sm font-medium text-navy-700 dark:text-cream-300">Description</label>
+            <textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} rows={3} placeholder="Department description..." className="w-full px-3 py-2 text-sm rounded-lg border transition-all duration-200 bg-white text-navy-900 placeholder-navy-400 border-cream-300 hover:border-navy-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:bg-navy-800 dark:text-cream-100 dark:placeholder-navy-500 dark:border-navy-600 dark:hover:border-navy-500 dark:focus:border-blue-400 dark:focus:ring-blue-400/20" />
           </div>
           <Select label="Department Head" options={headOptions} value={form.head_id} onChange={(e) => setForm({ ...form, head_id: e.target.value })} placeholder="Select employee" />
         </form>

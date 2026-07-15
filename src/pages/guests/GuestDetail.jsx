@@ -283,9 +283,9 @@ export default function GuestDetail() {
     return (
       <div className="max-w-5xl mx-auto space-y-6">
         <div className="animate-pulse space-y-6">
-          <div className="h-6 bg-slate-200 dark:bg-slate-700 rounded w-32" />
-          <div className="h-48 bg-slate-200 dark:bg-slate-700 rounded-xl" />
-          <div className="h-96 bg-slate-200 dark:bg-slate-700 rounded-xl" />
+          <div className="h-6 bg-cream-200 dark:bg-navy-700 rounded w-32" />
+          <div className="h-48 bg-cream-200 dark:bg-navy-700 rounded-xl" />
+          <div className="h-96 bg-cream-200 dark:bg-navy-700 rounded-xl" />
         </div>
       </div>
     );
@@ -296,14 +296,14 @@ export default function GuestDetail() {
       <div className="max-w-5xl mx-auto space-y-6">
         <button
           onClick={() => navigate('/guests')}
-          className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200"
+          className="inline-flex items-center gap-2 text-sm text-navy-500 hover:text-navy-700 dark:text-navy-400 dark:hover:text-cream-200"
         >
           <ArrowLeft size={16} /> Back to Guests
         </button>
         <div className="text-center py-20">
-          <User size={48} className="mx-auto text-slate-300 dark:text-slate-600 mb-4" strokeWidth={1.5} />
-          <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100 mb-2">Guest Not Found</h2>
-          <p className="text-slate-500 dark:text-slate-400 text-sm">
+          <User size={48} className="mx-auto text-cream-300 dark:text-navy-600 mb-4" strokeWidth={1.5} />
+          <h2 className="text-lg font-semibold text-navy-900 dark:text-cream-100 mb-2">Guest Not Found</h2>
+          <p className="text-navy-500 dark:text-navy-400 text-sm">
             The guest profile you're looking for doesn't exist.
           </p>
           <Button className="mt-4" onClick={() => navigate('/guests')}>
@@ -320,7 +320,7 @@ export default function GuestDetail() {
     <div className="max-w-5xl mx-auto space-y-6">
       <button
         onClick={() => navigate('/guests')}
-        className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 transition-colors"
+        className="inline-flex items-center gap-2 text-sm text-navy-500 hover:text-navy-700 dark:text-navy-400 dark:hover:text-cream-200 transition-colors"
       >
         <ArrowLeft size={16} /> Back to Guests
       </button>
@@ -331,7 +331,7 @@ export default function GuestDetail() {
             <Avatar name={guest.full_name} size="xl" />
             <div className="flex-1">
               <div className="flex items-center gap-3 flex-wrap">
-                <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">
+                <h1 className="text-2xl font-bold text-navy-900 dark:text-cream-100">
                   {guest.full_name}
                 </h1>
                 {guest.is_vip && (
@@ -345,7 +345,7 @@ export default function GuestDetail() {
                   </Badge>
                 )}
               </div>
-              <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 mt-2 text-sm text-slate-500 dark:text-slate-400">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 mt-2 text-sm text-navy-500 dark:text-navy-400">
                 {guest.email && (
                   <span className="flex items-center gap-1.5">
                     <Mail size={14} /> {guest.email}
@@ -371,91 +371,91 @@ export default function GuestDetail() {
       </Card>
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5">
+        <div className="bg-white dark:bg-navy-800 rounded-xl border border-cream-200 dark:border-navy-700 p-5">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-lg bg-blue-50 dark:bg-blue-900/20">
               <CalendarCheck size={20} className="text-blue-600 dark:text-blue-400" />
             </div>
             <div>
-              <p className="text-xs text-slate-500 dark:text-slate-400">Total Bookings</p>
-              <p className="text-lg font-bold text-slate-900 dark:text-slate-100">{totalBookings}</p>
+              <p className="text-xs text-navy-500 dark:text-navy-400">Total Bookings</p>
+              <p className="text-lg font-bold text-navy-900 dark:text-cream-100">{totalBookings}</p>
             </div>
           </div>
         </div>
-        <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5">
+        <div className="bg-white dark:bg-navy-800 rounded-xl border border-cream-200 dark:border-navy-700 p-5">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-lg bg-emerald-50 dark:bg-emerald-900/20">
               <DollarSign size={20} className="text-emerald-600 dark:text-emerald-400" />
             </div>
             <div>
-              <p className="text-xs text-slate-500 dark:text-slate-400">Total Spent</p>
-              <p className="text-lg font-bold text-slate-900 dark:text-slate-100">{formatCurrency(totalSpent)}</p>
+              <p className="text-xs text-navy-500 dark:text-navy-400">Total Spent</p>
+              <p className="text-lg font-bold text-navy-900 dark:text-cream-100">{formatCurrency(totalSpent)}</p>
             </div>
           </div>
         </div>
-        <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5">
+        <div className="bg-white dark:bg-navy-800 rounded-xl border border-cream-200 dark:border-navy-700 p-5">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-lg bg-amber-50 dark:bg-amber-900/20">
               <Award size={20} className="text-amber-600 dark:text-amber-400" />
             </div>
             <div>
-              <p className="text-xs text-slate-500 dark:text-slate-400">Loyalty Points</p>
-              <p className="text-lg font-bold text-slate-900 dark:text-slate-100">{loyaltyPoints}</p>
+              <p className="text-xs text-navy-500 dark:text-navy-400">Loyalty Points</p>
+              <p className="text-lg font-bold text-navy-900 dark:text-cream-100">{loyaltyPoints}</p>
             </div>
           </div>
         </div>
-        <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5">
+        <div className="bg-white dark:bg-navy-800 rounded-xl border border-cream-200 dark:border-navy-700 p-5">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-lg bg-purple-50 dark:bg-purple-900/20">
               <CreditCard size={20} className="text-purple-600 dark:text-purple-400" />
             </div>
             <div>
-              <p className="text-xs text-slate-500 dark:text-slate-400">Payments</p>
-              <p className="text-lg font-bold text-slate-900 dark:text-slate-100">{payments.length}</p>
+              <p className="text-xs text-navy-500 dark:text-navy-400">Payments</p>
+              <p className="text-lg font-bold text-navy-900 dark:text-cream-100">{payments.length}</p>
             </div>
           </div>
         </div>
       </div>
 
       <Card className="overflow-hidden">
-        <div className="px-6 py-3 bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-700">
-          <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-300">Personal Details</h3>
+        <div className="px-6 py-3 bg-cream-50 dark:bg-navy-800/50 border-b border-cream-200 dark:border-navy-700">
+          <h3 className="text-sm font-semibold text-navy-700 dark:text-cream-300">Personal Details</h3>
         </div>
         <div className="p-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <div className="flex items-start gap-3">
-              <FileText size={16} className="text-slate-400 dark:text-slate-500 mt-0.5" />
+              <FileText size={16} className="text-navy-400 dark:text-navy-500 mt-0.5" />
               <div>
-                <p className="text-xs text-slate-500 dark:text-slate-400">ID Type & Number</p>
-                <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
+                <p className="text-xs text-navy-500 dark:text-navy-400">ID Type & Number</p>
+                <p className="text-sm font-medium text-navy-900 dark:text-cream-100">
                   {guest.id_type?.replace(/_/g, ' ') || '-'} {guest.id_number ? `- ${guest.id_number}` : ''}
                 </p>
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <MapPin size={16} className="text-slate-400 dark:text-slate-500 mt-0.5" />
+              <MapPin size={16} className="text-navy-400 dark:text-navy-500 mt-0.5" />
               <div>
-                <p className="text-xs text-slate-500 dark:text-slate-400">Address</p>
-                <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
+                <p className="text-xs text-navy-500 dark:text-navy-400">Address</p>
+                <p className="text-sm font-medium text-navy-900 dark:text-cream-100">
                   {guest.address || '-'}{guest.city ? `, ${guest.city}` : ''}
                 </p>
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <Globe size={16} className="text-slate-400 dark:text-slate-500 mt-0.5" />
+              <Globe size={16} className="text-navy-400 dark:text-navy-500 mt-0.5" />
               <div>
-                <p className="text-xs text-slate-500 dark:text-slate-400">Country</p>
-                <p className="text-sm font-medium text-slate-900 dark:text-slate-100">{countryName || '-'}</p>
+                <p className="text-xs text-navy-500 dark:text-navy-400">Country</p>
+                <p className="text-sm font-medium text-navy-900 dark:text-cream-100">{countryName || '-'}</p>
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <User size={16} className="text-slate-400 dark:text-slate-500 mt-0.5" />
+              <User size={16} className="text-navy-400 dark:text-navy-500 mt-0.5" />
               <div>
-                <p className="text-xs text-slate-500 dark:text-slate-400">Emergency Contact</p>
-                <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
+                <p className="text-xs text-navy-500 dark:text-navy-400">Emergency Contact</p>
+                <p className="text-sm font-medium text-navy-900 dark:text-cream-100">
                   {guest.emergency_contact_name || '-'}
                   {guest.emergency_contact_phone && (
-                    <span className="text-slate-500 dark:text-slate-400 font-normal ml-1">
+                    <span className="text-navy-500 dark:text-navy-400 font-normal ml-1">
                       ({guest.emergency_contact_phone})
                     </span>
                   )}
@@ -464,10 +464,10 @@ export default function GuestDetail() {
             </div>
             {guest.created_at && (
               <div className="flex items-start gap-3">
-                <Clock size={16} className="text-slate-400 dark:text-slate-500 mt-0.5" />
+                <Clock size={16} className="text-navy-400 dark:text-navy-500 mt-0.5" />
                 <div>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">Registered</p>
-                  <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
+                  <p className="text-xs text-navy-500 dark:text-navy-400">Registered</p>
+                  <p className="text-sm font-medium text-navy-900 dark:text-cream-100">
                     {formatDate(guest.created_at)}
                   </p>
                 </div>
@@ -477,7 +477,7 @@ export default function GuestDetail() {
         </div>
       </Card>
 
-      <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
+      <div className="bg-white dark:bg-navy-800 rounded-xl border border-cream-200 dark:border-navy-700 shadow-sm">
         <Tabs tabs={tabs} activeTab={activeTab} onChange={setActiveTab} />
         <div className="p-6">
           {activeTab === 'bookings' && (
@@ -507,31 +507,31 @@ export default function GuestDetail() {
                 <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-amber-100 dark:bg-amber-900/30 mb-4">
                   <Award size={40} className="text-amber-600 dark:text-amber-400" />
                 </div>
-                <p className="text-3xl font-bold text-slate-900 dark:text-slate-100">{loyaltyPoints}</p>
-                <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Loyalty Points</p>
+                <p className="text-3xl font-bold text-navy-900 dark:text-cream-100">{loyaltyPoints}</p>
+                <p className="text-sm text-navy-500 dark:text-navy-400 mt-1">Loyalty Points</p>
               </div>
 
               {loyaltyPoints > 0 && (
                 <div className="grid grid-cols-3 gap-4">
-                  <div className="text-center p-4 rounded-lg bg-slate-50 dark:bg-slate-800/50">
-                    <p className="text-sm text-slate-500 dark:text-slate-400">Tier</p>
-                    <p className="font-bold text-slate-900 dark:text-slate-100">
+                  <div className="text-center p-4 rounded-lg bg-cream-50 dark:bg-navy-800/50">
+                    <p className="text-sm text-navy-500 dark:text-navy-400">Tier</p>
+                    <p className="font-bold text-navy-900 dark:text-cream-100">
                       {loyaltyPoints >= 1000 ? 'Gold' : loyaltyPoints >= 500 ? 'Silver' : 'Bronze'}
                     </p>
                   </div>
-                  <div className="text-center p-4 rounded-lg bg-slate-50 dark:bg-slate-800/50">
-                    <p className="text-sm text-slate-500 dark:text-slate-400">Points Earned</p>
-                    <p className="font-bold text-slate-900 dark:text-slate-100">{loyaltyPoints}</p>
+                  <div className="text-center p-4 rounded-lg bg-cream-50 dark:bg-navy-800/50">
+                    <p className="text-sm text-navy-500 dark:text-navy-400">Points Earned</p>
+                    <p className="font-bold text-navy-900 dark:text-cream-100">{loyaltyPoints}</p>
                   </div>
-                  <div className="text-center p-4 rounded-lg bg-slate-50 dark:bg-slate-800/50">
-                    <p className="text-sm text-slate-500 dark:text-slate-400">Points Redeemed</p>
-                    <p className="font-bold text-slate-900 dark:text-slate-100">0</p>
+                  <div className="text-center p-4 rounded-lg bg-cream-50 dark:bg-navy-800/50">
+                    <p className="text-sm text-navy-500 dark:text-navy-400">Points Redeemed</p>
+                    <p className="font-bold text-navy-900 dark:text-cream-100">0</p>
                   </div>
                 </div>
               )}
 
               <div>
-                <h4 className="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3">Points History</h4>
+                <h4 className="text-sm font-semibold text-navy-700 dark:text-cream-300 mb-3">Points History</h4>
                 {bookings.filter((b) => b.status === 'CHECKED_OUT').length > 0 ? (
                   <div className="space-y-2">
                     {bookings
@@ -539,17 +539,17 @@ export default function GuestDetail() {
                       .map((b) => (
                         <div
                           key={b.id}
-                          className="flex items-center justify-between p-3 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors"
+                          className="flex items-center justify-between p-3 rounded-lg border border-cream-200 dark:border-navy-700 hover:bg-cream-50 dark:hover:bg-navy-800/50 transition-colors"
                         >
                           <div className="flex items-center gap-3">
                             <div className="w-8 h-8 rounded-full bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center">
                               <Plus size={14} className="text-emerald-600 dark:text-emerald-400" />
                             </div>
                             <div>
-                              <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
+                              <p className="text-sm font-medium text-navy-900 dark:text-cream-100">
                                 Booking #{b.booking_number || b.id}
                               </p>
-                              <p className="text-xs text-slate-500 dark:text-slate-400">
+                              <p className="text-xs text-navy-500 dark:text-navy-400">
                                 {formatDate(b.check_out_date)}
                               </p>
                             </div>
@@ -642,8 +642,8 @@ export default function GuestDetail() {
             />
           </div>
 
-          <div className="border-t border-slate-200 dark:border-slate-700 pt-4">
-            <h4 className="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3">Emergency Contact</h4>
+          <div className="border-t border-cream-200 dark:border-navy-700 pt-4">
+            <h4 className="text-sm font-semibold text-navy-700 dark:text-cream-300 mb-3">Emergency Contact</h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Input
                 label="Contact Name"
@@ -658,29 +658,29 @@ export default function GuestDetail() {
             </div>
           </div>
 
-          <div className="border-t border-slate-200 dark:border-slate-700 pt-4 space-y-3">
-            <div className="flex items-center justify-between p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
+          <div className="border-t border-cream-200 dark:border-navy-700 pt-4 space-y-3">
+            <div className="flex items-center justify-between p-3 rounded-lg border border-cream-200 dark:border-navy-700 bg-cream-50 dark:bg-navy-800/50">
               <div>
-                <p className="text-sm font-medium text-slate-700 dark:text-slate-300">VIP Status</p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">Mark this guest as a VIP</p>
+                <p className="text-sm font-medium text-navy-700 dark:text-cream-300">VIP Status</p>
+                <p className="text-xs text-navy-500 dark:text-navy-400">Mark this guest as a VIP</p>
               </div>
               <button
                 type="button"
                 onClick={() => setForm({ ...form, is_vip: !form.is_vip })}
-                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${form.is_vip ? 'bg-amber-500' : 'bg-slate-300 dark:bg-slate-600'}`}
+                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${form.is_vip ? 'bg-amber-500' : 'bg-cream-300 dark:bg-navy-600'}`}
               >
                 <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${form.is_vip ? 'translate-x-6' : 'translate-x-1'}`} />
               </button>
             </div>
-            <div className="flex items-center justify-between p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
+            <div className="flex items-center justify-between p-3 rounded-lg border border-cream-200 dark:border-navy-700 bg-cream-50 dark:bg-navy-800/50">
               <div>
-                <p className="text-sm font-medium text-slate-700 dark:text-slate-300">Blacklist</p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">Block this guest from future bookings</p>
+                <p className="text-sm font-medium text-navy-700 dark:text-cream-300">Blacklist</p>
+                <p className="text-xs text-navy-500 dark:text-navy-400">Block this guest from future bookings</p>
               </div>
               <button
                 type="button"
                 onClick={() => setForm({ ...form, is_blacklisted: !form.is_blacklisted })}
-                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${form.is_blacklisted ? 'bg-red-500' : 'bg-slate-300 dark:bg-slate-600'}`}
+                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${form.is_blacklisted ? 'bg-red-500' : 'bg-cream-300 dark:bg-navy-600'}`}
               >
                 <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${form.is_blacklisted ? 'translate-x-6' : 'translate-x-1'}`} />
               </button>

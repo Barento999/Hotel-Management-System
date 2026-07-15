@@ -214,8 +214,8 @@ export default function Expenses() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-slate-800 dark:text-white">Expenses</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">Track and manage all expenses</p>
+          <h1 className="text-2xl font-bold text-navy-800 dark:text-white">Expenses</h1>
+          <p className="text-sm text-navy-500 dark:text-navy-400">Track and manage all expenses</p>
         </div>
         <Button leftIcon={Plus} onClick={openAddModal}>
           Add Expense
@@ -252,7 +252,7 @@ export default function Expenses() {
               </BarChart>
             </ResponsiveContainer>
           ) : (
-            <div className="flex items-center justify-center h-[300px] text-slate-400 text-sm">No data</div>
+            <div className="flex items-center justify-center h-[300px] text-navy-400 text-sm">No data</div>
           )}
         </Card>
         <Card headerTitle="Monthly Trend">
@@ -267,7 +267,7 @@ export default function Expenses() {
               </LineChart>
             </ResponsiveContainer>
           ) : (
-            <div className="flex items-center justify-center h-[300px] text-slate-400 text-sm">No data</div>
+            <div className="flex items-center justify-center h-[300px] text-navy-400 text-sm">No data</div>
           )}
         </Card>
       </div>
@@ -288,33 +288,33 @@ export default function Expenses() {
         {loading ? (
           <div className="space-y-3">
             {Array.from({ length: 5 }).map((_, i) => (
-              <div key={i} className="h-12 bg-slate-100 dark:bg-slate-800 rounded-lg animate-pulse" />
+              <div key={i} className="h-12 bg-cream-100 dark:bg-navy-800 rounded-lg animate-pulse" />
             ))}
           </div>
         ) : pagedExpenses.length === 0 ? (
           <EmptyState icon={ReceiptText} title="No expenses found" description="Record your first expense to get started" />
         ) : (
           <>
-            <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+            <div className="overflow-x-auto rounded-xl border border-cream-200 dark:border-navy-700">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-700">
-                    <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase">Date</th>
-                    <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase">Description</th>
-                    <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase">Category</th>
-                    <th className="text-right px-4 py-3 text-xs font-semibold text-slate-500 uppercase">Amount</th>
-                    <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase">Recorded By</th>
-                    <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase">Receipt</th>
-                    <th className="text-right px-4 py-3 text-xs font-semibold text-slate-500 uppercase">Actions</th>
+                  <tr className="bg-cream-50 dark:bg-navy-800/50 border-b border-cream-200 dark:border-navy-700">
+                    <th className="text-left px-4 py-3 text-xs font-semibold text-navy-500 uppercase">Date</th>
+                    <th className="text-left px-4 py-3 text-xs font-semibold text-navy-500 uppercase">Description</th>
+                    <th className="text-left px-4 py-3 text-xs font-semibold text-navy-500 uppercase">Category</th>
+                    <th className="text-right px-4 py-3 text-xs font-semibold text-navy-500 uppercase">Amount</th>
+                    <th className="text-left px-4 py-3 text-xs font-semibold text-navy-500 uppercase">Recorded By</th>
+                    <th className="text-left px-4 py-3 text-xs font-semibold text-navy-500 uppercase">Receipt</th>
+                    <th className="text-right px-4 py-3 text-xs font-semibold text-navy-500 uppercase">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200 dark:divide-slate-700">
+                <tbody className="divide-y divide-cream-200 dark:divide-navy-700">
                   {pagedExpenses.map((expense) => (
-                    <tr key={expense.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
-                      <td className="px-4 py-3 text-sm text-slate-600 dark:text-slate-400">
+                    <tr key={expense.id} className="hover:bg-cream-50 dark:hover:bg-navy-800/50 transition-colors">
+                      <td className="px-4 py-3 text-sm text-navy-600 dark:text-navy-400">
                         {formatDate(expense.date || expense.created_at)}
                       </td>
-                      <td className="px-4 py-3 text-sm font-medium text-slate-800 dark:text-white">
+                      <td className="px-4 py-3 text-sm font-medium text-navy-800 dark:text-white">
                         {expense.description}
                       </td>
                       <td className="px-4 py-3">
@@ -325,10 +325,10 @@ export default function Expenses() {
                       <td className="px-4 py-3 text-sm font-medium text-right text-red-600 dark:text-red-400">
                         {formatCurrency(expense.amount)}
                       </td>
-                      <td className="px-4 py-3 text-sm text-slate-600 dark:text-slate-400">
+                      <td className="px-4 py-3 text-sm text-navy-600 dark:text-navy-400">
                         {expense.recorded_by || expense.user?.full_name || 'System'}
                       </td>
-                      <td className="px-4 py-3 text-sm text-slate-600 dark:text-slate-400">
+                      <td className="px-4 py-3 text-sm text-navy-600 dark:text-navy-400">
                         {expense.receipt ? (
                           <a
                             href={expense.receipt}
@@ -339,20 +339,20 @@ export default function Expenses() {
                             <Upload size={14} /> View
                           </a>
                         ) : (
-                          <span className="text-slate-400">-</span>
+                          <span className="text-navy-400">-</span>
                         )}
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex items-center justify-end gap-1">
                           <button
                             onClick={() => openEditModal(expense)}
-                            className="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors"
+                            className="p-1.5 rounded-lg text-navy-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors"
                           >
                             <Edit2 size={16} />
                           </button>
                           <button
                             onClick={() => handleDelete(expense)}
-                            className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+                            className="p-1.5 rounded-lg text-navy-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
                           >
                             <Trash2 size={16} />
                           </button>
@@ -416,23 +416,23 @@ export default function Expenses() {
             required
           />
           <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-medium text-slate-700 dark:text-slate-300">Receipt</label>
+            <label className="text-sm font-medium text-navy-700 dark:text-cream-300">Receipt</label>
             <div className="flex items-center gap-2">
               <input
                 type="file"
                 accept="image/*,.pdf"
-                className="text-sm text-slate-600 dark:text-slate-400 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-blue-50 file:text-blue-600 dark:file:bg-blue-900/30 dark:file:text-blue-400 hover:file:bg-blue-100"
+                className="text-sm text-navy-600 dark:text-navy-400 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-blue-50 file:text-blue-600 dark:file:bg-blue-900/30 dark:file:text-blue-400 hover:file:bg-blue-100"
               />
             </div>
           </div>
           <div className="flex flex-col gap-1.5 md:col-span-2">
-            <label className="text-sm font-medium text-slate-700 dark:text-slate-300">Notes</label>
+            <label className="text-sm font-medium text-navy-700 dark:text-cream-300">Notes</label>
             <textarea
               value={form.notes}
               onChange={(e) => setForm({ ...form, notes: e.target.value })}
               rows={3}
               placeholder="Additional notes (optional)"
-              className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 hover:border-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:bg-slate-800 dark:text-slate-100 dark:border-slate-600 dark:hover:border-slate-500 dark:focus:border-blue-400 transition-all duration-200"
+              className="w-full px-3 py-2 text-sm rounded-lg border border-cream-300 hover:border-navy-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:bg-navy-800 dark:text-cream-100 dark:border-navy-600 dark:hover:border-navy-500 dark:focus:border-blue-400 transition-all duration-200"
             />
           </div>
         </div>

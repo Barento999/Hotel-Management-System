@@ -222,8 +222,8 @@ export default function Housekeeping() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Housekeeping</h1>
-          <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Manage cleaning, inspection, and maintenance tasks</p>
+          <h1 className="text-2xl font-bold text-navy-900 dark:text-cream-100">Housekeeping</h1>
+          <p className="text-navy-500 dark:text-navy-400 text-sm mt-1">Manage cleaning, inspection, and maintenance tasks</p>
         </div>
         <Button leftIcon={Plus} onClick={openAdd}>New Task</Button>
       </div>
@@ -235,7 +235,7 @@ export default function Housekeeping() {
         <StatCard title="Urgent" value={stats.urgent} icon={AlertTriangle} color="red" />
       </div>
 
-      <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
+      <div className="bg-white dark:bg-navy-800 rounded-xl border border-cream-200 dark:border-navy-700 shadow-sm">
         <div className="p-4">
           <Tabs tabs={tabList} activeTab={activeTab} onChange={handleTabChange} />
         </div>
@@ -268,16 +268,16 @@ export default function Housekeeping() {
         <>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {paginatedTasks.map((task) => (
-              <div key={task.id} className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition-all duration-200 p-5">
+              <div key={task.id} className="bg-white dark:bg-navy-800 rounded-xl border border-cream-200 dark:border-navy-700 shadow-sm hover:shadow-md transition-all duration-200 p-5">
                 <div className="flex items-start justify-between mb-3">
                   <div>
                     <div className="flex items-center gap-2">
-                      <h3 className="font-bold text-slate-900 dark:text-slate-100">Room {task.room_number}</h3>
+                      <h3 className="font-bold text-navy-900 dark:text-cream-100">Room {task.room_number}</h3>
                       <Badge variant={typeVariant[task.task_type] || 'default'} size="sm">
                         {task.task_type?.replace(/_/g, ' ')}
                       </Badge>
                     </div>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                    <p className="text-xs text-navy-500 dark:text-navy-400 mt-1">
                       {task.scheduled_date ? formatDate(task.scheduled_date) : ''} {task.scheduled_time || ''}
                     </p>
                   </div>
@@ -287,22 +287,22 @@ export default function Housekeeping() {
                 </div>
 
                 <div className="space-y-2 text-sm mb-4">
-                  <div className="flex items-center justify-between text-slate-600 dark:text-slate-400">
+                  <div className="flex items-center justify-between text-navy-600 dark:text-navy-400">
                     <span>Assigned to</span>
-                    <span className="font-medium text-slate-900 dark:text-slate-100">{task.assigned_to_name || 'Unassigned'}</span>
+                    <span className="font-medium text-navy-900 dark:text-cream-100">{task.assigned_to_name || 'Unassigned'}</span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-slate-600 dark:text-slate-400">Status</span>
+                    <span className="text-navy-600 dark:text-navy-400">Status</span>
                     <Badge variant={statusVariant[task.status] || 'default'} size="sm" dot>
                       {task.status?.replace(/_/g, ' ')}
                     </Badge>
                   </div>
                   {task.notes && (
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-2 line-clamp-2">{task.notes}</p>
+                    <p className="text-xs text-navy-500 dark:text-navy-400 mt-2 line-clamp-2">{task.notes}</p>
                   )}
                 </div>
 
-                <div className="flex items-center gap-2 pt-3 border-t border-slate-100 dark:border-slate-700">
+                <div className="flex items-center gap-2 pt-3 border-t border-cream-100 dark:border-navy-700">
                   {task.status === 'PENDING' && (
                     <Button variant="outline" size="sm" leftIcon={Play} className="flex-1" onClick={() => handleStatusChange(task.id, 'IN_PROGRESS')}>
                       Start
@@ -322,7 +322,7 @@ export default function Housekeeping() {
           </div>
           {totalPages > 1 && (
             <div className="flex items-center justify-between pt-2">
-              <span className="text-sm text-slate-500 dark:text-slate-400">Page {currentPage} of {totalPages}</span>
+              <span className="text-sm text-navy-500 dark:text-navy-400">Page {currentPage} of {totalPages}</span>
               <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setCurrentPage} />
             </div>
           )}
@@ -353,8 +353,8 @@ export default function Housekeeping() {
             <Input label="Scheduled Time" type="time" value={form.scheduled_time} onChange={(e) => setForm({ ...form, scheduled_time: e.target.value })} required error={formErrors.scheduled_time} />
           </div>
           <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-medium text-slate-700 dark:text-slate-300">Notes</label>
-            <textarea value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} rows={3} placeholder="Additional notes..." className="w-full px-3 py-2 text-sm rounded-lg border transition-all duration-200 bg-white text-slate-900 placeholder-slate-400 border-slate-300 hover:border-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:bg-slate-800 dark:text-slate-100 dark:placeholder-slate-500 dark:border-slate-600 dark:hover:border-slate-500 dark:focus:border-blue-400 dark:focus:ring-blue-400/20" />
+            <label className="text-sm font-medium text-navy-700 dark:text-cream-300">Notes</label>
+            <textarea value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} rows={3} placeholder="Additional notes..." className="w-full px-3 py-2 text-sm rounded-lg border transition-all duration-200 bg-white text-navy-900 placeholder-navy-400 border-cream-300 hover:border-navy-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:bg-navy-800 dark:text-cream-100 dark:placeholder-navy-500 dark:border-navy-600 dark:hover:border-navy-500 dark:focus:border-blue-400 dark:focus:ring-blue-400/20" />
           </div>
         </form>
       </Modal>

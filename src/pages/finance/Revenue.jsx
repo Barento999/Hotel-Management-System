@@ -169,8 +169,8 @@ export default function Revenue() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-slate-800 dark:text-white">Revenue</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">Track and manage revenue streams</p>
+          <h1 className="text-2xl font-bold text-navy-800 dark:text-white">Revenue</h1>
+          <p className="text-sm text-navy-500 dark:text-navy-400">Track and manage revenue streams</p>
         </div>
         <Button leftIcon={Plus} onClick={openAddModal}>
           Add Revenue
@@ -209,7 +209,7 @@ export default function Revenue() {
               </AreaChart>
             </ResponsiveContainer>
           ) : (
-            <div className="flex items-center justify-center h-[300px] text-slate-400 text-sm">No data</div>
+            <div className="flex items-center justify-center h-[300px] text-navy-400 text-sm">No data</div>
           )}
         </Card>
         <Card headerTitle="Revenue by Category">
@@ -235,7 +235,7 @@ export default function Revenue() {
               </PieChart>
             </ResponsiveContainer>
           ) : (
-            <div className="flex items-center justify-center h-[300px] text-slate-400 text-sm">No data</div>
+            <div className="flex items-center justify-center h-[300px] text-navy-400 text-sm">No data</div>
           )}
         </Card>
       </div>
@@ -244,31 +244,31 @@ export default function Revenue() {
         {loading ? (
           <div className="space-y-3">
             {Array.from({ length: 5 }).map((_, i) => (
-              <div key={i} className="h-12 bg-slate-100 dark:bg-slate-800 rounded-lg animate-pulse" />
+              <div key={i} className="h-12 bg-cream-100 dark:bg-navy-800 rounded-lg animate-pulse" />
             ))}
           </div>
         ) : revenues.length === 0 ? (
           <EmptyState icon={TrendingUp} title="No revenue entries" description="Record your first revenue entry to get started" />
         ) : (
-          <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+          <div className="overflow-x-auto rounded-xl border border-cream-200 dark:border-navy-700">
             <table className="w-full text-sm">
               <thead>
-                <tr className="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-700">
-                  <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase">Date</th>
-                  <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase">Description</th>
-                  <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase">Category</th>
-                  <th className="text-right px-4 py-3 text-xs font-semibold text-slate-500 uppercase">Amount</th>
-                  <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase">Recorded By</th>
-                  <th className="text-right px-4 py-3 text-xs font-semibold text-slate-500 uppercase">Actions</th>
+                <tr className="bg-cream-50 dark:bg-navy-800/50 border-b border-cream-200 dark:border-navy-700">
+                  <th className="text-left px-4 py-3 text-xs font-semibold text-navy-500 uppercase">Date</th>
+                  <th className="text-left px-4 py-3 text-xs font-semibold text-navy-500 uppercase">Description</th>
+                  <th className="text-left px-4 py-3 text-xs font-semibold text-navy-500 uppercase">Category</th>
+                  <th className="text-right px-4 py-3 text-xs font-semibold text-navy-500 uppercase">Amount</th>
+                  <th className="text-left px-4 py-3 text-xs font-semibold text-navy-500 uppercase">Recorded By</th>
+                  <th className="text-right px-4 py-3 text-xs font-semibold text-navy-500 uppercase">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200 dark:divide-slate-700">
+              <tbody className="divide-y divide-cream-200 dark:divide-navy-700">
                 {revenues.map((rev) => (
-                  <tr key={rev.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
-                    <td className="px-4 py-3 text-sm text-slate-600 dark:text-slate-400">
+                  <tr key={rev.id} className="hover:bg-cream-50 dark:hover:bg-navy-800/50 transition-colors">
+                    <td className="px-4 py-3 text-sm text-navy-600 dark:text-navy-400">
                       {formatDate(rev.date || rev.created_at)}
                     </td>
-                    <td className="px-4 py-3 text-sm font-medium text-slate-800 dark:text-white">
+                    <td className="px-4 py-3 text-sm font-medium text-navy-800 dark:text-white">
                       {rev.description}
                     </td>
                     <td className="px-4 py-3">
@@ -279,20 +279,20 @@ export default function Revenue() {
                     <td className="px-4 py-3 text-sm font-medium text-right text-emerald-600 dark:text-emerald-400">
                       {formatCurrency(rev.amount)}
                     </td>
-                    <td className="px-4 py-3 text-sm text-slate-600 dark:text-slate-400">
+                    <td className="px-4 py-3 text-sm text-navy-600 dark:text-navy-400">
                       {rev.recorded_by || rev.user?.full_name || 'System'}
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex items-center justify-end gap-1">
                         <button
                           onClick={() => openEditModal(rev)}
-                          className="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors"
+                          className="p-1.5 rounded-lg text-navy-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors"
                         >
                           <Edit2 size={16} />
                         </button>
                         <button
                           onClick={() => handleDelete(rev)}
-                          className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+                          className="p-1.5 rounded-lg text-navy-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
                         >
                           <Trash2 size={16} />
                         </button>

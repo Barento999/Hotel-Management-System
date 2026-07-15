@@ -87,11 +87,11 @@ export default function BookingDetail() {
     return (
       <div className="max-w-5xl mx-auto space-y-6">
         <div className="animate-pulse space-y-6">
-          <div className="h-6 bg-slate-200 dark:bg-slate-700 rounded w-32" />
-          <div className="h-48 bg-slate-200 dark:bg-slate-700 rounded-xl" />
+          <div className="h-6 bg-cream-200 dark:bg-navy-700 rounded w-32" />
+          <div className="h-48 bg-cream-200 dark:bg-navy-700 rounded-xl" />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="h-48 bg-slate-200 dark:bg-slate-700 rounded-xl" />
-            <div className="h-48 bg-slate-200 dark:bg-slate-700 rounded-xl" />
+            <div className="h-48 bg-cream-200 dark:bg-navy-700 rounded-xl" />
+            <div className="h-48 bg-cream-200 dark:bg-navy-700 rounded-xl" />
           </div>
         </div>
       </div>
@@ -103,16 +103,16 @@ export default function BookingDetail() {
       <div className="max-w-5xl mx-auto space-y-6">
         <button
           onClick={() => navigate('/bookings')}
-          className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200"
+          className="inline-flex items-center gap-2 text-sm text-navy-500 hover:text-navy-700 dark:text-navy-400 dark:hover:text-navy-200"
         >
           <ArrowLeft size={16} /> Back to Bookings
         </button>
         <div className="text-center py-20">
-          <CalendarCheck size={48} className="mx-auto text-slate-300 dark:text-slate-600 mb-4" strokeWidth={1.5} />
-          <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100 mb-2">
+          <CalendarCheck size={48} className="mx-auto text-navy-300 dark:text-navy-600 mb-4" strokeWidth={1.5} />
+          <h2 className="text-lg font-semibold text-navy-800 dark:text-cream-100 mb-2">
             {error ? 'Error Loading Booking' : 'Booking Not Found'}
           </h2>
-          <p className="text-slate-500 dark:text-slate-400 text-sm">
+          <p className="text-navy-500 dark:text-navy-400 text-sm">
             {error || "The booking you're looking for doesn't exist or has been removed."}
           </p>
           <Button className="mt-4" onClick={() => navigate('/bookings')}>
@@ -134,7 +134,7 @@ export default function BookingDetail() {
     <div className="max-w-5xl mx-auto space-y-6">
       <button
         onClick={() => navigate('/bookings')}
-        className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 transition-colors"
+        className="inline-flex items-center gap-2 text-sm text-navy-500 hover:text-navy-700 dark:text-navy-400 dark:hover:text-navy-200 transition-colors"
       >
         <ArrowLeft size={16} /> Back to Bookings
       </button>
@@ -142,14 +142,14 @@ export default function BookingDetail() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-3">
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">
+            <h1 className="text-2xl font-bold text-navy-800 dark:text-cream-100">
               Booking #{booking.booking_number || `BK-${String(booking.id).padStart(4, '0')}`}
             </h1>
             <Badge variant={STATUS_BADGE[booking.status] || 'default'} dot>
               {formatStatusLabel(booking.status)}
             </Badge>
           </div>
-          <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">
+          <p className="text-navy-500 dark:text-navy-400 text-sm mt-1">
             {booking.booking_type?.replace(/_/g, ' ') || 'Standard'} booking
             {booking.created_at && ` - Created ${formatDate(booking.created_at)}`}
           </p>
@@ -177,47 +177,47 @@ export default function BookingDetail() {
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5">
+        <div className="bg-white dark:bg-navy-800 rounded-xl border border-cream-300 dark:border-navy-700 p-5">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-lg bg-blue-50 dark:bg-blue-900/20">
               <CalendarCheck size={20} className="text-blue-600 dark:text-blue-400" />
             </div>
             <div>
-              <p className="text-xs text-slate-500 dark:text-slate-400">Check-in</p>
-              <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">{formatDate(booking.check_in_date)}</p>
+              <p className="text-xs text-navy-500 dark:text-navy-400">Check-in</p>
+              <p className="text-sm font-semibold text-navy-800 dark:text-cream-100">{formatDate(booking.check_in_date)}</p>
             </div>
           </div>
         </div>
-        <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5">
+        <div className="bg-white dark:bg-navy-800 rounded-xl border border-cream-300 dark:border-navy-700 p-5">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-lg bg-purple-50 dark:bg-purple-900/20">
               <CalendarCheck size={20} className="text-purple-600 dark:text-purple-400" />
             </div>
             <div>
-              <p className="text-xs text-slate-500 dark:text-slate-400">Check-out</p>
-              <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">{formatDate(booking.check_out_date)}</p>
+              <p className="text-xs text-navy-500 dark:text-navy-400">Check-out</p>
+              <p className="text-sm font-semibold text-navy-800 dark:text-cream-100">{formatDate(booking.check_out_date)}</p>
             </div>
           </div>
         </div>
-        <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5">
+        <div className="bg-white dark:bg-navy-800 rounded-xl border border-cream-300 dark:border-navy-700 p-5">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-lg bg-emerald-50 dark:bg-emerald-900/20">
               <Clock size={20} className="text-emerald-600 dark:text-emerald-400" />
             </div>
             <div>
-              <p className="text-xs text-slate-500 dark:text-slate-400">Duration</p>
-              <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">{nights} night{nights !== 1 ? 's' : ''}</p>
+              <p className="text-xs text-navy-500 dark:text-navy-400">Duration</p>
+              <p className="text-sm font-semibold text-navy-800 dark:text-cream-100">{nights} night{nights !== 1 ? 's' : ''}</p>
             </div>
           </div>
         </div>
-        <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5">
+        <div className="bg-white dark:bg-navy-800 rounded-xl border border-cream-300 dark:border-navy-700 p-5">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-lg bg-amber-50 dark:bg-amber-900/20">
               <DollarSign size={20} className="text-amber-600 dark:text-amber-400" />
             </div>
             <div>
-              <p className="text-xs text-slate-500 dark:text-slate-400">Total Amount</p>
-              <p className="text-sm font-bold text-slate-900 dark:text-slate-100">{formatCurrency(booking.total_amount)}</p>
+              <p className="text-xs text-navy-500 dark:text-navy-400">Total Amount</p>
+              <p className="text-sm font-bold text-navy-800 dark:text-cream-100">{formatCurrency(booking.total_amount)}</p>
             </div>
           </div>
         </div>
@@ -241,29 +241,29 @@ export default function BookingDetail() {
                 <User size={24} className="text-blue-600 dark:text-blue-400" />
               </div>
               <div>
-                <p className="font-semibold text-slate-900 dark:text-slate-100">
+                <p className="font-semibold text-navy-800 dark:text-cream-100">
                   {booking.guest_name || guest.full_name || '-'}
                 </p>
-                <p className="text-sm text-slate-500 dark:text-slate-400">
+                <p className="text-sm text-navy-500 dark:text-navy-400">
                   {booking.guest_email || guest.email || 'No email'}
                 </p>
               </div>
             </div>
             <div className="grid grid-cols-1 gap-3">
               <div className="flex items-center gap-3 text-sm">
-                <Phone size={16} className="text-slate-400 dark:text-slate-500" />
-                <span className="text-slate-700 dark:text-slate-300">{booking.guest_phone || guest.phone || '-'}</span>
+                <Phone size={16} className="text-navy-400 dark:text-navy-500" />
+                <span className="text-navy-700 dark:text-navy-300">{booking.guest_phone || guest.phone || '-'}</span>
               </div>
               {guest.address && (
                 <div className="flex items-center gap-3 text-sm">
-                  <MapPin size={16} className="text-slate-400 dark:text-slate-500" />
-                  <span className="text-slate-700 dark:text-slate-300">{guest.address}</span>
+                  <MapPin size={16} className="text-navy-400 dark:text-navy-500" />
+                  <span className="text-navy-700 dark:text-navy-300">{guest.address}</span>
                 </div>
               )}
               {guest.id_number && (
                 <div className="flex items-center gap-3 text-sm">
-                  <FileText size={16} className="text-slate-400 dark:text-slate-500" />
-                  <span className="text-slate-700 dark:text-slate-300">
+                  <FileText size={16} className="text-navy-400 dark:text-navy-500" />
+                  <span className="text-navy-700 dark:text-navy-300">
                     {guest.id_type?.replace(/_/g, ' ') || 'ID'}: {guest.id_number}
                   </span>
                 </div>
@@ -289,33 +289,33 @@ export default function BookingDetail() {
                 <BedDouble size={24} className="text-emerald-600 dark:text-emerald-400" />
               </div>
               <div>
-                <p className="font-semibold text-slate-900 dark:text-slate-100">
+                <p className="font-semibold text-navy-800 dark:text-cream-100">
                   Room {booking.room_number || room.room_number || '-'}
                 </p>
-                <p className="text-sm text-slate-500 dark:text-slate-400">
+                <p className="text-sm text-navy-500 dark:text-navy-400">
                   {booking.room_type || room.room_type || '-'}
                 </p>
               </div>
             </div>
             <div className="grid grid-cols-2 gap-3">
-              <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50">
-                <p className="text-xs text-slate-500 dark:text-slate-400">Floor</p>
-                <p className="text-sm font-medium text-slate-900 dark:text-slate-100">{booking.floor || room.floor || '-'}</p>
+              <div className="p-3 rounded-lg bg-cream-50 dark:bg-navy-800/50">
+                <p className="text-xs text-navy-500 dark:text-navy-400">Floor</p>
+                <p className="text-sm font-medium text-navy-800 dark:text-cream-100">{booking.floor || room.floor || '-'}</p>
               </div>
-              <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50">
-                <p className="text-xs text-slate-500 dark:text-slate-400">Price/Night</p>
-                <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
+              <div className="p-3 rounded-lg bg-cream-50 dark:bg-navy-800/50">
+                <p className="text-xs text-navy-500 dark:text-navy-400">Price/Night</p>
+                <p className="text-sm font-medium text-navy-800 dark:text-cream-100">
                   {formatCurrency(booking.price_per_night || room.price_per_night)}
                 </p>
               </div>
-              <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50">
-                <p className="text-xs text-slate-500 dark:text-slate-400">Capacity</p>
-                <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
+              <div className="p-3 rounded-lg bg-cream-50 dark:bg-navy-800/50">
+                <p className="text-xs text-navy-500 dark:text-navy-400">Capacity</p>
+                <p className="text-sm font-medium text-navy-800 dark:text-cream-100">
                   {room.capacity ? `${room.capacity} guests` : '-'}
                 </p>
               </div>
-              <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50">
-                <p className="text-xs text-slate-500 dark:text-slate-400">Room Status</p>
+              <div className="p-3 rounded-lg bg-cream-50 dark:bg-navy-800/50">
+                <p className="text-xs text-navy-500 dark:text-navy-400">Room Status</p>
                 <Badge variant={room.status === 'OCCUPIED' ? 'danger' : room.status === 'AVAILABLE' ? 'success' : 'default'} size="sm">
                   {room.status?.replace(/_/g, ' ') || '-'}
                 </Badge>
@@ -331,7 +331,7 @@ export default function BookingDetail() {
             {booking.payments.map((payment, idx) => (
               <div
                 key={payment.id || idx}
-                className="flex items-center justify-between p-4 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors"
+                className="flex items-center justify-between p-4 rounded-lg border border-cream-300 dark:border-navy-700 hover:bg-cream-50 dark:hover:bg-navy-800/50 transition-colors"
               >
                 <div className="flex items-center gap-3">
                   <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
@@ -350,10 +350,10 @@ export default function BookingDetail() {
                     } />
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                    <p className="text-sm font-semibold text-navy-800 dark:text-cream-100">
                       {formatCurrency(payment.amount)}
                     </p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                    <p className="text-xs text-navy-500 dark:text-navy-400">
                       {payment.payment_method?.replace(/_/g, ' ') || '-'} {payment.reference_number ? `• ${payment.reference_number}` : ''}
                     </p>
                   </div>
@@ -365,7 +365,7 @@ export default function BookingDetail() {
                   >
                     {payment.status}
                   </Badge>
-                  <p className="text-xs text-slate-400 dark:text-slate-500 mt-1">
+                  <p className="text-xs text-navy-400 dark:text-navy-500 mt-1">
                     {formatDate(payment.created_at || payment.payment_date)}
                   </p>
                 </div>
@@ -374,15 +374,15 @@ export default function BookingDetail() {
           </div>
         ) : (
           <div className="text-center py-8">
-            <CreditCard size={32} className="mx-auto text-slate-300 dark:text-slate-600 mb-2" />
-            <p className="text-sm text-slate-500 dark:text-slate-400">No payments recorded for this booking</p>
+            <CreditCard size={32} className="mx-auto text-navy-300 dark:text-navy-600 mb-2" />
+            <p className="text-sm text-navy-500 dark:text-navy-400">No payments recorded for this booking</p>
           </div>
         )}
       </Card>
 
       {booking.notes && (
         <Card headerTitle="Notes">
-          <p className="text-sm text-slate-700 dark:text-slate-300 whitespace-pre-wrap">{booking.notes}</p>
+          <p className="text-sm text-navy-700 dark:text-navy-300 whitespace-pre-wrap">{booking.notes}</p>
         </Card>
       )}
     </div>

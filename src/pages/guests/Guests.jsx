@@ -215,7 +215,7 @@ export default function Guests() {
           <Avatar name={val} size="sm" />
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-medium text-slate-900 dark:text-slate-100">{val}</span>
+              <span className="font-medium text-navy-900 dark:text-cream-100">{val}</span>
               {row.is_vip && (
                 <Badge variant="warning" size="sm">
                   <Star size={10} /> VIP
@@ -236,7 +236,7 @@ export default function Guests() {
       label: 'Email',
       sortable: true,
       render: (val) => (
-        <span className="text-slate-500 dark:text-slate-400">{val || '-'}</span>
+        <span className="text-navy-500 dark:text-navy-400">{val || '-'}</span>
       ),
     },
     {
@@ -299,15 +299,15 @@ export default function Guests() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Guests</h1>
-          <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Manage guest profiles and loyalty</p>
+          <h1 className="text-2xl font-bold text-navy-900 dark:text-cream-100">Guests</h1>
+          <p className="text-navy-500 dark:text-navy-400 text-sm mt-1">Manage guest profiles and loyalty</p>
         </div>
         <Button leftIcon={Plus} onClick={openAdd}>
           Add Guest
         </Button>
       </div>
 
-      <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm p-4">
+      <div className="bg-white dark:bg-navy-800 rounded-xl border border-cream-200 dark:border-navy-700 shadow-sm p-4">
         <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
           <SearchInput
             value={search}
@@ -344,12 +344,12 @@ export default function Guests() {
       <div className="md:hidden space-y-3">
         {loading ? (
           Array.from({ length: 4 }).map((_, i) => (
-            <div key={i} className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4 animate-pulse">
+            <div key={i} className="bg-white dark:bg-navy-800 rounded-xl border border-cream-200 dark:border-navy-700 p-4 animate-pulse">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-slate-200 dark:bg-slate-700 rounded-full" />
+                <div className="w-10 h-10 bg-cream-200 dark:bg-navy-700 rounded-full" />
                 <div className="flex-1 space-y-2">
-                  <div className="h-4 bg-slate-200 dark:bg-slate-700 rounded w-1/3" />
-                  <div className="h-3 bg-slate-200 dark:bg-slate-700 rounded w-1/2" />
+                  <div className="h-4 bg-cream-200 dark:bg-navy-700 rounded w-1/3" />
+                  <div className="h-3 bg-cream-200 dark:bg-navy-700 rounded w-1/2" />
                 </div>
               </div>
             </div>
@@ -370,14 +370,14 @@ export default function Guests() {
           paginatedGuests.map((guest) => (
             <div
               key={guest.id}
-              className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4 cursor-pointer hover:shadow-md transition-shadow"
+              className="bg-white dark:bg-navy-800 rounded-xl border border-cream-200 dark:border-navy-700 p-4 cursor-pointer hover:shadow-md transition-shadow"
               onClick={() => navigate(`/guests/${guest.id}`)}
             >
               <div className="flex items-center gap-3">
                 <Avatar name={guest.full_name} size="md" />
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
-                    <p className="font-semibold text-slate-900 dark:text-slate-100 truncate">
+                    <p className="font-semibold text-navy-900 dark:text-cream-100 truncate">
                       {guest.full_name}
                     </p>
                     {guest.is_vip && (
@@ -391,12 +391,12 @@ export default function Guests() {
                       </Badge>
                     )}
                   </div>
-                  <p className="text-sm text-slate-500 dark:text-slate-400 truncate">
+                  <p className="text-sm text-navy-500 dark:text-navy-400 truncate">
                     {guest.email || guest.phone || '-'}
                   </p>
                 </div>
                 <div className="text-right shrink-0">
-                  <p className="text-xs text-slate-400 dark:text-slate-500">
+                  <p className="text-xs text-navy-400 dark:text-navy-500">
                     {guest.loyalty_points || 0} pts
                   </p>
                   <Button
@@ -418,14 +418,14 @@ export default function Guests() {
 
       {filteredGuests.length > 0 && (
         <div className="flex items-center justify-between pt-2">
-          <span className="text-sm text-slate-500 dark:text-slate-400">
+          <span className="text-sm text-navy-500 dark:text-navy-400">
             {filteredGuests.length} guest{filteredGuests.length !== 1 ? 's' : ''} found
           </span>
           <div className="flex items-center gap-3">
             <select
               value={perPage}
               onChange={(e) => setPerPage(Number(e.target.value))}
-              className="text-sm border border-slate-300 dark:border-slate-600 rounded-lg px-2 py-1 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300"
+              className="text-sm border border-cream-300 dark:border-navy-600 rounded-lg px-2 py-1 bg-white dark:bg-navy-800 text-navy-700 dark:text-cream-300"
             >
               <option value={10}>10 / page</option>
               <option value={25}>25 / page</option>
@@ -515,8 +515,8 @@ export default function Guests() {
             />
           </div>
 
-          <div className="border-t border-slate-200 dark:border-slate-700 pt-4">
-            <h4 className="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3">Emergency Contact</h4>
+          <div className="border-t border-cream-200 dark:border-navy-700 pt-4">
+            <h4 className="text-sm font-semibold text-navy-700 dark:text-cream-300 mb-3">Emergency Contact</h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Input
                 label="Contact Name"
@@ -533,29 +533,29 @@ export default function Guests() {
             </div>
           </div>
 
-          <div className="border-t border-slate-200 dark:border-slate-700 pt-4 space-y-3">
-            <div className="flex items-center justify-between p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
+          <div className="border-t border-cream-200 dark:border-navy-700 pt-4 space-y-3">
+            <div className="flex items-center justify-between p-3 rounded-lg border border-cream-200 dark:border-navy-700 bg-cream-50 dark:bg-navy-800/50">
               <div>
-                <p className="text-sm font-medium text-slate-700 dark:text-slate-300">VIP Status</p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">Mark this guest as a VIP</p>
+                <p className="text-sm font-medium text-navy-700 dark:text-cream-300">VIP Status</p>
+                <p className="text-xs text-navy-500 dark:text-navy-400">Mark this guest as a VIP</p>
               </div>
               <button
                 type="button"
                 onClick={() => setForm({ ...form, is_vip: !form.is_vip })}
-                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${form.is_vip ? 'bg-amber-500' : 'bg-slate-300 dark:bg-slate-600'}`}
+                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${form.is_vip ? 'bg-amber-500' : 'bg-cream-300 dark:bg-navy-600'}`}
               >
                 <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${form.is_vip ? 'translate-x-6' : 'translate-x-1'}`} />
               </button>
             </div>
-            <div className="flex items-center justify-between p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
+            <div className="flex items-center justify-between p-3 rounded-lg border border-cream-200 dark:border-navy-700 bg-cream-50 dark:bg-navy-800/50">
               <div>
-                <p className="text-sm font-medium text-slate-700 dark:text-slate-300">Blacklist</p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">Block this guest from future bookings</p>
+                <p className="text-sm font-medium text-navy-700 dark:text-cream-300">Blacklist</p>
+                <p className="text-xs text-navy-500 dark:text-navy-400">Block this guest from future bookings</p>
               </div>
               <button
                 type="button"
                 onClick={() => setForm({ ...form, is_blacklisted: !form.is_blacklisted })}
-                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${form.is_blacklisted ? 'bg-red-500' : 'bg-slate-300 dark:bg-slate-600'}`}
+                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${form.is_blacklisted ? 'bg-red-500' : 'bg-cream-300 dark:bg-navy-600'}`}
               >
                 <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${form.is_blacklisted ? 'translate-x-6' : 'translate-x-1'}`} />
               </button>

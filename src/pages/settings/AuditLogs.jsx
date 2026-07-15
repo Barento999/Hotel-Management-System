@@ -109,8 +109,8 @@ export default function AuditLogs() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-800 dark:text-white">Audit Logs</h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400">System audit trail and activity logs</p>
+        <h1 className="text-2xl font-bold text-navy-800 dark:text-white">Audit Logs</h1>
+        <p className="text-sm text-navy-500 dark:text-navy-400">System audit trail and activity logs</p>
       </div>
 
       <Card>
@@ -132,11 +132,11 @@ export default function AuditLogs() {
             <DatePicker value={dateTo} onChange={(e) => setDateTo(e.target.value)} className="w-40" />
           </div>
           <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-medium text-slate-700 dark:text-slate-300">User:</label>
+            <label className="text-sm font-medium text-navy-700 dark:text-cream-300">User:</label>
             <select
               value={userFilter}
               onChange={(e) => setUserFilter(e.target.value)}
-              className="px-3 py-2 text-sm rounded-lg border border-slate-300 hover:border-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:bg-slate-800 dark:text-slate-100 dark:border-slate-600 dark:hover:border-slate-500 dark:focus:border-blue-400 appearance-none pr-8 transition-all duration-200"
+              className="px-3 py-2 text-sm rounded-lg border border-cream-300 hover:border-navy-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:bg-navy-800 dark:text-cream-100 dark:border-navy-600 dark:hover:border-navy-500 dark:focus:border-blue-400 appearance-none pr-8 transition-all duration-200"
             >
               <option value="">All Users</option>
               {uniqueUsers.map((u) => (
@@ -149,46 +149,46 @@ export default function AuditLogs() {
         {loading ? (
           <div className="space-y-3">
             {Array.from({ length: 8 }).map((_, i) => (
-              <div key={i} className="h-12 bg-slate-100 dark:bg-slate-800 rounded-lg animate-pulse" />
+              <div key={i} className="h-12 bg-cream-100 dark:bg-navy-800 rounded-lg animate-pulse" />
             ))}
           </div>
         ) : pagedLogs.length === 0 ? (
           <EmptyState icon={Shield} title="No audit logs found" description="Activity logs will appear here" />
         ) : (
           <>
-            <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+            <div className="overflow-x-auto rounded-xl border border-cream-200 dark:border-navy-700">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-700">
-                    <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase w-8"></th>
-                    <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase">Timestamp</th>
-                    <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase">User</th>
-                    <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase">Action</th>
-                    <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase">Entity</th>
-                    <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase">Details</th>
-                    <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase">IP Address</th>
+                  <tr className="bg-cream-50 dark:bg-navy-800/50 border-b border-cream-200 dark:border-navy-700">
+                    <th className="text-left px-4 py-3 text-xs font-semibold text-navy-500 uppercase w-8"></th>
+                    <th className="text-left px-4 py-3 text-xs font-semibold text-navy-500 uppercase">Timestamp</th>
+                    <th className="text-left px-4 py-3 text-xs font-semibold text-navy-500 uppercase">User</th>
+                    <th className="text-left px-4 py-3 text-xs font-semibold text-navy-500 uppercase">Action</th>
+                    <th className="text-left px-4 py-3 text-xs font-semibold text-navy-500 uppercase">Entity</th>
+                    <th className="text-left px-4 py-3 text-xs font-semibold text-navy-500 uppercase">Details</th>
+                    <th className="text-left px-4 py-3 text-xs font-semibold text-navy-500 uppercase">IP Address</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200 dark:divide-slate-700">
+                <tbody className="divide-y divide-cream-200 dark:divide-navy-700">
                   {pagedLogs.map((log) => (
                     <Fragment key={log.id}>
                       <tr
-                        className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer"
+                        className="hover:bg-cream-50 dark:hover:bg-navy-800/50 transition-colors cursor-pointer"
                         onClick={() => log.old_values || log.new_values ? toggleExpand(log.id) : undefined}
                       >
                         <td className="px-4 py-3">
                           {(log.old_values || log.new_values) && (
                             expandedRow === log.id ? (
-                              <ChevronDown size={16} className="text-slate-400" />
+                              <ChevronDown size={16} className="text-navy-400" />
                             ) : (
-                              <ChevronRight size={16} className="text-slate-400" />
+                              <ChevronRight size={16} className="text-navy-400" />
                             )
                           )}
                         </td>
-                        <td className="px-4 py-3 text-sm text-slate-600 dark:text-slate-400 whitespace-nowrap">
+                        <td className="px-4 py-3 text-sm text-navy-600 dark:text-navy-400 whitespace-nowrap">
                           {formatDateTime(log.created_at || log.timestamp)}
                         </td>
-                        <td className="px-4 py-3 text-sm font-medium text-slate-800 dark:text-white">
+                        <td className="px-4 py-3 text-sm font-medium text-navy-800 dark:text-white">
                           {log.user?.full_name || log.user_name || 'System'}
                         </td>
                         <td className="px-4 py-3">
@@ -196,32 +196,32 @@ export default function AuditLogs() {
                             {log.action}
                           </Badge>
                         </td>
-                        <td className="px-4 py-3 text-sm text-slate-600 dark:text-slate-400">
+                        <td className="px-4 py-3 text-sm text-navy-600 dark:text-navy-400">
                           {log.entity || log.entity_type || '-'}
                         </td>
-                        <td className="px-4 py-3 text-sm text-slate-500 dark:text-slate-400 truncate max-w-xs">
+                        <td className="px-4 py-3 text-sm text-navy-500 dark:text-navy-400 truncate max-w-xs">
                           {log.details || log.description || '-'}
                         </td>
-                        <td className="px-4 py-3 text-sm text-slate-500 dark:text-slate-400 font-mono">
+                        <td className="px-4 py-3 text-sm text-navy-500 dark:text-navy-400 font-mono">
                           {log.ip_address || log.ip || '-'}
                         </td>
                       </tr>
                       {expandedRow === log.id && (log.old_values || log.new_values) && (
                         <tr key={`${log.id}-expanded`}>
-                          <td colSpan={7} className="px-4 py-3 bg-slate-50 dark:bg-slate-800/30">
+                          <td colSpan={7} className="px-4 py-3 bg-cream-50 dark:bg-navy-800/30">
                             <div className="grid gap-4 md:grid-cols-2">
                               {log.old_values && (
                                 <div>
-                                  <p className="text-xs font-semibold text-slate-500 uppercase mb-2">Old Values</p>
-                                  <pre className="text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg p-3 overflow-x-auto text-slate-700 dark:text-slate-300">
+                                  <p className="text-xs font-semibold text-navy-500 uppercase mb-2">Old Values</p>
+                                  <pre className="text-xs bg-white dark:bg-navy-900 border border-cream-200 dark:border-navy-700 rounded-lg p-3 overflow-x-auto text-navy-700 dark:text-cream-300">
                                     {typeof log.old_values === 'string' ? log.old_values : JSON.stringify(log.old_values, null, 2)}
                                   </pre>
                                 </div>
                               )}
                               {log.new_values && (
                                 <div>
-                                  <p className="text-xs font-semibold text-slate-500 uppercase mb-2">New Values</p>
-                                  <pre className="text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg p-3 overflow-x-auto text-slate-700 dark:text-slate-300">
+                                  <p className="text-xs font-semibold text-navy-500 uppercase mb-2">New Values</p>
+                                  <pre className="text-xs bg-white dark:bg-navy-900 border border-cream-200 dark:border-navy-700 rounded-lg p-3 overflow-x-auto text-navy-700 dark:text-cream-300">
                                     {typeof log.new_values === 'string' ? log.new_values : JSON.stringify(log.new_values, null, 2)}
                                   </pre>
                                 </div>

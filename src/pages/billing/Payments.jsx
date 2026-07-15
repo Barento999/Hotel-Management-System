@@ -297,7 +297,7 @@ export default function Payments() {
       key: 'amount',
       label: 'Amount',
       sortable: true,
-      render: (val) => <span className="font-bold text-slate-900 dark:text-slate-100">{formatCurrency(val)}</span>,
+      render: (val) => <span className="font-bold text-navy-900 dark:text-cream-100">{formatCurrency(val)}</span>,
     },
     {
       key: 'payment_method',
@@ -357,8 +357,8 @@ export default function Payments() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Payments</h1>
-          <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Track and manage all transactions</p>
+          <h1 className="text-2xl font-bold text-navy-900 dark:text-cream-100">Payments</h1>
+          <p className="text-navy-500 dark:text-navy-400 text-sm mt-1">Track and manage all transactions</p>
         </div>
         <Button leftIcon={Plus} onClick={openRecord}>
           Record Payment
@@ -398,13 +398,13 @@ export default function Payments() {
           return (
             <div
               key={method.value}
-              className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4 text-center"
+              className="bg-white dark:bg-navy-800 rounded-xl border border-cream-200 dark:border-navy-700 p-4 text-center"
             >
               <div className={`inline-flex p-2 rounded-lg mb-2 ${METHOD_COLORS[method.value] || METHOD_COLORS.CASH}`}>
                 <Icon size={18} />
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400">{method.label}</p>
-              <p className="text-sm font-bold text-slate-900 dark:text-slate-100 mt-0.5">
+              <p className="text-xs text-navy-500 dark:text-navy-400">{method.label}</p>
+              <p className="text-sm font-bold text-navy-900 dark:text-cream-100 mt-0.5">
                 {formatCurrency(methodBreakdown[method.value] || 0)}
               </p>
             </div>
@@ -412,7 +412,7 @@ export default function Payments() {
         })}
       </div>
 
-      <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm p-4">
+      <div className="bg-white dark:bg-navy-800 rounded-xl border border-cream-200 dark:border-navy-700 shadow-sm p-4">
         <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
           <SearchInput
             value={search}
@@ -452,14 +452,14 @@ export default function Payments() {
 
       {filteredPayments.length > 0 && (
         <div className="flex items-center justify-between pt-2">
-          <span className="text-sm text-slate-500 dark:text-slate-400">
+          <span className="text-sm text-navy-500 dark:text-navy-400">
             {filteredPayments.length} transaction{filteredPayments.length !== 1 ? 's' : ''} found
           </span>
           <div className="flex items-center gap-3">
             <select
               value={perPage}
               onChange={(e) => setPerPage(Number(e.target.value))}
-              className="text-sm border border-slate-300 dark:border-slate-600 rounded-lg px-2 py-1 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300"
+              className="text-sm border border-cream-300 dark:border-navy-600 rounded-lg px-2 py-1 bg-white dark:bg-navy-800 text-navy-700 dark:text-cream-300"
             >
               <option value={10}>10 / page</option>
               <option value={25}>25 / page</option>
@@ -523,7 +523,7 @@ export default function Payments() {
             placeholder="Transaction reference (optional)"
           />
           <div>
-            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+            <label className="block text-sm font-medium text-navy-700 dark:text-cream-300 mb-1.5">
               Notes
             </label>
             <textarea
@@ -531,7 +531,7 @@ export default function Payments() {
               onChange={(e) => setForm({ ...form, notes: e.target.value })}
               rows={3}
               placeholder="Payment notes (optional)..."
-              className="w-full px-3 py-2 text-sm rounded-lg border transition-all duration-200 bg-white text-slate-900 placeholder-slate-400 border-slate-300 hover:border-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:bg-slate-800 dark:text-slate-100 dark:placeholder-slate-500 dark:border-slate-600 dark:hover:border-slate-500 dark:focus:border-blue-400 dark:focus:ring-blue-400/20"
+              className="w-full px-3 py-2 text-sm rounded-lg border transition-all duration-200 bg-white text-navy-900 placeholder-navy-400 border-cream-300 hover:border-navy-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:bg-navy-800 dark:text-cream-100 dark:placeholder-navy-500 dark:border-navy-600 dark:hover:border-navy-500 dark:focus:border-blue-400 dark:focus:ring-blue-400/20"
             />
           </div>
         </form>
@@ -553,16 +553,16 @@ export default function Payments() {
       >
         {selectedPayment && (
           <form onSubmit={handleRefund} className="space-y-4">
-            <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+            <div className="p-3 rounded-lg bg-cream-50 dark:bg-navy-800/50 border border-cream-200 dark:border-navy-700">
               <div className="flex items-center justify-between">
-                <span className="text-sm text-slate-500 dark:text-slate-400">Original Payment</span>
-                <span className="font-bold text-slate-900 dark:text-slate-100">
+                <span className="text-sm text-navy-500 dark:text-navy-400">Original Payment</span>
+                <span className="font-bold text-navy-900 dark:text-cream-100">
                   {formatCurrency(selectedPayment.amount)}
                 </span>
               </div>
               <div className="flex items-center justify-between mt-1">
-                <span className="text-sm text-slate-500 dark:text-slate-400">Method</span>
-                <span className="text-sm text-slate-700 dark:text-slate-300">
+                <span className="text-sm text-navy-500 dark:text-navy-400">Method</span>
+                <span className="text-sm text-navy-700 dark:text-cream-300">
                   {selectedPayment.payment_method?.replace(/_/g, ' ')}
                 </span>
               </div>
@@ -578,7 +578,7 @@ export default function Payments() {
               required
             />
             <div>
-              <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+              <label className="block text-sm font-medium text-navy-700 dark:text-cream-300 mb-1.5">
                 Reason
               </label>
               <textarea
@@ -586,7 +586,7 @@ export default function Payments() {
                 onChange={(e) => setRefundReason(e.target.value)}
                 rows={3}
                 placeholder="Reason for refund..."
-                className="w-full px-3 py-2 text-sm rounded-lg border transition-all duration-200 bg-white text-slate-900 placeholder-slate-400 border-slate-300 hover:border-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:bg-slate-800 dark:text-slate-100 dark:placeholder-slate-500 dark:border-slate-600 dark:hover:border-slate-500 dark:focus:border-blue-400 dark:focus:ring-blue-400/20"
+                className="w-full px-3 py-2 text-sm rounded-lg border transition-all duration-200 bg-white text-navy-900 placeholder-navy-400 border-cream-300 hover:border-navy-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:bg-navy-800 dark:text-cream-100 dark:placeholder-navy-500 dark:border-navy-600 dark:hover:border-navy-500 dark:focus:border-blue-400 dark:focus:ring-blue-400/20"
               />
             </div>
           </form>

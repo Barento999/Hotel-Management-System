@@ -173,9 +173,9 @@ export default function Inventory() {
     { key: 'item_name', label: 'Item', sortable: true, render: (val) => <span className="font-medium">{val}</span> },
     { key: 'type', label: 'Type', sortable: true, render: (val) => { const c = { IN: 'success', OUT: 'danger', ADJUSTMENT: 'warning' }; return <Badge variant={c[val] || 'default'} size="sm">{val}</Badge>; } },
     { key: 'quantity', label: 'Quantity', sortable: true },
-    { key: 'reference', label: 'Reference', sortable: true, render: (val) => <span className="text-sm text-slate-500 dark:text-slate-400">{val || '-'}</span> },
+    { key: 'reference', label: 'Reference', sortable: true, render: (val) => <span className="text-sm text-navy-500 dark:text-navy-400">{val || '-'}</span> },
     { key: 'performed_by_name', label: 'By', sortable: true, render: (val) => <span className="text-sm">{val || '-'}</span> },
-    { key: 'notes', label: 'Notes', render: (val) => <span className="text-sm text-slate-500 dark:text-slate-400 line-clamp-1">{val || '-'}</span> },
+    { key: 'notes', label: 'Notes', render: (val) => <span className="text-sm text-navy-500 dark:text-navy-400 line-clamp-1">{val || '-'}</span> },
   ];
 
   const tabList = [{ key: 'items', label: 'Items', icon: Package, count: items.length }, { key: 'categories', label: 'Categories', icon: Tag, count: categories.length }, { key: 'transactions', label: 'Transactions', icon: RefreshCw, count: transactions.length }];
@@ -185,8 +185,8 @@ export default function Inventory() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Inventory</h1>
-            <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Manage stock, categories, and transactions</p>
+            <h1 className="text-2xl font-bold text-navy-900 dark:text-cream-100">Inventory</h1>
+            <p className="text-navy-500 dark:text-navy-400 text-sm mt-1">Manage stock, categories, and transactions</p>
           </div>
           {lowStockItems.length > 0 && <Badge variant="danger" size="sm" dot><AlertTriangle size={12} />{lowStockItems.length} Low Stock</Badge>}
         </div>
@@ -204,7 +204,7 @@ export default function Inventory() {
         </div>
       )}
 
-      <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
+      <div className="bg-white dark:bg-navy-800 rounded-xl border border-cream-200 dark:border-navy-700 shadow-sm">
         <div className="p-4"><Tabs tabs={tabList} activeTab={activeTab} onChange={setActiveTab} /></div>
         {activeTab === 'items' && <div className="px-4 pb-4"><div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center"><SearchInput value={itemSearch} onChange={handleItemSearch} placeholder="Search items..." className="flex-1 min-w-0" /><FilterDropdown label="Category" options={catOptions} value={itemCategoryFilter} onChange={handleItemCatFilter} placeholder="All" />{(itemSearch || itemCategoryFilter) && <Button variant="ghost" size="sm" leftIcon={X} onClick={() => { setItemSearch(''); setItemCategoryFilter(''); }}>Clear</Button>}</div></div>}
         {activeTab === 'transactions' && <div className="px-4 pb-4"><div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center"><SearchInput value={txSearch} onChange={handleTxSearch} placeholder="Search transactions..." className="flex-1 min-w-0" /><FilterDropdown label="Type" options={TX_TYPE_OPTIONS} value={txTypeFilter} onChange={handleTxTypeFilter} placeholder="All Types" /></div></div>}
@@ -212,7 +212,7 @@ export default function Inventory() {
 
       {activeTab === 'items' && (loading ? <LoadingSkeleton rows={5} columns={8} /> : paginatedItems.length === 0 ? <EmptyState icon={Package} title="No items found" description="Add your first inventory item" actionLabel="Add Item" onAction={openAddItem} /> : <>
         <DataTable columns={itemColumns} data={paginatedItems} />
-        {itemTotalPages > 1 && <div className="flex items-center justify-between pt-2"><span className="text-sm text-slate-500 dark:text-slate-400">Page {itemCurrentPage} of {itemTotalPages}</span><Pagination currentPage={itemCurrentPage} totalPages={itemTotalPages} onPageChange={setItemCurrentPage} /></div>}
+        {itemTotalPages > 1 && <div className="flex items-center justify-between pt-2"><span className="text-sm text-navy-500 dark:text-navy-400">Page {itemCurrentPage} of {itemTotalPages}</span><Pagination currentPage={itemCurrentPage} totalPages={itemTotalPages} onPageChange={setItemCurrentPage} /></div>}
       </>)}
 
       {activeTab === 'categories' && (loading ? <LoadingSkeleton rows={3} columns={3} /> : categories.length === 0 ? <EmptyState icon={Tag} title="No categories" description="Add your first category" actionLabel="Add Category" onAction={openAddCat} /> : (
@@ -223,8 +223,8 @@ export default function Inventory() {
                 <div className="w-10 h-10 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center mb-3"><Tag size={20} className="text-blue-600 dark:text-blue-400" /></div>
                 <Button variant="ghost" size="sm" onClick={() => openEditCat(cat)}><Edit2 size={14} /></Button>
               </div>
-              <h3 className="font-bold text-slate-900 dark:text-slate-100 mb-1">{cat.name}</h3>
-              <p className="text-sm text-slate-500 dark:text-slate-400 mb-3">{cat.description || 'No description'}</p>
+              <h3 className="font-bold text-navy-900 dark:text-cream-100 mb-1">{cat.name}</h3>
+              <p className="text-sm text-navy-500 dark:text-navy-400 mb-3">{cat.description || 'No description'}</p>
               <Badge variant="default" size="sm">{items.filter((i) => i.category_id === cat.id).length} items</Badge>
             </Card>
           ))}
@@ -233,7 +233,7 @@ export default function Inventory() {
 
       {activeTab === 'transactions' && (loading ? <LoadingSkeleton rows={5} columns={7} /> : paginatedTx.length === 0 ? <EmptyState icon={RefreshCw} title="No transactions" description="Record your first transaction" actionLabel="Record Transaction" onAction={() => { setTxForm(emptyTransaction); setTxFormErrors({}); setShowTxModal(true); }} /> : <>
         <DataTable columns={txColumns} data={paginatedTx} />
-        {txTotalPages > 1 && <div className="flex items-center justify-between pt-2"><span className="text-sm text-slate-500 dark:text-slate-400">Page {txCurrentPage} of {txTotalPages}</span><Pagination currentPage={txCurrentPage} totalPages={txTotalPages} onPageChange={setTxCurrentPage} /></div>}
+        {txTotalPages > 1 && <div className="flex items-center justify-between pt-2"><span className="text-sm text-navy-500 dark:text-navy-400">Page {txCurrentPage} of {txTotalPages}</span><Pagination currentPage={txCurrentPage} totalPages={txTotalPages} onPageChange={setTxCurrentPage} /></div>}
       </>)}
 
       <Modal isOpen={showItemModal} onClose={() => setShowItemModal(false)} title={editingItem ? 'Edit Item' : 'Add Item'} size="lg" footer={<><Button variant="ghost" onClick={() => setShowItemModal(false)}>Cancel</Button><Button onClick={handleItemSubmit} loading={itemSubmitting}>{editingItem ? 'Update Item' : 'Create Item'}</Button></>}>
@@ -243,8 +243,8 @@ export default function Inventory() {
             <Select label="Category" options={catOptions} value={itemForm.category_id} onChange={(e) => setItemForm({ ...itemForm, category_id: e.target.value })} placeholder="Select category" />
           </div>
           <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-medium text-slate-700 dark:text-slate-300">Description</label>
-            <textarea value={itemForm.description} onChange={(e) => setItemForm({ ...itemForm, description: e.target.value })} rows={2} className="w-full px-3 py-2 text-sm rounded-lg border transition-all duration-200 bg-white text-slate-900 placeholder-slate-400 border-slate-300 hover:border-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:bg-slate-800 dark:text-slate-100 dark:placeholder-slate-500 dark:border-slate-600 dark:hover:border-slate-500 dark:focus:border-blue-400 dark:focus:ring-blue-400/20" />
+            <label className="text-sm font-medium text-navy-700 dark:text-cream-300">Description</label>
+            <textarea value={itemForm.description} onChange={(e) => setItemForm({ ...itemForm, description: e.target.value })} rows={2} className="w-full px-3 py-2 text-sm rounded-lg border transition-all duration-200 bg-white text-navy-900 placeholder-navy-400 border-cream-300 hover:border-navy-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:bg-navy-800 dark:text-cream-100 dark:placeholder-navy-500 dark:border-navy-600 dark:hover:border-navy-500 dark:focus:border-blue-400 dark:focus:ring-blue-400/20" />
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             <Input label="Unit" value={itemForm.unit} onChange={(e) => setItemForm({ ...itemForm, unit: e.target.value })} placeholder="e.g. kg, pcs" />
@@ -264,8 +264,8 @@ export default function Inventory() {
         <form onSubmit={handleCatSubmit} className="space-y-4">
           <Input label="Name" value={catForm.name} onChange={(e) => setCatForm({ ...catForm, name: e.target.value })} required />
           <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-medium text-slate-700 dark:text-slate-300">Description</label>
-            <textarea value={catForm.description} onChange={(e) => setCatForm({ ...catForm, description: e.target.value })} rows={3} className="w-full px-3 py-2 text-sm rounded-lg border transition-all duration-200 bg-white text-slate-900 placeholder-slate-400 border-slate-300 hover:border-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:bg-slate-800 dark:text-slate-100 dark:placeholder-slate-500 dark:border-slate-600 dark:hover:border-slate-500 dark:focus:border-blue-400 dark:focus:ring-blue-400/20" />
+            <label className="text-sm font-medium text-navy-700 dark:text-cream-300">Description</label>
+            <textarea value={catForm.description} onChange={(e) => setCatForm({ ...catForm, description: e.target.value })} rows={3} className="w-full px-3 py-2 text-sm rounded-lg border transition-all duration-200 bg-white text-navy-900 placeholder-navy-400 border-cream-300 hover:border-navy-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:bg-navy-800 dark:text-cream-100 dark:placeholder-navy-500 dark:border-navy-600 dark:hover:border-navy-500 dark:focus:border-blue-400 dark:focus:ring-blue-400/20" />
           </div>
         </form>
       </Modal>
@@ -279,8 +279,8 @@ export default function Inventory() {
           </div>
           <Input label="Reference" value={txForm.reference} onChange={(e) => setTxForm({ ...txForm, reference: e.target.value })} placeholder="PO number, invoice, etc." />
           <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-medium text-slate-700 dark:text-slate-300">Notes</label>
-            <textarea value={txForm.notes} onChange={(e) => setTxForm({ ...txForm, notes: e.target.value })} rows={2} placeholder="Optional notes..." className="w-full px-3 py-2 text-sm rounded-lg border transition-all duration-200 bg-white text-slate-900 placeholder-slate-400 border-slate-300 hover:border-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:bg-slate-800 dark:text-slate-100 dark:placeholder-slate-500 dark:border-slate-600 dark:hover:border-slate-500 dark:focus:border-blue-400 dark:focus:ring-blue-400/20" />
+            <label className="text-sm font-medium text-navy-700 dark:text-cream-300">Notes</label>
+            <textarea value={txForm.notes} onChange={(e) => setTxForm({ ...txForm, notes: e.target.value })} rows={2} placeholder="Optional notes..." className="w-full px-3 py-2 text-sm rounded-lg border transition-all duration-200 bg-white text-navy-900 placeholder-navy-400 border-cream-300 hover:border-navy-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:bg-navy-800 dark:text-cream-100 dark:placeholder-navy-500 dark:border-navy-600 dark:hover:border-navy-500 dark:focus:border-blue-400 dark:focus:ring-blue-400/20" />
           </div>
         </form>
       </Modal>

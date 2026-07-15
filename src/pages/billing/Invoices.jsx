@@ -164,8 +164,8 @@ export default function Invoices() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-slate-800 dark:text-white">Invoices</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">Manage guest invoices and billing</p>
+          <h1 className="text-2xl font-bold text-navy-800 dark:text-white">Invoices</h1>
+          <p className="text-sm text-navy-500 dark:text-navy-400">Manage guest invoices and billing</p>
         </div>
         <Button leftIcon={Plus} onClick={() => { setForm(EMPTY_FORM); setModalOpen(true); }}>
           Create Invoice
@@ -192,31 +192,31 @@ export default function Invoices() {
         {loading ? (
           <div className="space-y-3">
             {Array.from({ length: 5 }).map((_, i) => (
-              <div key={i} className="h-12 bg-slate-100 dark:bg-slate-800 rounded-lg animate-pulse" />
+              <div key={i} className="h-12 bg-cream-100 dark:bg-navy-800 rounded-lg animate-pulse" />
             ))}
           </div>
         ) : pagedInvoices.length === 0 ? (
           <EmptyState icon={FileText} title="No invoices found" description="Create your first invoice to get started" />
         ) : (
           <>
-            <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+            <div className="overflow-x-auto rounded-xl border border-cream-200 dark:border-navy-700">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-700">
-                    <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase">Invoice #</th>
-                    <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase">Guest</th>
-                    <th className="text-right px-4 py-3 text-xs font-semibold text-slate-500 uppercase">Amount</th>
-                    <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase">Status</th>
-                    <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase">Created</th>
-                    <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase">Due Date</th>
-                    <th className="text-right px-4 py-3 text-xs font-semibold text-slate-500 uppercase">Actions</th>
+                  <tr className="bg-cream-50 dark:bg-navy-800/50 border-b border-cream-200 dark:border-navy-700">
+                    <th className="text-left px-4 py-3 text-xs font-semibold text-navy-500 uppercase">Invoice #</th>
+                    <th className="text-left px-4 py-3 text-xs font-semibold text-navy-500 uppercase">Guest</th>
+                    <th className="text-right px-4 py-3 text-xs font-semibold text-navy-500 uppercase">Amount</th>
+                    <th className="text-left px-4 py-3 text-xs font-semibold text-navy-500 uppercase">Status</th>
+                    <th className="text-left px-4 py-3 text-xs font-semibold text-navy-500 uppercase">Created</th>
+                    <th className="text-left px-4 py-3 text-xs font-semibold text-navy-500 uppercase">Due Date</th>
+                    <th className="text-right px-4 py-3 text-xs font-semibold text-navy-500 uppercase">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200 dark:divide-slate-700">
+                <tbody className="divide-y divide-cream-200 dark:divide-navy-700">
                   {pagedInvoices.map((inv) => {
                     const statusConf = STATUS_CONFIG[inv.status] || STATUS_CONFIG.DRAFT;
                     return (
-                      <tr key={inv.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                      <tr key={inv.id} className="hover:bg-cream-50 dark:hover:bg-navy-800/50 transition-colors">
                         <td className="px-4 py-3">
                           <Link
                             to={`/invoices/${inv.id}`}
@@ -225,10 +225,10 @@ export default function Invoices() {
                             #{inv.invoice_number || inv.id}
                           </Link>
                         </td>
-                        <td className="px-4 py-3 text-sm text-slate-700 dark:text-slate-300">
+                        <td className="px-4 py-3 text-sm text-navy-700 dark:text-cream-300">
                           {inv.customer?.full_name || inv.guest_name || 'N/A'}
                         </td>
-                        <td className="px-4 py-3 text-sm font-medium text-right text-slate-800 dark:text-white">
+                        <td className="px-4 py-3 text-sm font-medium text-right text-navy-800 dark:text-white">
                           {formatCurrency(inv.total || inv.total_amount || 0)}
                         </td>
                         <td className="px-4 py-3">
@@ -236,24 +236,24 @@ export default function Invoices() {
                             {statusConf.label}
                           </Badge>
                         </td>
-                        <td className="px-4 py-3 text-sm text-slate-600 dark:text-slate-400">
+                        <td className="px-4 py-3 text-sm text-navy-600 dark:text-navy-400">
                           {formatDate(inv.created_at)}
                         </td>
-                        <td className="px-4 py-3 text-sm text-slate-600 dark:text-slate-400">
+                        <td className="px-4 py-3 text-sm text-navy-600 dark:text-navy-400">
                           {inv.due_date ? formatDate(inv.due_date) : '-'}
                         </td>
                         <td className="px-4 py-3">
                           <div className="flex items-center justify-end gap-1">
                             <Link
                               to={`/invoices/${inv.id}`}
-                              className="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors"
+                              className="p-1.5 rounded-lg text-navy-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors"
                               title="View"
                             >
                               <Eye size={16} />
                             </Link>
                             <button
                               onClick={() => handleDownloadPDF(inv)}
-                              className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                              className="p-1.5 rounded-lg text-navy-400 hover:text-navy-600 hover:bg-cream-100 dark:hover:bg-navy-800 transition-colors"
                               title="Download PDF"
                             >
                               <Download size={16} />
@@ -261,7 +261,7 @@ export default function Invoices() {
                             {inv.status !== 'PAID' && inv.status !== 'VOID' && (
                               <button
                                 onClick={() => handleSend(inv)}
-                                className="p-1.5 rounded-lg text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-900/20 transition-colors"
+                                className="p-1.5 rounded-lg text-navy-400 hover:text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-900/20 transition-colors"
                                 title="Send"
                               >
                                 <Send size={16} />
@@ -296,11 +296,11 @@ export default function Invoices() {
       >
         <div className="space-y-4">
           <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-medium text-slate-700 dark:text-slate-300">Booking (Optional)</label>
+            <label className="text-sm font-medium text-navy-700 dark:text-cream-300">Booking (Optional)</label>
             <select
               value={form.booking_id}
               onChange={(e) => setForm({ ...form, booking_id: e.target.value })}
-              className="w-full px-3 py-2 text-sm rounded-lg border appearance-none transition-all duration-200 bg-white text-slate-900 border-slate-300 hover:border-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:bg-slate-800 dark:text-slate-100 dark:border-slate-600 dark:hover:border-slate-500 dark:focus:border-blue-400"
+              className="w-full px-3 py-2 text-sm rounded-lg border appearance-none transition-all duration-200 bg-white text-navy-900 border-cream-300 hover:border-navy-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:bg-navy-800 dark:text-cream-100 dark:border-navy-600 dark:hover:border-navy-500 dark:focus:border-blue-400"
             >
               <option value="">No booking (manual invoice)</option>
               {bookings.map((b) => (
@@ -313,7 +313,7 @@ export default function Invoices() {
 
           <div>
             <div className="flex items-center justify-between mb-2">
-              <label className="text-sm font-medium text-slate-700 dark:text-slate-300">Line Items</label>
+              <label className="text-sm font-medium text-navy-700 dark:text-cream-300">Line Items</label>
               <Button size="sm" variant="ghost" leftIcon={Plus} onClick={addLineItem}>Add Item</Button>
             </div>
             <div className="space-y-2">
@@ -339,12 +339,12 @@ export default function Invoices() {
                     placeholder="Unit Price"
                     className="w-28"
                   />
-                  <span className="text-sm font-medium text-slate-700 dark:text-slate-300 w-24 text-right">
+                  <span className="text-sm font-medium text-navy-700 dark:text-cream-300 w-24 text-right">
                     {formatCurrency(Number(item.quantity) * Number(item.unit_price))}
                   </span>
                   <button
                     onClick={() => removeLineItem(i)}
-                    className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+                    className="p-1.5 rounded-lg text-navy-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
                   >
                     <Trash2 size={16} />
                   </button>
@@ -353,7 +353,7 @@ export default function Invoices() {
             </div>
           </div>
 
-          <div className="grid gap-4 md:grid-cols-3 pt-4 border-t border-slate-200 dark:border-slate-700">
+          <div className="grid gap-4 md:grid-cols-3 pt-4 border-t border-cream-200 dark:border-navy-700">
             <Input
               label="Tax Rate (%)"
               type="number"
@@ -367,18 +367,18 @@ export default function Invoices() {
               onChange={(e) => setForm({ ...form, discount: e.target.value })}
             />
             <div className="flex flex-col gap-1.5">
-              <label className="text-sm font-medium text-slate-700 dark:text-slate-300">Total</label>
-              <div className="px-3 py-2 text-lg font-bold text-slate-800 dark:text-white bg-slate-50 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700">
+              <label className="text-sm font-medium text-navy-700 dark:text-cream-300">Total</label>
+              <div className="px-3 py-2 text-lg font-bold text-navy-800 dark:text-white bg-cream-50 dark:bg-navy-800 rounded-lg border border-cream-200 dark:border-navy-700">
                 {formatCurrency(invoiceTotal)}
               </div>
             </div>
           </div>
 
-          <div className="flex justify-end gap-6 text-sm text-slate-600 dark:text-slate-400 pt-2">
+          <div className="flex justify-end gap-6 text-sm text-navy-600 dark:text-navy-400 pt-2">
             <span>Subtotal: {formatCurrency(invoiceSubtotal)}</span>
             <span>Tax: {formatCurrency(invoiceTax)}</span>
             <span>Discount: -{formatCurrency(invoiceDiscount)}</span>
-            <span className="font-bold text-slate-800 dark:text-white">Total: {formatCurrency(invoiceTotal)}</span>
+            <span className="font-bold text-navy-800 dark:text-white">Total: {formatCurrency(invoiceTotal)}</span>
           </div>
         </div>
       </Modal>

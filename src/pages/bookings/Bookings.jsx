@@ -329,7 +329,7 @@ export default function Bookings() {
       render: (val, row) => (
         <div>
           <span className="font-medium">{val || row.room?.room_number || '-'}</span>
-          <span className="text-slate-400 dark:text-slate-500 ml-1 text-xs">
+          <span className="text-navy-400 dark:text-navy-500 ml-1 text-xs">
             ({row.room_type || row.room?.room_type || ''})
           </span>
         </div>
@@ -398,15 +398,15 @@ export default function Bookings() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Bookings</h1>
-          <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Manage reservations and check-ins</p>
+          <h1 className="text-2xl font-bold text-navy-800 dark:text-cream-100">Bookings</h1>
+          <p className="text-navy-500 dark:text-navy-400 text-sm mt-1">Manage reservations and check-ins</p>
         </div>
         <Button leftIcon={Plus} onClick={openNewBooking}>
           New Booking
         </Button>
       </div>
 
-      <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
+      <div className="bg-white dark:bg-navy-800 rounded-xl border border-cream-300 dark:border-navy-700 shadow-sm">
         <Tabs
           tabs={tabsWithCounts}
           activeTab={activeTab}
@@ -414,7 +414,7 @@ export default function Bookings() {
         />
       </div>
 
-      <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm p-4">
+      <div className="bg-white dark:bg-navy-800 rounded-xl border border-cream-300 dark:border-navy-700 shadow-sm p-4">
         <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
           <SearchInput
             value={search}
@@ -429,7 +429,7 @@ export default function Bookings() {
               onChange={(e) => setDateFrom(e.target.value)}
               className="w-40"
             />
-            <span className="text-slate-400 dark:text-slate-500 text-sm">to</span>
+            <span className="text-navy-400 dark:text-navy-500 text-sm">to</span>
             <Input
               type="date"
               value={dateTo}
@@ -463,14 +463,14 @@ export default function Bookings() {
 
       {filteredBookings.length > 0 && (
         <div className="flex items-center justify-between pt-2">
-          <span className="text-sm text-slate-500 dark:text-slate-400">
+          <span className="text-sm text-navy-500 dark:text-navy-400">
             {filteredBookings.length} booking{filteredBookings.length !== 1 ? 's' : ''} found
           </span>
           <div className="flex items-center gap-3">
             <select
               value={perPage}
               onChange={(e) => setPerPage(Number(e.target.value))}
-              className="text-sm border border-slate-300 dark:border-slate-600 rounded-lg px-2 py-1 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300"
+              className="text-sm border border-cream-400 dark:border-navy-600 rounded-lg px-2 py-1 bg-white dark:bg-navy-800 text-navy-700 dark:text-navy-300"
             >
               <option value={10}>10 / page</option>
               <option value={25}>25 / page</option>
@@ -529,8 +529,8 @@ export default function Bookings() {
           {showGuestInline && (
             <div className="p-4 rounded-lg border border-blue-200 dark:border-blue-800 bg-blue-50/50 dark:bg-blue-900/10 space-y-3">
               <div className="flex items-center justify-between">
-                <h4 className="text-sm font-semibold text-slate-700 dark:text-slate-300">Add New Guest</h4>
-                <button type="button" onClick={() => setShowGuestInline(false)} className="text-slate-400 hover:text-slate-600">
+                <h4 className="text-sm font-semibold text-navy-700 dark:text-navy-300">Add New Guest</h4>
+                <button type="button" onClick={() => setShowGuestInline(false)} className="text-navy-400 hover:text-navy-600">
                   <X size={16} />
                 </button>
               </div>
@@ -623,15 +623,15 @@ export default function Bookings() {
           />
 
           {bookingForm.check_in_date && bookingForm.check_out_date && bookingForm.room_id && (
-            <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+            <div className="p-4 rounded-lg bg-cream-50 dark:bg-navy-800/50 border border-cream-300 dark:border-navy-700">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-slate-500 dark:text-slate-400">Estimated Total</p>
-                  <p className="text-xs text-slate-400 dark:text-slate-500 mt-0.5">
+                  <p className="text-sm text-navy-500 dark:text-navy-400">Estimated Total</p>
+                  <p className="text-xs text-navy-400 dark:text-navy-500 mt-0.5">
                     {calculateNights(bookingForm.check_in_date, bookingForm.check_out_date)} night(s)
                   </p>
                 </div>
-                <p className="text-xl font-bold text-slate-900 dark:text-slate-100">
+                <p className="text-xl font-bold text-navy-800 dark:text-cream-100">
                   {formatCurrency(estimatedTotal)}
                 </p>
               </div>
@@ -639,7 +639,7 @@ export default function Bookings() {
           )}
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+            <label className="block text-sm font-medium text-navy-700 dark:text-navy-300 mb-1.5">
               Notes
             </label>
             <textarea
@@ -647,7 +647,7 @@ export default function Bookings() {
               onChange={(e) => setBookingForm({ ...bookingForm, notes: e.target.value })}
               rows={3}
               placeholder="Any special requests or notes..."
-              className="w-full px-3 py-2 text-sm rounded-lg border transition-all duration-200 bg-white text-slate-900 placeholder-slate-400 border-slate-300 hover:border-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:bg-slate-800 dark:text-slate-100 dark:placeholder-slate-500 dark:border-slate-600 dark:hover:border-slate-500 dark:focus:border-blue-400 dark:focus:ring-blue-400/20"
+              className="w-full px-3 py-2 text-sm rounded-lg border transition-all duration-200 bg-white text-navy-800 placeholder-navy-400 border-cream-400 hover:border-cream-500 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:bg-navy-800 dark:text-cream-100 dark:placeholder-navy-500 dark:border-navy-600 dark:hover:border-navy-500 dark:focus:border-blue-400 dark:focus:ring-blue-400/20"
             />
           </div>
         </form>
@@ -690,23 +690,23 @@ export default function Bookings() {
               <Badge variant={STATUS_BADGE[selectedBooking.status] || 'default'} size="md">
                 {formatStatusLabel(selectedBooking.status)}
               </Badge>
-              <span className="text-sm text-slate-500 dark:text-slate-400">
+              <span className="text-sm text-navy-500 dark:text-navy-400">
                 {selectedBooking.booking_type?.replace('_', ' ') || 'Standard'} booking
               </span>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
               <Card className="!p-4">
-                <h4 className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Guest</h4>
+                <h4 className="text-xs font-semibold text-navy-500 dark:text-navy-400 uppercase tracking-wider mb-2">Guest</h4>
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center">
                     <User size={18} className="text-blue-600 dark:text-blue-400" />
                   </div>
                   <div>
-                    <p className="font-medium text-slate-900 dark:text-slate-100">
+                    <p className="font-medium text-navy-800 dark:text-cream-100">
                       {selectedBooking.guest_name || selectedBooking.customer?.full_name || '-'}
                     </p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                    <p className="text-xs text-navy-500 dark:text-navy-400">
                       {selectedBooking.guest_email || selectedBooking.customer?.email || ''}
                     </p>
                   </div>
@@ -714,16 +714,16 @@ export default function Bookings() {
               </Card>
 
               <Card className="!p-4">
-                <h4 className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Room</h4>
+                <h4 className="text-xs font-semibold text-navy-500 dark:text-navy-400 uppercase tracking-wider mb-2">Room</h4>
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 bg-emerald-100 dark:bg-emerald-900/30 rounded-full flex items-center justify-center">
                     <BedDouble size={18} className="text-emerald-600 dark:text-emerald-400" />
                   </div>
                   <div>
-                    <p className="font-medium text-slate-900 dark:text-slate-100">
+                    <p className="font-medium text-navy-800 dark:text-cream-100">
                       Room {selectedBooking.room_number || selectedBooking.room?.room_number || '-'}
                     </p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                    <p className="text-xs text-navy-500 dark:text-navy-400">
                       {selectedBooking.room_type || selectedBooking.room?.room_type || ''}
                     </p>
                   </div>
@@ -732,45 +732,45 @@ export default function Bookings() {
             </div>
 
             <div className="grid grid-cols-3 gap-4">
-              <div className="text-center p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50">
-                <Clock size={16} className="mx-auto mb-1 text-slate-400" />
-                <p className="text-xs text-slate-500 dark:text-slate-400">Check-in</p>
-                <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+              <div className="text-center p-3 rounded-lg bg-cream-50 dark:bg-navy-800/50">
+                <Clock size={16} className="mx-auto mb-1 text-navy-400" />
+                <p className="text-xs text-navy-500 dark:text-navy-400">Check-in</p>
+                <p className="text-sm font-semibold text-navy-800 dark:text-cream-100">
                   {formatDate(selectedBooking.check_in_date)}
                 </p>
               </div>
-              <div className="text-center p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50">
-                <Clock size={16} className="mx-auto mb-1 text-slate-400" />
-                <p className="text-xs text-slate-500 dark:text-slate-400">Check-out</p>
-                <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+              <div className="text-center p-3 rounded-lg bg-cream-50 dark:bg-navy-800/50">
+                <Clock size={16} className="mx-auto mb-1 text-navy-400" />
+                <p className="text-xs text-navy-500 dark:text-navy-400">Check-out</p>
+                <p className="text-sm font-semibold text-navy-800 dark:text-cream-100">
                   {formatDate(selectedBooking.check_out_date)}
                 </p>
               </div>
-              <div className="text-center p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50">
-                <DollarSign size={16} className="mx-auto mb-1 text-slate-400" />
-                <p className="text-xs text-slate-500 dark:text-slate-400">Total</p>
-                <p className="text-sm font-bold text-slate-900 dark:text-slate-100">
+              <div className="text-center p-3 rounded-lg bg-cream-50 dark:bg-navy-800/50">
+                <DollarSign size={16} className="mx-auto mb-1 text-navy-400" />
+                <p className="text-xs text-navy-500 dark:text-navy-400">Total</p>
+                <p className="text-sm font-bold text-navy-800 dark:text-cream-100">
                   {formatCurrency(selectedBooking.total_amount)}
                 </p>
               </div>
             </div>
 
             {selectedBooking.notes && (
-              <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
-                <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Notes</p>
-                <p className="text-sm text-slate-700 dark:text-slate-300">{selectedBooking.notes}</p>
+              <div className="p-3 rounded-lg bg-cream-50 dark:bg-navy-800/50 border border-cream-300 dark:border-navy-700">
+                <p className="text-xs font-semibold text-navy-500 dark:text-navy-400 uppercase tracking-wider mb-1">Notes</p>
+                <p className="text-sm text-navy-700 dark:text-navy-300">{selectedBooking.notes}</p>
               </div>
             )}
 
             {selectedBooking.payments && selectedBooking.payments.length > 0 && (
               <div>
-                <h4 className="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Payment History</h4>
+                <h4 className="text-sm font-semibold text-navy-700 dark:text-navy-300 mb-2">Payment History</h4>
                 <div className="space-y-2">
                   {selectedBooking.payments.map((p) => (
-                    <div key={p.id} className="flex items-center justify-between p-2 rounded-lg bg-slate-50 dark:bg-slate-800/50">
+                    <div key={p.id} className="flex items-center justify-between p-2 rounded-lg bg-cream-50 dark:bg-navy-800/50">
                       <div>
-                        <p className="text-sm font-medium text-slate-900 dark:text-slate-100">{formatCurrency(p.amount)}</p>
-                        <p className="text-xs text-slate-500 dark:text-slate-400">{p.payment_method?.replace(/_/g, ' ') || 'N/A'} - {formatDate(p.created_at)}</p>
+                        <p className="text-sm font-medium text-navy-800 dark:text-cream-100">{formatCurrency(p.amount)}</p>
+                        <p className="text-xs text-navy-500 dark:text-navy-400">{p.payment_method?.replace(/_/g, ' ') || 'N/A'} - {formatDate(p.created_at)}</p>
                       </div>
                       <Badge variant={p.status === 'COMPLETED' ? 'success' : p.status === 'PENDING' ? 'warning' : 'danger'} size="sm">
                         {p.status}

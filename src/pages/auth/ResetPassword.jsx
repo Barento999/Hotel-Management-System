@@ -54,14 +54,14 @@ export default function ResetPassword() {
 
   if (!token) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800 flex items-center justify-center px-4 py-12">
+      <div className="min-h-screen bg-gradient-to-br from-navy-900 via-blue-900 to-navy-800 flex items-center justify-center px-4 py-12">
         <div className="w-full max-w-md">
-          <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-2xl shadow-black/20 p-8 sm:p-10 text-center">
+          <div className="bg-white dark:bg-navy-800 rounded-2xl shadow-2xl shadow-black/20 p-8 sm:p-10 text-center">
             <div className="inline-flex items-center justify-center w-16 h-16 bg-red-100 dark:bg-red-900/30 rounded-2xl mb-4">
               <Lock className="w-8 h-8 text-red-600 dark:text-red-400" />
             </div>
-            <h1 className="text-xl font-bold text-slate-800 dark:text-white mb-2">Invalid Reset Link</h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400 mb-6">
+            <h1 className="text-xl font-bold text-navy-800 dark:text-white mb-2">Invalid Reset Link</h1>
+            <p className="text-sm text-navy-500 dark:text-navy-400 mb-6">
               This password reset link is invalid or has expired. Please request a new one.
             </p>
             <Link
@@ -78,14 +78,14 @@ export default function ResetPassword() {
 
   if (success) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800 flex items-center justify-center px-4 py-12">
+      <div className="min-h-screen bg-gradient-to-br from-navy-900 via-blue-900 to-navy-800 flex items-center justify-center px-4 py-12">
         <div className="w-full max-w-md">
-          <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-2xl shadow-black/20 p-8 sm:p-10 text-center">
+          <div className="bg-white dark:bg-navy-800 rounded-2xl shadow-2xl shadow-black/20 p-8 sm:p-10 text-center">
             <div className="inline-flex items-center justify-center w-16 h-16 bg-emerald-100 dark:bg-emerald-900/30 rounded-2xl mb-4">
               <CheckCircle className="w-8 h-8 text-emerald-600 dark:text-emerald-400" />
             </div>
-            <h1 className="text-xl font-bold text-slate-800 dark:text-white mb-2">Password Reset Successfully</h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400 mb-6">
+            <h1 className="text-xl font-bold text-navy-800 dark:text-white mb-2">Password Reset Successfully</h1>
+            <p className="text-sm text-navy-500 dark:text-navy-400 mb-6">
               Your password has been updated. You can now sign in with your new password.
             </p>
             <button
@@ -101,15 +101,15 @@ export default function ResetPassword() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800 flex items-center justify-center px-4 py-12">
+    <div className="min-h-screen bg-gradient-to-br from-navy-900 via-blue-900 to-navy-800 flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md">
-        <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-2xl shadow-black/20 p-8 sm:p-10">
+        <div className="bg-white dark:bg-navy-800 rounded-2xl shadow-2xl shadow-black/20 p-8 sm:p-10">
           <div className="text-center mb-8">
             <div className="inline-flex items-center justify-center w-16 h-16 bg-blue-100 dark:bg-blue-900/40 rounded-2xl mb-4">
               <Lock className="w-8 h-8 text-blue-600 dark:text-blue-400" />
             </div>
-            <h1 className="text-xl font-bold text-slate-800 dark:text-white mb-1">Reset your password</h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400">
+            <h1 className="text-xl font-bold text-navy-800 dark:text-white mb-1">Reset your password</h1>
+            <p className="text-sm text-navy-500 dark:text-navy-400">
               Enter your new password below
             </p>
           </div>
@@ -123,24 +123,24 @@ export default function ResetPassword() {
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+              <label htmlFor="password" className="block text-sm font-medium text-navy-700 dark:text-cream-300 mb-1.5">
                 New Password
               </label>
               <div className="relative">
-                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-navy-400" />
                 <input
                   id="password"
                   type={showPass ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter new password"
-                  className="w-full pl-10 pr-10 py-2.5 border border-slate-300 dark:border-slate-600 rounded-lg text-sm bg-white dark:bg-slate-700 text-slate-800 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
+                  className="w-full pl-10 pr-10 py-2.5 border border-cream-300 dark:border-navy-600 rounded-lg text-sm bg-white dark:bg-navy-700 text-navy-800 dark:text-white placeholder-navy-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
                   autoFocus
                 />
                 <button
                   type="button"
                   onClick={() => setShowPass(!showPass)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-navy-400 hover:text-navy-600 dark:hover:text-cream-200 transition-colors"
                   tabIndex={-1}
                 >
                   {showPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -149,23 +149,23 @@ export default function ResetPassword() {
             </div>
 
             <div>
-              <label htmlFor="confirmPassword" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+              <label htmlFor="confirmPassword" className="block text-sm font-medium text-navy-700 dark:text-cream-300 mb-1.5">
                 Confirm Password
               </label>
               <div className="relative">
-                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-navy-400" />
                 <input
                   id="confirmPassword"
                   type={showConfirm ? 'text' : 'password'}
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Confirm new password"
-                  className="w-full pl-10 pr-10 py-2.5 border border-slate-300 dark:border-slate-600 rounded-lg text-sm bg-white dark:bg-slate-700 text-slate-800 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
+                  className="w-full pl-10 pr-10 py-2.5 border border-cream-300 dark:border-navy-600 rounded-lg text-sm bg-white dark:bg-navy-700 text-navy-800 dark:text-white placeholder-navy-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
                 />
                 <button
                   type="button"
                   onClick={() => setShowConfirm(!showConfirm)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-navy-400 hover:text-navy-600 dark:hover:text-cream-200 transition-colors"
                   tabIndex={-1}
                 >
                   {showConfirm ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -195,7 +195,7 @@ export default function ResetPassword() {
           <div className="mt-6 text-center">
             <Link
               to="/login"
-              className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 transition-colors"
+              className="inline-flex items-center gap-1.5 text-sm text-navy-500 hover:text-navy-700 dark:text-navy-400 dark:hover:text-cream-200 transition-colors"
             >
               Back to Sign In
             </Link>

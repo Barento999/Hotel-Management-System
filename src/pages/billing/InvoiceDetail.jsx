@@ -71,10 +71,10 @@ export default function InvoiceDetail() {
   if (loading) {
     return (
       <div className="max-w-4xl mx-auto space-y-6">
-        <div className="h-8 w-32 bg-slate-100 dark:bg-slate-800 rounded animate-pulse" />
-        <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 p-6 space-y-6">
-          <div className="h-20 bg-slate-100 dark:bg-slate-800 rounded animate-pulse" />
-          <div className="h-60 bg-slate-100 dark:bg-slate-800 rounded animate-pulse" />
+        <div className="h-8 w-32 bg-cream-100 dark:bg-navy-800 rounded animate-pulse" />
+        <div className="bg-white dark:bg-navy-900 rounded-xl border border-cream-200 dark:border-navy-700 p-6 space-y-6">
+          <div className="h-20 bg-cream-100 dark:bg-navy-800 rounded animate-pulse" />
+          <div className="h-60 bg-cream-100 dark:bg-navy-800 rounded animate-pulse" />
         </div>
       </div>
     );
@@ -83,8 +83,8 @@ export default function InvoiceDetail() {
   if (!invoice) {
     return (
       <div className="max-w-4xl mx-auto text-center py-20">
-        <FileText className="w-12 h-12 text-slate-300 dark:text-slate-600 mx-auto mb-3" />
-        <p className="text-slate-500 dark:text-slate-400">Invoice not found</p>
+        <FileText className="w-12 h-12 text-cream-300 dark:text-navy-600 mx-auto mb-3" />
+        <p className="text-navy-500 dark:text-navy-400">Invoice not found</p>
         <Link to="/invoices" className="text-blue-600 hover:text-blue-700 text-sm mt-2 inline-block">
           Back to Invoices
         </Link>
@@ -105,12 +105,12 @@ export default function InvoiceDetail() {
       <div className="flex items-center justify-between">
         <Link
           to="/invoices"
-          className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 transition-colors"
+          className="inline-flex items-center gap-2 text-sm text-navy-500 hover:text-navy-700 dark:text-navy-400 dark:hover:text-cream-200 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" /> Back to Invoices
         </Link>
         <div className="flex items-center gap-2">
-          <Link to={`/invoices/${invoice.id}/edit`} className="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-700 rounded-lg transition-colors">
+          <Link to={`/invoices/${invoice.id}/edit`} className="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-navy-700 hover:bg-cream-100 dark:text-cream-300 dark:hover:bg-navy-700 rounded-lg transition-colors">
             <Edit2 size={16} /> Edit
           </Link>
           <Button variant="ghost" size="sm" leftIcon={Download} onClick={handleDownloadPDF}>
@@ -129,9 +129,9 @@ export default function InvoiceDetail() {
         </div>
       </div>
 
-      <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+      <div className="bg-white dark:bg-navy-900 rounded-xl border border-cream-200 dark:border-navy-700 overflow-hidden">
         {/* Invoice Header */}
-        <div className="px-6 py-6 border-b border-slate-200 dark:border-slate-700">
+        <div className="px-6 py-6 border-b border-cream-200 dark:border-navy-700">
           <div className="flex items-start justify-between">
             <div className="space-y-2">
               <div className="flex items-center gap-3">
@@ -139,21 +139,21 @@ export default function InvoiceDetail() {
                   <Building2 className="w-6 h-6 text-blue-600 dark:text-blue-400" />
                 </div>
                 <div>
-                  <h1 className="text-xl font-bold text-slate-800 dark:text-white">
+                  <h1 className="text-xl font-bold text-navy-800 dark:text-white">
                     {hotel.name || 'Hotel Name'}
                   </h1>
                   {hotel.address && (
-                    <p className="text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                    <p className="text-sm text-navy-500 dark:text-navy-400 flex items-center gap-1">
                       <MapPin size={12} /> {hotel.address}{hotel.city ? `, ${hotel.city}` : ''}
                     </p>
                   )}
                   {hotel.email && (
-                    <p className="text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                    <p className="text-sm text-navy-500 dark:text-navy-400 flex items-center gap-1">
                       <Mail size={12} /> {hotel.email}
                     </p>
                   )}
                   {hotel.phone && (
-                    <p className="text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                    <p className="text-sm text-navy-500 dark:text-navy-400 flex items-center gap-1">
                       <Phone size={12} /> {hotel.phone}
                     </p>
                   )}
@@ -163,18 +163,18 @@ export default function InvoiceDetail() {
             <div className="text-right">
               <div className="flex items-center gap-2 mb-2">
                 <FileText className="w-5 h-5 text-blue-600" />
-                <h2 className="text-2xl font-bold text-slate-800 dark:text-white">
+                <h2 className="text-2xl font-bold text-navy-800 dark:text-white">
                   Invoice #{invoice.invoice_number || invoice.id}
                 </h2>
               </div>
               <Badge variant={statusConf.variant} size="md">
                 {statusConf.label}
               </Badge>
-              <p className="text-sm text-slate-500 dark:text-slate-400 mt-2">
+              <p className="text-sm text-navy-500 dark:text-navy-400 mt-2">
                 Created: {formatDate(invoice.created_at)}
               </p>
               {invoice.due_date && (
-                <p className="text-sm text-slate-500 dark:text-slate-400">
+                <p className="text-sm text-navy-500 dark:text-navy-400">
                   Due: {formatDate(invoice.due_date)}
                 </p>
               )}
@@ -183,42 +183,42 @@ export default function InvoiceDetail() {
         </div>
 
         {/* Guest & Booking Info */}
-        <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-700 grid gap-6 md:grid-cols-2">
+        <div className="px-6 py-4 border-b border-cream-200 dark:border-navy-700 grid gap-6 md:grid-cols-2">
           <div>
-            <h3 className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">
+            <h3 className="text-xs font-semibold text-navy-500 dark:text-navy-400 uppercase tracking-wider mb-2">
               Bill To
             </h3>
-            <p className="text-sm font-medium text-slate-800 dark:text-white">
+            <p className="text-sm font-medium text-navy-800 dark:text-white">
               {invoice.customer?.full_name || invoice.guest_name || 'Guest Name'}
             </p>
             {invoice.customer?.email && (
-              <p className="text-sm text-slate-500 dark:text-slate-400">{invoice.customer.email}</p>
+              <p className="text-sm text-navy-500 dark:text-navy-400">{invoice.customer.email}</p>
             )}
             {invoice.customer?.phone && (
-              <p className="text-sm text-slate-500 dark:text-slate-400">{invoice.customer.phone}</p>
+              <p className="text-sm text-navy-500 dark:text-navy-400">{invoice.customer.phone}</p>
             )}
           </div>
           {invoice.booking && (
             <div>
-              <h3 className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">
+              <h3 className="text-xs font-semibold text-navy-500 dark:text-navy-400 uppercase tracking-wider mb-2">
                 Booking Details
               </h3>
-              <p className="text-sm text-slate-600 dark:text-slate-400">
-                Booking #: <span className="font-medium text-slate-800 dark:text-white">{invoice.booking.booking_number || invoice.booking.id}</span>
+              <p className="text-sm text-navy-600 dark:text-navy-400">
+                Booking #: <span className="font-medium text-navy-800 dark:text-white">{invoice.booking.booking_number || invoice.booking.id}</span>
               </p>
               {invoice.booking.room && (
-                <p className="text-sm text-slate-600 dark:text-slate-400">
-                  Room: <span className="font-medium text-slate-800 dark:text-white">{invoice.booking.room.room_number || invoice.booking.room}</span>
+                <p className="text-sm text-navy-600 dark:text-navy-400">
+                  Room: <span className="font-medium text-navy-800 dark:text-white">{invoice.booking.room.room_number || invoice.booking.room}</span>
                 </p>
               )}
               {invoice.booking.check_in && (
-                <p className="text-sm text-slate-600 dark:text-slate-400">
-                  Check-in: <span className="font-medium text-slate-800 dark:text-white">{formatDate(invoice.booking.check_in)}</span>
+                <p className="text-sm text-navy-600 dark:text-navy-400">
+                  Check-in: <span className="font-medium text-navy-800 dark:text-white">{formatDate(invoice.booking.check_in)}</span>
                 </p>
               )}
               {invoice.booking.check_out && (
-                <p className="text-sm text-slate-600 dark:text-slate-400">
-                  Check-out: <span className="font-medium text-slate-800 dark:text-white">{formatDate(invoice.booking.check_out)}</span>
+                <p className="text-sm text-navy-600 dark:text-navy-400">
+                  Check-out: <span className="font-medium text-navy-800 dark:text-white">{formatDate(invoice.booking.check_out)}</span>
                 </p>
               )}
             </div>
@@ -230,11 +230,11 @@ export default function InvoiceDetail() {
           {items.length > 0 ? (
             <table className="w-full">
               <thead>
-                <tr className="border-b border-slate-200 dark:border-slate-700">
-                  <th className="text-left py-3 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">Description</th>
-                  <th className="text-right py-3 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">Qty</th>
-                  <th className="text-right py-3 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">Unit Price</th>
-                  <th className="text-right py-3 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">Total</th>
+                <tr className="border-b border-cream-200 dark:border-navy-700">
+                  <th className="text-left py-3 text-xs font-semibold text-navy-500 dark:text-navy-400 uppercase">Description</th>
+                  <th className="text-right py-3 text-xs font-semibold text-navy-500 dark:text-navy-400 uppercase">Qty</th>
+                  <th className="text-right py-3 text-xs font-semibold text-navy-500 dark:text-navy-400 uppercase">Unit Price</th>
+                  <th className="text-right py-3 text-xs font-semibold text-navy-500 dark:text-navy-400 uppercase">Total</th>
                 </tr>
               </thead>
               <tbody>
@@ -243,49 +243,49 @@ export default function InvoiceDetail() {
                   const price = Number(item.price || item.unit_price || 0);
                   const lineTotal = Number(item.total || item.subtotal || qty * price);
                   return (
-                    <tr key={i} className="border-b border-slate-100 dark:border-slate-800 last:border-0">
-                      <td className="py-3 text-sm text-slate-700 dark:text-slate-300">
+                    <tr key={i} className="border-b border-cream-100 dark:border-navy-800 last:border-0">
+                      <td className="py-3 text-sm text-navy-700 dark:text-cream-300">
                         {item.description || item.name || 'Item'}
                       </td>
-                      <td className="py-3 text-sm text-right text-slate-600 dark:text-slate-400">{qty}</td>
-                      <td className="py-3 text-sm text-right text-slate-600 dark:text-slate-400">{formatCurrency(price)}</td>
-                      <td className="py-3 text-sm text-right font-medium text-slate-800 dark:text-white">{formatCurrency(lineTotal)}</td>
+                      <td className="py-3 text-sm text-right text-navy-600 dark:text-navy-400">{qty}</td>
+                      <td className="py-3 text-sm text-right text-navy-600 dark:text-navy-400">{formatCurrency(price)}</td>
+                      <td className="py-3 text-sm text-right font-medium text-navy-800 dark:text-white">{formatCurrency(lineTotal)}</td>
                     </tr>
                   );
                 })}
               </tbody>
             </table>
           ) : (
-            <p className="text-sm text-slate-400 text-center py-8">No line items</p>
+            <p className="text-sm text-navy-400 text-center py-8">No line items</p>
           )}
         </div>
 
         {/* Totals */}
-        <div className="px-6 py-4 border-t border-slate-200 dark:border-slate-700">
+        <div className="px-6 py-4 border-t border-cream-200 dark:border-navy-700">
           <div className="flex justify-end">
             <div className="w-72 space-y-2">
-              <div className="flex justify-between text-sm text-slate-600 dark:text-slate-400">
+              <div className="flex justify-between text-sm text-navy-600 dark:text-navy-400">
                 <span>Subtotal</span>
                 <span>{formatCurrency(subtotal)}</span>
               </div>
               {Number(invoice.tax_rate || 0) > 0 && (
-                <div className="flex justify-between text-sm text-slate-600 dark:text-slate-400">
+                <div className="flex justify-between text-sm text-navy-600 dark:text-navy-400">
                   <span>Tax ({invoice.tax_rate}%)</span>
                   <span>{formatCurrency(taxAmount)}</span>
                 </div>
               )}
               {Number(discount) > 0 && (
-                <div className="flex justify-between text-sm text-slate-600 dark:text-slate-400">
+                <div className="flex justify-between text-sm text-navy-600 dark:text-navy-400">
                   <span>Discount</span>
                   <span>-{formatCurrency(discount)}</span>
                 </div>
               )}
-              <div className="flex justify-between pt-2 border-t border-slate-200 dark:border-slate-700">
-                <span className="text-base font-bold text-slate-800 dark:text-white">Total</span>
-                <span className="text-base font-bold text-slate-800 dark:text-white">{formatCurrency(total)}</span>
+              <div className="flex justify-between pt-2 border-t border-cream-200 dark:border-navy-700">
+                <span className="text-base font-bold text-navy-800 dark:text-white">Total</span>
+                <span className="text-base font-bold text-navy-800 dark:text-white">{formatCurrency(total)}</span>
               </div>
               <div className="flex justify-between text-sm">
-                <span className="text-slate-500 dark:text-slate-400">Payment Status</span>
+                <span className="text-navy-500 dark:text-navy-400">Payment Status</span>
                 <Badge variant={statusConf.variant} size="sm">
                   {statusConf.label}
                 </Badge>
@@ -296,9 +296,9 @@ export default function InvoiceDetail() {
 
         {/* Notes */}
         {invoice.notes && (
-          <div className="px-6 py-4 border-t border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
-            <h3 className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Notes</h3>
-            <p className="text-sm text-slate-600 dark:text-slate-400">{invoice.notes}</p>
+          <div className="px-6 py-4 border-t border-cream-200 dark:border-navy-700 bg-cream-50 dark:bg-navy-800/50">
+            <h3 className="text-xs font-semibold text-navy-500 dark:text-navy-400 uppercase tracking-wider mb-1">Notes</h3>
+            <p className="text-sm text-navy-600 dark:text-navy-400">{invoice.notes}</p>
           </div>
         )}
       </div>

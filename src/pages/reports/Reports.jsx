@@ -26,10 +26,10 @@ function ReportTab({ title, loading, children }) {
       <div className="space-y-4">
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {Array.from({ length: 4 }).map((_, i) => (
-            <div key={i} className="h-28 bg-slate-100 dark:bg-slate-800 rounded-xl animate-pulse" />
+            <div key={i} className="h-28 bg-cream-100 dark:bg-navy-800 rounded-xl animate-pulse" />
           ))}
         </div>
-        <div className="h-80 bg-slate-100 dark:bg-slate-800 rounded-xl animate-pulse" />
+        <div className="h-80 bg-cream-100 dark:bg-navy-800 rounded-xl animate-pulse" />
       </div>
     );
   }
@@ -182,7 +182,7 @@ export default function Reports() {
               </BarChart>
             </ResponsiveContainer>
           ) : (
-            <div className="flex items-center justify-center h-[300px] text-slate-400 text-sm">No data available</div>
+            <div className="flex items-center justify-center h-[300px] text-navy-400 text-sm">No data available</div>
           )}
         </Card>
       </ReportTab>
@@ -220,7 +220,7 @@ export default function Reports() {
               </LineChart>
             </ResponsiveContainer>
           ) : (
-            <div className="flex items-center justify-center h-[300px] text-slate-400 text-sm">No data available</div>
+            <div className="flex items-center justify-center h-[300px] text-navy-400 text-sm">No data available</div>
           )}
         </Card>
       </ReportTab>
@@ -268,7 +268,7 @@ export default function Reports() {
                 </AreaChart>
               </ResponsiveContainer>
             ) : (
-              <div className="flex items-center justify-center h-[250px] text-slate-400 text-sm">No data</div>
+              <div className="flex items-center justify-center h-[250px] text-navy-400 text-sm">No data</div>
             )}
           </Card>
           <Card headerTitle="Occupancy Trend">
@@ -283,7 +283,7 @@ export default function Reports() {
                 </BarChart>
               </ResponsiveContainer>
             ) : (
-              <div className="flex items-center justify-center h-[250px] text-slate-400 text-sm">No data</div>
+              <div className="flex items-center justify-center h-[250px] text-navy-400 text-sm">No data</div>
             )}
           </Card>
         </div>
@@ -293,16 +293,16 @@ export default function Reports() {
               <div className="space-y-3">
                 {topRoomTypes.map((rt, i) => (
                   <div key={i} className="flex items-center justify-between">
-                    <span className="text-sm text-slate-700 dark:text-slate-300">{rt.name || rt.type}</span>
+                    <span className="text-sm text-navy-700 dark:text-cream-300">{rt.name || rt.type}</span>
                     <div className="flex items-center gap-3">
-                      <span className="text-sm font-medium text-slate-800 dark:text-white">{rt.bookings || rt.count || 0}</span>
-                      <span className="text-xs text-slate-500">{formatCurrency(rt.revenue || rt.amount || 0)}</span>
+                      <span className="text-sm font-medium text-navy-800 dark:text-white">{rt.bookings || rt.count || 0}</span>
+                      <span className="text-xs text-navy-500">{formatCurrency(rt.revenue || rt.amount || 0)}</span>
                     </div>
                   </div>
                 ))}
               </div>
             ) : (
-              <p className="text-sm text-slate-400 text-center py-8">No data</p>
+              <p className="text-sm text-navy-400 text-center py-8">No data</p>
             )}
           </Card>
           <Card headerTitle="Guest Demographics">
@@ -319,7 +319,7 @@ export default function Reports() {
                 </PieChart>
               </ResponsiveContainer>
             ) : (
-              <p className="text-sm text-slate-400 text-center py-8">No data</p>
+              <p className="text-sm text-navy-400 text-center py-8">No data</p>
             )}
           </Card>
         </div>
@@ -364,7 +364,7 @@ export default function Reports() {
               </BarChart>
             </ResponsiveContainer>
           ) : (
-            <div className="flex items-center justify-center h-[350px] text-slate-400 text-sm">No data available</div>
+            <div className="flex items-center justify-center h-[350px] text-navy-400 text-sm">No data available</div>
           )}
         </Card>
       </ReportTab>
@@ -402,7 +402,7 @@ export default function Reports() {
               </LineChart>
             </ResponsiveContainer>
           ) : (
-            <div className="flex items-center justify-center h-[300px] text-slate-400 text-sm">No data</div>
+            <div className="flex items-center justify-center h-[300px] text-navy-400 text-sm">No data</div>
           )}
         </Card>
         <div className="grid gap-6 lg:grid-cols-2">
@@ -419,7 +419,7 @@ export default function Reports() {
                 ))}
               </div>
             ) : (
-              <p className="text-sm text-slate-400 text-center py-8">No data</p>
+              <p className="text-sm text-navy-400 text-center py-8">No data</p>
             )}
           </Card>
           <Card headerTitle="Floor-wise Occupancy">
@@ -434,7 +434,7 @@ export default function Reports() {
                 </BarChart>
               </ResponsiveContainer>
             ) : (
-              <p className="text-sm text-slate-400 text-center py-8">No data</p>
+              <p className="text-sm text-navy-400 text-center py-8">No data</p>
             )}
           </Card>
         </div>
@@ -474,7 +474,7 @@ export default function Reports() {
                 </PieChart>
               </ResponsiveContainer>
             ) : (
-              <div className="flex items-center justify-center h-[300px] text-slate-400 text-sm">No data</div>
+              <div className="flex items-center justify-center h-[300px] text-navy-400 text-sm">No data</div>
             )}
           </Card>
           <Card headerTitle="Revenue by Payment Method">
@@ -489,7 +489,7 @@ export default function Reports() {
                 </BarChart>
               </ResponsiveContainer>
             ) : (
-              <div className="flex items-center justify-center h-[300px] text-slate-400 text-sm">No data</div>
+              <div className="flex items-center justify-center h-[300px] text-navy-400 text-sm">No data</div>
             )}
           </Card>
         </div>
@@ -511,7 +511,7 @@ export default function Reports() {
               </AreaChart>
             </ResponsiveContainer>
           ) : (
-            <div className="flex items-center justify-center h-[300px] text-slate-400 text-sm">No data</div>
+            <div className="flex items-center justify-center h-[300px] text-navy-400 text-sm">No data</div>
           )}
         </Card>
       </ReportTab>
@@ -540,22 +540,22 @@ export default function Reports() {
             {topGuests.length > 0 ? (
               <div className="space-y-3">
                 {topGuests.map((g, i) => (
-                  <div key={i} className="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                  <div key={i} className="flex items-center justify-between p-2 rounded-lg hover:bg-cream-50 dark:hover:bg-navy-800/50">
                     <div className="flex items-center gap-3">
                       <span className="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center text-sm font-medium">
                         {i + 1}
                       </span>
                       <div>
-                        <p className="text-sm font-medium text-slate-800 dark:text-white">{g.name || g.full_name}</p>
-                        <p className="text-xs text-slate-500">{g.bookings || 0} bookings</p>
+                        <p className="text-sm font-medium text-navy-800 dark:text-white">{g.name || g.full_name}</p>
+                        <p className="text-xs text-navy-500">{g.bookings || 0} bookings</p>
                       </div>
                     </div>
-                    <span className="text-sm font-medium text-slate-600 dark:text-slate-400">{formatCurrency(g.total_spent || g.amount || 0)}</span>
+                    <span className="text-sm font-medium text-navy-600 dark:text-navy-400">{formatCurrency(g.total_spent || g.amount || 0)}</span>
                   </div>
                 ))}
               </div>
             ) : (
-              <p className="text-sm text-slate-400 text-center py-8">No data</p>
+              <p className="text-sm text-navy-400 text-center py-8">No data</p>
             )}
           </Card>
           <Card headerTitle="Country Distribution">
@@ -570,7 +570,7 @@ export default function Reports() {
                 </BarChart>
               </ResponsiveContainer>
             ) : (
-              <p className="text-sm text-slate-400 text-center py-8">No data</p>
+              <p className="text-sm text-navy-400 text-center py-8">No data</p>
             )}
           </Card>
         </div>
@@ -610,7 +610,7 @@ export default function Reports() {
                 </PieChart>
               </ResponsiveContainer>
             ) : (
-              <div className="flex items-center justify-center h-[300px] text-slate-400 text-sm">No data</div>
+              <div className="flex items-center justify-center h-[300px] text-navy-400 text-sm">No data</div>
             )}
           </Card>
           <Card headerTitle="Monthly Expense Trend">
@@ -625,7 +625,7 @@ export default function Reports() {
                 </LineChart>
               </ResponsiveContainer>
             ) : (
-              <div className="flex items-center justify-center h-[300px] text-slate-400 text-sm">No data</div>
+              <div className="flex items-center justify-center h-[300px] text-navy-400 text-sm">No data</div>
             )}
           </Card>
         </div>
@@ -633,14 +633,14 @@ export default function Reports() {
           {topItems.length > 0 ? (
             <div className="space-y-3">
               {topItems.map((item, i) => (
-                <div key={i} className="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                <div key={i} className="flex items-center justify-between p-2 rounded-lg hover:bg-cream-50 dark:hover:bg-navy-800/50">
                   <div className="flex items-center gap-3">
                     <span className="w-8 h-8 rounded-full bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 flex items-center justify-center text-sm font-medium">
                       {i + 1}
                     </span>
                     <div>
-                      <p className="text-sm font-medium text-slate-800 dark:text-white">{item.description || item.name}</p>
-                      <p className="text-xs text-slate-500">{item.category || 'N/A'}</p>
+                      <p className="text-sm font-medium text-navy-800 dark:text-white">{item.description || item.name}</p>
+                      <p className="text-xs text-navy-500">{item.category || 'N/A'}</p>
                     </div>
                   </div>
                   <span className="text-sm font-medium text-red-600 dark:text-red-400">{formatCurrency(item.amount || item.total || 0)}</span>
@@ -648,7 +648,7 @@ export default function Reports() {
               ))}
             </div>
           ) : (
-            <p className="text-sm text-slate-400 text-center py-8">No data</p>
+            <p className="text-sm text-navy-400 text-center py-8">No data</p>
           )}
         </Card>
       </ReportTab>
@@ -672,8 +672,8 @@ export default function Reports() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-800 dark:text-white">Reports</h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400">Generate and view detailed reports</p>
+        <h1 className="text-2xl font-bold text-navy-800 dark:text-white">Reports</h1>
+        <p className="text-sm text-navy-500 dark:text-navy-400">Generate and view detailed reports</p>
       </div>
 
       <Tabs
