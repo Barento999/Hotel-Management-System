@@ -1,13 +1,13 @@
 import { Loader2 } from 'lucide-react';
 
 const variants = {
-  primary: 'bg-blue-600 text-white hover:bg-blue-700 active:bg-blue-800 shadow-sm dark:bg-blue-500 dark:hover:bg-blue-600 dark:active:bg-blue-700',
-  secondary: 'bg-blue-800 text-white hover:bg-blue-900 active:bg-blue-950 shadow-sm dark:bg-blue-700 dark:hover:bg-blue-800 dark:active:bg-blue-900',
-  success: 'bg-emerald-500 text-white hover:bg-emerald-600 active:bg-emerald-700 shadow-sm dark:bg-emerald-600 dark:hover:bg-emerald-700 dark:active:bg-emerald-800',
-  warning: 'bg-amber-500 text-white hover:bg-amber-600 active:bg-amber-700 shadow-sm dark:bg-amber-500 dark:hover:bg-amber-600 dark:active:bg-amber-700',
-  danger: 'bg-red-500 text-white hover:bg-red-600 active:bg-red-700 shadow-sm dark:bg-red-500 dark:hover:bg-red-600 dark:active:bg-red-700',
-  ghost: 'text-slate-700 hover:bg-slate-100 active:bg-slate-200 dark:text-slate-300 dark:hover:bg-slate-700 dark:active:bg-slate-600',
-  outline: 'border-2 border-blue-600 text-blue-600 hover:bg-blue-50 active:bg-blue-100 dark:border-blue-400 dark:text-blue-400 dark:hover:bg-blue-950 dark:active:bg-blue-900',
+  primary: 'bg-gold-500 text-navy-900 hover:bg-gold-600 active:bg-gold-700 shadow-sm font-semibold',
+  secondary: 'bg-navy-600 text-cream-100 hover:bg-navy-700 active:bg-navy-800 shadow-sm dark:bg-navy-500 dark:hover:bg-navy-600',
+  success: 'bg-green-500 text-white hover:bg-green-600 active:bg-green-700 shadow-sm dark:bg-green-600 dark:hover:bg-green-700',
+  warning: 'bg-amber-500 text-white hover:bg-amber-600 active:bg-amber-700 shadow-sm',
+  danger: 'bg-alert-500 text-white hover:bg-alert-600 active:bg-alert-700 shadow-sm dark:bg-alert-500 dark:hover:bg-alert-600',
+  ghost: 'text-navy-600 hover:bg-cream-200 active:bg-cream-300 dark:text-cream-300 dark:hover:bg-navy-700 dark:active:bg-navy-600',
+  outline: 'border-2 border-gold-500 text-gold-600 hover:bg-gold-50 active:bg-gold-100 dark:border-gold-400 dark:text-gold-400 dark:hover:bg-navy-800',
 };
 
 const sizes = {
@@ -38,8 +38,8 @@ export default function Button({
       className={`
         inline-flex items-center justify-center font-medium transition-all duration-200
         disabled:opacity-50 disabled:cursor-not-allowed
-        focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2
-        dark:focus:ring-offset-slate-800
+        focus:outline-none focus:ring-2 focus:ring-gold-500 focus:ring-offset-2
+        dark:focus:ring-offset-navy-800
         ${variants[variant] || variants.primary}
         ${sizes[size] || sizes.md}
         ${fullWidth ? 'w-full' : ''}

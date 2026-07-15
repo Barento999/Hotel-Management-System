@@ -42,14 +42,14 @@ export default function Pagination({
       <button
         onClick={() => onPageChange(1)}
         disabled={currentPage === 1}
-        className="p-2 rounded-lg text-slate-500 hover:bg-slate-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors dark:text-slate-400 dark:hover:bg-slate-700"
+        className="p-2 rounded-lg text-cream-600 hover:bg-cream-200 disabled:opacity-30 disabled:cursor-not-allowed transition-colors dark:text-navy-300 dark:hover:bg-navy-700"
       >
         <ChevronsLeft size={16} />
       </button>
       <button
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
-        className="p-2 rounded-lg text-slate-500 hover:bg-slate-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors dark:text-slate-400 dark:hover:bg-slate-700"
+        className="p-2 rounded-lg text-cream-600 hover:bg-cream-200 disabled:opacity-30 disabled:cursor-not-allowed transition-colors dark:text-navy-300 dark:hover:bg-navy-700"
       >
         <ChevronLeft size={16} />
       </button>
@@ -58,7 +58,7 @@ export default function Pagination({
         page === '...' ? (
           <span
             key={`ellipsis-${index}`}
-            className="px-2 py-1 text-sm text-slate-400 dark:text-slate-500"
+            className="px-2 py-1 text-sm text-cream-500 dark:text-navy-400"
           >
             ...
           </span>
@@ -70,8 +70,8 @@ export default function Pagination({
               min-w-[36px] h-9 px-2 text-sm font-medium rounded-lg transition-all duration-200
               ${
                 currentPage === page
-                  ? 'bg-blue-600 text-white shadow-sm dark:bg-blue-500'
-                  : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-700'
+                  ? 'bg-gold-500 text-navy-900 shadow-sm font-semibold'
+                  : 'text-navy-700 hover:bg-cream-200 dark:text-cream-300 dark:hover:bg-navy-700'
               }
             `}
           >
@@ -83,14 +83,14 @@ export default function Pagination({
       <button
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
-        className="p-2 rounded-lg text-slate-500 hover:bg-slate-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors dark:text-slate-400 dark:hover:bg-slate-700"
+        className="p-2 rounded-lg text-cream-600 hover:bg-cream-200 disabled:opacity-30 disabled:cursor-not-allowed transition-colors dark:text-navy-300 dark:hover:bg-navy-700"
       >
         <ChevronRight size={16} />
       </button>
       <button
         onClick={() => onPageChange(totalPages)}
         disabled={currentPage === totalPages}
-        className="p-2 rounded-lg text-slate-500 hover:bg-slate-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors dark:text-slate-400 dark:hover:bg-slate-700"
+        className="p-2 rounded-lg text-cream-600 hover:bg-cream-200 disabled:opacity-30 disabled:cursor-not-allowed transition-colors dark:text-navy-300 dark:hover:bg-navy-700"
       >
         <ChevronsRight size={16} />
       </button>

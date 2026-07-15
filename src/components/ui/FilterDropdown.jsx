@@ -28,7 +28,7 @@ export default function FilterDropdown({
     <div ref={dropdownRef} className={`relative ${className}`}>
       <div className="flex items-center gap-2">
         {label && (
-          <span className="text-sm font-medium text-slate-600 dark:text-slate-400 whitespace-nowrap">
+          <span className="text-sm font-medium text-navy-600 dark:text-navy-300 whitespace-nowrap">
             {label}:
           </span>
         )}
@@ -38,8 +38,8 @@ export default function FilterDropdown({
             flex items-center gap-2 px-3 py-2 text-sm rounded-lg border transition-all duration-200
             ${
               value
-                ? 'border-blue-300 bg-blue-50 text-blue-700 dark:border-blue-600 dark:bg-blue-900/30 dark:text-blue-400'
-                : 'border-slate-300 bg-white text-slate-700 hover:border-slate-400 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-slate-500'
+                ? 'border-gold-300 bg-gold-50 text-gold-700 dark:border-gold-600 dark:bg-gold-900/30 dark:text-gold-400'
+                : 'border-cream-300 bg-white text-navy-700 hover:border-cream-400 dark:border-navy-600 dark:bg-navy-700 dark:text-cream-300 dark:hover:border-navy-500'
             }
           `}
         >
@@ -49,14 +49,14 @@ export default function FilterDropdown({
         {value && (
           <button
             onClick={() => onChange?.('')}
-            className="p-1 rounded text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300 transition-colors"
+            className="p-1 rounded text-cream-500 hover:text-navy-800 dark:text-navy-400 dark:hover:text-cream-100 transition-colors"
           >
             <X size={14} />
           </button>
         )}
       </div>
       {isOpen && (
-        <div className="absolute z-50 mt-1 w-48 py-1 bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 shadow-lg animate-slide-in-down">
+        <div className="absolute z-50 mt-1 w-48 py-1 bg-white dark:bg-navy-800 rounded-lg border border-cream-300 dark:border-navy-700 shadow-lg animate-slide-in-down">
           {options.map((option) => (
             <button
               key={option.value}
@@ -68,8 +68,8 @@ export default function FilterDropdown({
                 w-full px-3 py-2 text-sm text-left transition-colors
                 ${
                   value === option.value
-                    ? 'bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400'
-                    : 'text-slate-700 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-700'
+                    ? 'bg-gold-50 text-gold-600 dark:bg-gold-900/30 dark:text-gold-400'
+                    : 'text-navy-700 hover:bg-cream-100 dark:text-cream-300 dark:hover:bg-navy-700'
                 }
               `}
             >

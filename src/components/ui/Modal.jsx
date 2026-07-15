@@ -52,7 +52,7 @@ export default function Modal({
       <div
         className={`
           relative w-full ${sizes[size] || sizes.md}
-          bg-white dark:bg-slate-800
+          bg-white dark:bg-navy-800
           rounded-xl shadow-xl
           animate-scale-in
           max-h-[calc(100vh-2rem)] flex flex-col
@@ -60,16 +60,16 @@ export default function Modal({
         `}
       >
         {(title || showCloseButton) && (
-          <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-700">
+          <div className="flex items-center justify-between px-6 py-4 border-b border-cream-300 dark:border-navy-700">
             {title && (
-              <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+              <h2 className="text-lg font-semibold text-navy-800 dark:text-cream-100">
                 {title}
               </h2>
             )}
             {showCloseButton && (
               <button
                 onClick={onClose}
-                className="p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors dark:text-slate-500 dark:hover:text-slate-300 dark:hover:bg-slate-700"
+                className="p-1 rounded-lg text-cream-500 hover:text-navy-800 hover:bg-cream-200 transition-colors dark:text-navy-400 dark:hover:text-cream-100 dark:hover:bg-navy-700"
               >
                 <X size={20} />
               </button>
@@ -80,7 +80,7 @@ export default function Modal({
           {children}
         </div>
         {footer && (
-          <div className="px-6 py-4 border-t border-slate-200 dark:border-slate-700 flex items-center justify-end gap-3">
+          <div className="px-6 py-4 border-t border-cream-300 dark:border-navy-700 flex items-center justify-end gap-3">
             {footer}
           </div>
         )}

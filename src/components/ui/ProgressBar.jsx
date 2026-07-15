@@ -1,19 +1,19 @@
 const colorMap = {
-  blue: 'bg-blue-600 dark:bg-blue-500',
-  emerald: 'bg-emerald-500 dark:bg-emerald-400',
+  blue: 'bg-navy-600 dark:bg-navy-500',
+  emerald: 'bg-green-500 dark:bg-green-400',
   amber: 'bg-amber-500 dark:bg-amber-400',
-  red: 'bg-red-500 dark:bg-red-400',
+  red: 'bg-alert-500 dark:bg-alert-400',
   purple: 'bg-purple-500 dark:bg-purple-400',
-  cyan: 'bg-cyan-500 dark:bg-cyan-400',
+  gold: 'bg-gold-500 dark:bg-gold-400',
 };
 
 const bgColorMap = {
-  blue: 'bg-blue-100 dark:bg-blue-900/30',
-  emerald: 'bg-emerald-100 dark:bg-emerald-900/30',
+  blue: 'bg-blue-100 dark:bg-navy-900/30',
+  emerald: 'bg-green-100 dark:bg-green-900/30',
   amber: 'bg-amber-100 dark:bg-amber-900/30',
-  red: 'bg-red-100 dark:bg-red-900/30',
+  red: 'bg-alert-100 dark:bg-alert-900/30',
   purple: 'bg-purple-100 dark:bg-purple-900/30',
-  cyan: 'bg-cyan-100 dark:bg-cyan-900/30',
+  gold: 'bg-gold-100 dark:bg-gold-900/30',
 };
 
 const sizeMap = {
@@ -37,12 +37,12 @@ export default function ProgressBar({
       {(label || showValue) && (
         <div className="flex items-center justify-between mb-1.5">
           {label && (
-            <span className="text-sm font-medium text-slate-700 dark:text-slate-300">
+            <span className="text-sm font-medium text-navy-700 dark:text-cream-300">
               {label}
             </span>
           )}
           {showValue && (
-            <span className="text-sm font-medium text-slate-500 dark:text-slate-400">
+            <span className="text-sm font-medium text-cream-600 dark:text-navy-300">
               {Math.round(clampedValue)}%
             </span>
           )}

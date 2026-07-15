@@ -11,10 +11,10 @@ export default function Layout() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex items-center justify-center">
+      <div className="min-h-screen bg-cream-200 dark:bg-navy-900 flex items-center justify-center">
         <div className="flex flex-col items-center gap-3">
-          <div className="w-10 h-10 border-2 border-slate-200 dark:border-slate-700 border-t-blue-600 rounded-full animate-spin" />
-          <p className="text-sm text-slate-400 dark:text-slate-500">Loading...</p>
+          <div className="w-10 h-10 border-2 border-cream-400 dark:border-navy-600 border-t-gold-500 rounded-full animate-spin" />
+          <p className="text-sm text-cream-600 dark:text-navy-400">Loading...</p>
         </div>
       </div>
     );
@@ -25,7 +25,7 @@ export default function Layout() {
   }
 
   return (
-    <div className="flex h-screen overflow-hidden bg-slate-50 dark:bg-slate-950">
+    <div className="flex h-screen overflow-hidden bg-cream-200 dark:bg-navy-900">
       <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
       <div className="flex-1 flex flex-col overflow-hidden min-w-0">

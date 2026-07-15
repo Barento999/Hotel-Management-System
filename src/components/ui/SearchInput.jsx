@@ -44,7 +44,7 @@ export default function SearchInput({
 
   return (
     <div className={`relative ${className}`}>
-      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 dark:text-slate-500">
+      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-cream-500 dark:text-navy-400">
         <Search size={18} />
       </div>
       <input
@@ -54,18 +54,18 @@ export default function SearchInput({
         placeholder={placeholder}
         className="
           w-full pl-10 pr-9 py-2 text-sm rounded-lg border transition-all duration-200
-          bg-white text-slate-900 placeholder-slate-400
-          border-slate-300 hover:border-slate-400
-          focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20
-          dark:bg-slate-800 dark:text-slate-100 dark:placeholder-slate-500
-          dark:border-slate-600 dark:hover:border-slate-500
-          dark:focus:border-blue-400 dark:focus:ring-blue-400/20
+          bg-white text-navy-800 placeholder-cream-500
+          border-cream-300 hover:border-cream-400
+          focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20
+          dark:bg-navy-700 dark:text-cream-100 dark:placeholder-navy-400
+          dark:border-navy-600 dark:hover:border-navy-500
+          dark:focus:border-gold-400 dark:focus:ring-gold-400/20
         "
       />
       {internalValue && (
         <button
           onClick={handleClear}
-          className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300 transition-colors"
+          className="absolute inset-y-0 right-0 pr-3 flex items-center text-cream-500 hover:text-navy-800 dark:text-navy-400 dark:hover:text-cream-100 transition-colors"
         >
           <X size={16} />
         </button>

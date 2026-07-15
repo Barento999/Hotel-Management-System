@@ -3,11 +3,11 @@ import { TrendingUp, TrendingDown } from 'lucide-react';
 
 const colorMap = {
   blue: 'bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400',
-  emerald: 'bg-emerald-50 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400',
+  emerald: 'bg-green-50 text-green-600 dark:bg-green-900/30 dark:text-green-400',
   amber: 'bg-amber-50 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400',
-  red: 'bg-red-50 text-red-600 dark:bg-red-900/30 dark:text-red-400',
+  red: 'bg-alert-50 text-alert-600 dark:bg-alert-900/30 dark:text-alert-400',
   purple: 'bg-purple-50 text-purple-600 dark:bg-purple-900/30 dark:text-purple-400',
-  cyan: 'bg-cyan-50 text-cyan-600 dark:bg-cyan-900/30 dark:text-cyan-400',
+  gold: 'bg-gold-50 text-gold-600 dark:bg-gold-900/30 dark:text-gold-400',
 };
 
 function useCountUp(end, duration = 1000) {
@@ -52,8 +52,8 @@ export default function StatCard({
   return (
     <div
       className={`
-        bg-white dark:bg-slate-800
-        rounded-xl border border-slate-200 dark:border-slate-700
+        bg-white dark:bg-navy-800
+        rounded-xl border border-cream-300 dark:border-navy-700
         p-6 shadow-sm
         transition-all duration-200 hover:shadow-md
         animate-count-up
@@ -62,27 +62,27 @@ export default function StatCard({
     >
       <div className="flex items-start justify-between">
         <div className="flex-1 min-w-0">
-          <p className="text-sm font-medium text-slate-500 dark:text-slate-400 truncate">
+          <p className="text-sm font-medium text-cream-600 dark:text-navy-300 truncate">
             {title}
           </p>
-          <p className="mt-2 text-2xl font-bold text-slate-900 dark:text-slate-100">
+          <p className="mt-2 text-2xl font-bold text-navy-800 dark:text-cream-100">
             {displayValue}
           </p>
           {(trend || trendValue) && (
             <div className="mt-2 flex items-center gap-1">
               {trend === 'up' && (
-                <TrendingUp size={14} className="text-emerald-500" />
+                <TrendingUp size={14} className="text-green-500" />
               )}
               {trend === 'down' && (
-                <TrendingDown size={14} className="text-red-500" />
+                <TrendingDown size={14} className="text-alert-500" />
               )}
               <span
                 className={`text-xs font-medium ${
                   trend === 'up'
-                    ? 'text-emerald-600 dark:text-emerald-400'
+                    ? 'text-green-600 dark:text-green-400'
                     : trend === 'down'
-                    ? 'text-red-600 dark:text-red-400'
-                    : 'text-slate-500 dark:text-slate-400'
+                    ? 'text-alert-600 dark:text-alert-400'
+                    : 'text-cream-600 dark:text-navy-300'
                 }`}
               >
                 {trendValue}
@@ -90,7 +90,7 @@ export default function StatCard({
             </div>
           )}
           {detail && (
-            <p className="mt-1 text-xs text-slate-400 dark:text-slate-500">
+            <p className="mt-1 text-xs text-cream-500 dark:text-navy-400">
               {detail}
             </p>
           )}

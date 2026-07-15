@@ -50,17 +50,17 @@ export default function DataTable({
   }
 
   return (
-    <div className={`overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700 ${className}`}>
+    <div className={`overflow-x-auto rounded-xl border border-cream-300 dark:border-navy-700 ${className}`}>
       <table className="w-full text-sm">
         <thead>
-          <tr className="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-700">
+          <tr className="bg-cream-100 dark:bg-navy-800/50 border-b border-cream-300 dark:border-navy-700">
             {columns.map((col) => (
               <th
                 key={col.key}
                 className={`
                   px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider
-                  text-slate-500 dark:text-slate-400
-                  ${col.sortable ? 'cursor-pointer select-none hover:text-slate-700 dark:hover:text-slate-300' : ''}
+                  text-cream-600 dark:text-navy-300
+                  ${col.sortable ? 'cursor-pointer select-none hover:text-navy-800 dark:hover:text-cream-100' : ''}
                   ${col.width || ''}
                 `}
                 onClick={col.sortable ? () => handleSort(col.key) : undefined}
@@ -68,7 +68,7 @@ export default function DataTable({
                 <div className="flex items-center gap-1.5">
                   {col.label}
                   {col.sortable && (
-                    <span className="text-slate-400 dark:text-slate-500">
+                    <span className="text-cream-500 dark:text-navy-400">
                       {sortConfig.key === col.key ? (
                         sortConfig.direction === 'asc' ? <ArrowUp size={14} /> : <ArrowDown size={14} />
                       ) : (
@@ -81,21 +81,21 @@ export default function DataTable({
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-slate-200 dark:divide-slate-700">
+        <tbody className="divide-y divide-cream-300 dark:divide-navy-700">
           {sortedData.map((row, rowIndex) => (
             <tr
               key={row.id || rowIndex}
               onClick={onRowClick ? () => onRowClick(row) : undefined}
               className={`
                 transition-colors
-                ${onRowClick ? 'cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50' : ''}
-                ${striped && rowIndex % 2 === 1 ? 'bg-slate-50/50 dark:bg-slate-800/30' : ''}
+                ${onRowClick ? 'cursor-pointer hover:bg-cream-100 dark:hover:bg-navy-800/50' : ''}
+                ${striped && rowIndex % 2 === 1 ? 'bg-cream-100/50 dark:bg-navy-800/30' : ''}
               `}
             >
               {columns.map((col) => (
                 <td
                   key={col.key}
-                  className={`px-4 py-3 text-slate-900 dark:text-slate-100 ${col.width || ''}`}
+                  className={`px-4 py-3 text-navy-800 dark:text-cream-100 ${col.width || ''}`}
                 >
                   {col.render ? col.render(row[col.key], row) : row[col.key]}
                 </td>

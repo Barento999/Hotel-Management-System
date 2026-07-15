@@ -52,8 +52,8 @@ export default function Dropdown({
         <div
           className={`
             absolute z-50 min-w-[160px] py-1
-            bg-white dark:bg-slate-800
-            rounded-lg border border-slate-200 dark:border-slate-700
+            bg-white dark:bg-navy-800
+            rounded-lg border border-cream-300 dark:border-navy-700
             shadow-lg
             animate-scale-in
             ${positionClasses[position] || positionClasses['bottom-start']}
@@ -63,7 +63,7 @@ export default function Dropdown({
             item.divider ? (
               <div
                 key={index}
-                className="my-1 border-t border-slate-200 dark:border-slate-700"
+                className="my-1 border-t border-cream-300 dark:border-navy-700"
               />
             ) : (
               <button
@@ -73,8 +73,8 @@ export default function Dropdown({
                 className={`
                   w-full flex items-center gap-2 px-3 py-2 text-sm transition-colors text-left
                   ${item.danger
-                    ? 'text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/20'
-                    : 'text-slate-700 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-700'
+                    ? 'text-alert-600 hover:bg-alert-50 dark:text-alert-400 dark:hover:bg-alert-900/20'
+                    : 'text-navy-700 hover:bg-cream-100 dark:text-cream-300 dark:hover:bg-navy-700'
                   }
                   ${item.disabled ? 'opacity-50 cursor-not-allowed' : ''}
                 `}

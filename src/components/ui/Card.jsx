@@ -13,24 +13,24 @@ export default function Card({
   return (
     <div
       className={`
-        bg-white dark:bg-slate-800
-        rounded-xl border border-slate-200 dark:border-slate-700
+        bg-white dark:bg-navy-800
+        rounded-xl border border-cream-300 dark:border-navy-700
         shadow-sm
         transition-all duration-200
-        ${hoverable ? 'hover:shadow-md hover:border-slate-300 dark:hover:border-slate-600 cursor-pointer' : ''}
+        ${hoverable ? 'hover:shadow-md hover:border-cream-400 dark:hover:border-navy-600 cursor-pointer' : ''}
         ${className}
       `}
     >
       {(header || headerTitle) && (
-        <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-700">
+        <div className="px-6 py-4 border-b border-cream-300 dark:border-navy-700">
           {header || (
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+                <h3 className="text-lg font-semibold text-navy-800 dark:text-cream-100">
                   {headerTitle}
                 </h3>
                 {headerSubtitle && (
-                  <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                  <p className="mt-1 text-sm text-cream-600 dark:text-navy-300">
                     {headerSubtitle}
                   </p>
                 )}
@@ -48,7 +48,7 @@ export default function Card({
         {children}
       </div>
       {footer && (
-        <div className="px-6 py-4 border-t border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 rounded-b-xl">
+        <div className="px-6 py-4 border-t border-cream-300 dark:border-navy-700 bg-cream-100 dark:bg-navy-800/50 rounded-b-xl">
           {footer}
         </div>
       )}
@@ -58,12 +58,12 @@ export default function Card({
 
 export function CardHeader({ title, subtitle, action, className = '' }) {
   return (
-    <div className={`px-6 py-4 border-b border-slate-200 dark:border-slate-700 ${className}`}>
+    <div className={`px-6 py-4 border-b border-cream-300 dark:border-navy-700 ${className}`}>
       <div className="flex items-center justify-between">
         <div>
-          <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">{title}</h3>
+          <h3 className="text-lg font-semibold text-navy-800 dark:text-cream-100">{title}</h3>
           {subtitle && (
-            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{subtitle}</p>
+            <p className="mt-1 text-sm text-cream-600 dark:text-navy-300">{subtitle}</p>
           )}
         </div>
         {action}
@@ -82,7 +82,7 @@ export function CardContent({ children, className = '' }) {
 
 export function CardFooter({ children, className = '' }) {
   return (
-    <div className={`px-6 py-4 border-t border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 rounded-b-xl ${className}`}>
+    <div className={`px-6 py-4 border-t border-cream-300 dark:border-navy-700 bg-cream-100 dark:bg-navy-800/50 rounded-b-xl ${className}`}>
       {children}
     </div>
   );

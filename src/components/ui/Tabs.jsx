@@ -20,7 +20,7 @@ export default function Tabs({
 
   if (style === 'pill') {
     return (
-      <div className={`flex gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl ${className}`}>
+      <div className={`flex gap-1 p-1 bg-cream-200 dark:bg-navy-800 rounded-xl ${className}`}>
         {tabs.map((tab) => (
           <button
             key={tab.key}
@@ -29,8 +29,8 @@ export default function Tabs({
               flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200
               ${
                 activeTab === tab.key
-                  ? 'bg-white text-blue-600 shadow-sm dark:bg-slate-700 dark:text-blue-400'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/50 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-700/50'
+                  ? 'bg-white text-gold-600 shadow-sm dark:bg-navy-700 dark:text-gold-400'
+                  : 'text-navy-600 hover:text-navy-800 hover:bg-white/50 dark:text-navy-300 dark:hover:text-cream-100 dark:hover:bg-navy-700/50'
               }
             `}
           >
@@ -42,8 +42,8 @@ export default function Tabs({
                   px-1.5 py-0.5 text-xs rounded-full
                   ${
                     activeTab === tab.key
-                      ? 'bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400'
-                      : 'bg-slate-200 text-slate-600 dark:bg-slate-600 dark:text-slate-300'
+                      ? 'bg-gold-100 text-gold-600 dark:bg-gold-900/30 dark:text-gold-400'
+                      : 'bg-cream-300 text-navy-600 dark:bg-navy-600 dark:text-cream-300'
                   }
                 `}
               >
@@ -57,7 +57,7 @@ export default function Tabs({
   }
 
   return (
-    <div className={`border-b border-slate-200 dark:border-slate-700 ${className}`}>
+    <div className={`border-b border-cream-300 dark:border-navy-700 ${className}`}>
       <nav className="flex gap-0 overflow-x-auto -mb-px">
         {tabs.map((tab) => (
           <button
@@ -67,8 +67,8 @@ export default function Tabs({
               flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 transition-all duration-200 whitespace-nowrap
               ${
                 activeTab === tab.key
-                  ? 'border-blue-600 text-blue-600 dark:border-blue-400 dark:text-blue-400'
-                  : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 dark:text-slate-400 dark:hover:text-slate-300 dark:hover:border-slate-600'
+                  ? 'border-gold-500 text-gold-600 dark:border-gold-400 dark:text-gold-400'
+                  : 'border-transparent text-cream-600 hover:text-navy-800 hover:border-cream-400 dark:text-navy-300 dark:hover:text-cream-100 dark:hover:border-navy-600'
               }
             `}
           >
@@ -80,8 +80,8 @@ export default function Tabs({
                   px-1.5 py-0.5 text-xs rounded-full
                   ${
                     activeTab === tab.key
-                      ? 'bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400'
-                      : 'bg-slate-200 text-slate-600 dark:bg-slate-600 dark:text-slate-300'
+                      ? 'bg-gold-100 text-gold-600 dark:bg-gold-900/30 dark:text-gold-400'
+                      : 'bg-cream-300 text-navy-600 dark:bg-navy-600 dark:text-cream-300'
                   }
                 `}
               >

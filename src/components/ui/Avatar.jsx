@@ -8,20 +8,20 @@ const sizeMap = {
 };
 
 const statusColors = {
-  online: 'bg-emerald-500',
-  offline: 'bg-slate-400 dark:bg-slate-500',
+  online: 'bg-green-500',
+  offline: 'bg-cream-400 dark:bg-navy-500',
   away: 'bg-amber-500',
 };
 
 const bgColors = [
-  'bg-blue-500',
-  'bg-emerald-500',
+  'bg-navy-500',
+  'bg-gold-500',
+  'bg-green-500',
   'bg-amber-500',
-  'bg-red-500',
+  'bg-alert-500',
   'bg-purple-500',
-  'bg-cyan-500',
+  'bg-blue-500',
   'bg-pink-500',
-  'bg-indigo-500',
 ];
 
 function getBackgroundColor(name) {
@@ -62,7 +62,7 @@ export default function Avatar({
           src={src}
           alt={alt || name || 'Avatar'}
           onError={() => setImgError(true)}
-          className={`${sizeMap[size]} rounded-full object-cover ring-2 ring-white dark:ring-slate-800`}
+          className={`${sizeMap[size]} rounded-full object-cover ring-2 ring-white dark:ring-navy-800`}
         />
       ) : (
         <div
@@ -71,7 +71,7 @@ export default function Avatar({
             ${bgColor}
             flex items-center justify-center
             font-medium text-white
-            ring-2 ring-white dark:ring-slate-800
+            ring-2 ring-white dark:ring-navy-800
           `}
         >
           {initials}
@@ -83,7 +83,7 @@ export default function Avatar({
             absolute bottom-0 right-0
             ${statusSize} rounded-full
             ${statusColors[status] || statusColors.offline}
-            ring-2 ring-white dark:ring-slate-800
+            ring-2 ring-white dark:ring-navy-800
           `}
         />
       )}
