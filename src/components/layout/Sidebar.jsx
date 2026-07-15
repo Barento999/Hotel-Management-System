@@ -67,13 +67,17 @@ export default function Sidebar({ open, onClose }) {
                       `flex items-center gap-2.5 px-3 py-2 rounded-md text-sm font-medium transition-all duration-150
                       ${
                         isActive
-                          ? "bg-navy-50 dark:bg-navy-800 text-navy-800 dark:text-cream-100"
+                          ? "bg-navy-50 dark:bg-[#152035] text-navy-800 dark:text-cream-100"
                           : "text-cream-700 dark:text-navy-400 hover:bg-navy-50 dark:hover:bg-navy-800 hover:text-navy-800 dark:hover:text-cream-100"
                       }`
                     }
                   >
-                    <item.icon className="w-4 h-4 flex-shrink-0 text-cream-500 dark:text-navy-500" />
-                    <span>{item.label}</span>
+                    {({ isActive }) => (
+                      <>
+                        <item.icon className={`w-4 h-4 flex-shrink-0 ${isActive ? 'text-gold-500' : 'text-cream-500 dark:text-navy-500'}`} />
+                        <span>{item.label}</span>
+                      </>
+                    )}
                   </NavLink>
                 ))}
               </div>
