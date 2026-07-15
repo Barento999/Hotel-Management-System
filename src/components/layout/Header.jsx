@@ -72,7 +72,7 @@ export default function Header({ onMenuToggle, pathname }) {
       <div className="flex items-center gap-3">
         <button
           onClick={onMenuToggle}
-          className="p-2 rounded-lg text-cream-700 hover:bg-cream-200 dark:text-navy-300 dark:hover:bg-navy-700 transition-colors lg:hidden"
+            className="p-2 rounded-lg text-cream-700 hover:bg-cream-200 dark:text-navy-300 dark:hover:bg-navy-700 transition-colors lg:hidden"
         >
           <Menu className="w-5 h-5" />
         </button>

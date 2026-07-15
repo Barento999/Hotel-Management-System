@@ -36,7 +36,7 @@ export default function Sidebar({ open, onClose }) {
         <div className="flex items-center justify-between px-5 h-16 border-b border-navy-700">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 bg-gold-500 rounded-lg flex items-center justify-center">
-              <Hotel className="w-5 h-5 text-navy-900" />
+              <Hotel className="w-5 h-5 text-navy-800" />
             </div>
             <span className="text-lg font-bold text-cream-100">
               HotelManager
@@ -68,7 +68,7 @@ export default function Sidebar({ open, onClose }) {
                       ${
                         isActive
                           ? 'bg-navy-700 text-gold-400'
-                          : 'text-navy-200 hover:bg-navy-700/50 hover:text-cream-100'
+                          : 'text-white/70 hover:bg-navy-700/50 hover:text-white'
                       }`
                     }
                   >
