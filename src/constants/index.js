@@ -30,14 +30,14 @@ import {
 export const ROLES = [
   { value: 'SUPER_ADMIN', label: 'Super Admin' },
   { value: 'HOTEL_MANAGER', label: 'Hotel Manager' },
-  { value: 'FRONT_DESK', label: 'Front Desk' },
+  { value: 'RECEPTIONIST', label: 'Receptionist' },
+  { value: 'CASHIER', label: 'Cashier' },
   { value: 'HOUSEKEEPING', label: 'Housekeeping' },
   { value: 'RESTAURANT_MANAGER', label: 'Restaurant Manager' },
   { value: 'CHEF', label: 'Chef' },
+  { value: 'WAITER', label: 'Waiter' },
   { value: 'ACCOUNTANT', label: 'Accountant' },
-  { value: 'MAINTENANCE', label: 'Maintenance' },
-  { value: 'SECURITY', label: 'Security' },
-  { value: 'STAFF', label: 'Staff' },
+  { value: 'CUSTOMER', label: 'Customer' },
 ];
 
 export const ROOM_STATUSES = [
@@ -110,17 +110,17 @@ export const ATTENDANCE_STATUSES = [
 ];
 
 export const NAV_ITEMS = [
-  { path: '/dashboard', label: 'Dashboard', icon: 'LayoutDashboard', roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'FRONT_DESK', 'ACCOUNTANT'] },
-  { path: '/rooms', label: 'Rooms', icon: 'BedDouble', roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'FRONT_DESK'] },
+  { path: '/dashboard', label: 'Dashboard', icon: 'LayoutDashboard', roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'RECEPTIONIST', 'ACCOUNTANT'] },
+  { path: '/rooms', label: 'Rooms', icon: 'BedDouble', roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'RECEPTIONIST'] },
   { path: '/room-types', label: 'Room Types', icon: 'Layers', roles: ['SUPER_ADMIN', 'HOTEL_MANAGER'] },
-  { path: '/bookings', label: 'Bookings', icon: 'CalendarCheck', roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'FRONT_DESK'] },
-  { path: '/guests', label: 'Guests', icon: 'Users', roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'FRONT_DESK'] },
-  { path: '/payments', label: 'Payments', icon: 'CreditCard', roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT', 'FRONT_DESK'] },
+  { path: '/bookings', label: 'Bookings', icon: 'CalendarCheck', roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'RECEPTIONIST'] },
+  { path: '/guests', label: 'Guests', icon: 'Users', roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'RECEPTIONIST'] },
+  { path: '/payments', label: 'Payments', icon: 'CreditCard', roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT', 'RECEPTIONIST', 'CASHIER'] },
   { path: '/invoices', label: 'Invoices', icon: 'FileText', roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT'] },
   { path: '/housekeeping', label: 'Housekeeping', icon: 'SprayCan', roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'HOUSEKEEPING'] },
   { path: '/staff', label: 'Staff', icon: 'UserCog', roles: ['SUPER_ADMIN', 'HOTEL_MANAGER'] },
   { path: '/departments', label: 'Departments', icon: 'Building2', roles: ['SUPER_ADMIN', 'HOTEL_MANAGER'] },
-  { path: '/restaurant', label: 'Restaurant', icon: 'UtensilsCrossed', roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'RESTAURANT_MANAGER', 'CHEF'] },
+  { path: '/restaurant', label: 'Restaurant', icon: 'UtensilsCrossed', roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'RESTAURANT_MANAGER', 'CHEF', 'WAITER'] },
   { path: '/inventory', label: 'Inventory', icon: 'Package', roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'RESTAURANT_MANAGER'] },
   { path: '/suppliers', label: 'Suppliers', icon: 'Truck', roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT'] },
   { path: '/expenses', label: 'Expenses', icon: 'DollarSign', roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT'] },
@@ -134,10 +134,11 @@ export const SIDEBAR_NAV = [
   {
     category: 'Front Desk',
     items: [
-      { path: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'FRONT_DESK', 'ACCOUNTANT'] },
-      { path: '/bookings', label: 'Bookings', icon: CalendarCheck, roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'FRONT_DESK'] },
-      { path: '/guests', label: 'Guests', icon: Users, roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'FRONT_DESK'] },
-      { path: '/rooms', label: 'Rooms', icon: BedDouble, roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'FRONT_DESK'] },
+      { path: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'RECEPTIONIST', 'ACCOUNTANT'] },
+      { path: '/bookings', label: 'Bookings', icon: CalendarCheck, roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'RECEPTIONIST'] },
+      { path: '/guests', label: 'Guests', icon: Users, roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'RECEPTIONIST'] },
+      { path: '/rooms', label: 'Rooms', icon: BedDouble, roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'RECEPTIONIST'] },
+      { path: '/room-types', label: 'Room Types', icon: Layers, roles: ['SUPER_ADMIN', 'HOTEL_MANAGER'] },
     ],
   },
   {
@@ -151,7 +152,7 @@ export const SIDEBAR_NAV = [
   {
     category: 'Restaurant',
     items: [
-      { path: '/restaurant', label: 'Restaurant', icon: UtensilsCrossed, roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'RESTAURANT_MANAGER', 'CHEF'] },
+      { path: '/restaurant', label: 'Restaurant', icon: UtensilsCrossed, roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'RESTAURANT_MANAGER', 'CHEF', 'WAITER'] },
     ],
   },
   {
@@ -164,7 +165,7 @@ export const SIDEBAR_NAV = [
   {
     category: 'Finance',
     items: [
-      { path: '/payments', label: 'Payments', icon: CreditCard, roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT', 'FRONT_DESK'] },
+      { path: '/payments', label: 'Payments', icon: CreditCard, roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT', 'RECEPTIONIST', 'CASHIER'] },
       { path: '/invoices', label: 'Invoices', icon: FileText, roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT'] },
       { path: '/expenses', label: 'Expenses', icon: ReceiptText, roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT'] },
       { path: '/revenue', label: 'Revenue', icon: TrendingUp, roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT'] },

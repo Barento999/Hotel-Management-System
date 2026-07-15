@@ -110,9 +110,6 @@ export default function InvoiceDetail() {
           <ArrowLeft className="w-4 h-4" /> Back to Invoices
         </Link>
         <div className="flex items-center gap-2">
-          <Link to={`/invoices/${invoice.id}/edit`} className="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-navy-700 hover:bg-cream-100 dark:text-cream-300 dark:hover:bg-navy-700 rounded-lg transition-colors">
-            <Edit2 size={16} /> Edit
-          </Link>
           <Button variant="ghost" size="sm" leftIcon={Download} onClick={handleDownloadPDF}>
             Download PDF
           </Button>

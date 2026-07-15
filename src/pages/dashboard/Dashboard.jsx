@@ -315,7 +315,7 @@ export default function Dashboard() {
             <button onClick={() => navigate('/bookings')} className="flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-cream-100 px-4 py-2 rounded-lg text-sm font-medium transition-colors backdrop-blur-sm">
               <LogIn size={14} /> Check In
             </button>
-            <button onClick={() => navigate('/billing')} className="flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-cream-100 px-4 py-2 rounded-lg text-sm font-medium transition-colors backdrop-blur-sm">
+            <button onClick={() => navigate('/invoices')} className="flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-cream-100 px-4 py-2 rounded-lg text-sm font-medium transition-colors backdrop-blur-sm">
               <Receipt size={14} /> Record Payment
             </button>
           </div>
