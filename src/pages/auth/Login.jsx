@@ -1,15 +1,15 @@
-import { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext.jsx';
-import { useToast } from '../../components/ui/Toast.jsx';
-import { Hotel, Eye, EyeOff, Mail, Lock, Loader2 } from 'lucide-react';
+import { useState } from "react";
+import { useNavigate, Link } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext.jsx";
+import { useToast } from "../../components/ui/Toast.jsx";
+import { Hotel, Eye, EyeOff, Mail, Lock, Loader2 } from "lucide-react";
 
 export default function Login() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [showPass, setShowPass] = useState(false);
   const [remember, setRemember] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -17,28 +17,31 @@ export default function Login() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError('');
+    setError("");
 
     if (!email.trim()) {
-      setError('Please enter your email address');
+      setError("Please enter your email address");
       return;
     }
     if (!password) {
-      setError('Please enter your password');
+      setError("Please enter your password");
       return;
     }
     if (password.length < 6) {
-      setError('Password must be at least 6 characters');
+      setError("Password must be at least 6 characters");
       return;
     }
 
     setLoading(true);
     try {
       await login(email, password);
-      toast.success('Welcome back!');
-      navigate('/');
+      toast.success("Welcome back!");
+      navigate("/dashboard");
     } catch (err) {
-      const msg = err.response?.data?.error || err.response?.data?.message || 'Invalid email or password';
+      const msg =
+        err.response?.data?.error ||
+        err.response?.data?.message ||
+        "Invalid email or password";
       setError(msg);
     } finally {
       setLoading(false);
@@ -54,8 +57,12 @@ export default function Login() {
             <div className="inline-flex items-center justify-center w-16 h-16 bg-blue-100 dark:bg-blue-900/40 rounded-2xl mb-4">
               <Hotel className="w-8 h-8 text-blue-600 dark:text-blue-400" />
             </div>
-            <h1 className="text-2xl font-bold text-slate-800 dark:text-white">HotelManager</h1>
-            <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Sign in to your account</p>
+            <h1 className="text-2xl font-bold text-slate-800 dark:text-white">
+              HotelManager
+            </h1>
+            <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">
+              Sign in to your account
+            </p>
           </div>
 
           {/* Error */}
@@ -69,7 +76,10 @@ export default function Login() {
           <form onSubmit={handleSubmit} className="space-y-5">
             {/* Email */}
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+              <label
+                htmlFor="email"
+                className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5"
+              >
                 Email
               </label>
               <div className="relative">
@@ -88,14 +98,17 @@ export default function Login() {
 
             {/* Password */}
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+              <label
+                htmlFor="password"
+                className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5"
+              >
                 Password
               </label>
               <div className="relative">
                 <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                 <input
                   id="password"
-                  type={showPass ? 'text' : 'password'}
+                  type={showPass ? "text" : "password"}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter your password"
@@ -108,7 +121,11 @@ export default function Login() {
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors"
                   tabIndex={-1}
                 >
-                  {showPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  {showPass ? (
+                    <EyeOff className="w-4 h-4" />
+                  ) : (
+                    <Eye className="w-4 h-4" />
+                  )}
                 </button>
               </div>
             </div>
@@ -122,7 +139,9 @@ export default function Login() {
                   onChange={(e) => setRemember(e.target.checked)}
                   className="w-4 h-4 rounded border-slate-300 dark:border-slate-600 text-blue-600 focus:ring-blue-500 bg-white dark:bg-slate-700"
                 />
-                <span className="text-sm text-slate-600 dark:text-slate-400">Remember me</span>
+                <span className="text-sm text-slate-600 dark:text-slate-400">
+                  Remember me
+                </span>
               </label>
               <Link
                 to="/forgot-password"
@@ -144,7 +163,7 @@ export default function Login() {
                   Signing in...
                 </>
               ) : (
-                'Sign In'
+                "Sign In"
               )}
             </button>
           </form>

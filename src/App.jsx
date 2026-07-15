@@ -1,38 +1,38 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { ThemeProvider } from './context/ThemeContext';
-import { AuthProvider } from './context/AuthContext';
-import { ToastProvider } from './components/ui/Toast';
-import ErrorBoundary from './components/ErrorBoundary';
-import Layout from './components/layout/Layout';
-import LoadingPage from './components/LoadingPage';
-import Login from './pages/auth/Login';
-import Dashboard from './pages/dashboard/Dashboard';
-import Rooms from './pages/rooms/Rooms';
-import Guests from './pages/guests/Guests';
-import Bookings from './pages/bookings/Bookings';
-import NotFound from './pages/NotFound';
-import { lazy, Suspense } from 'react';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { ThemeProvider } from "./context/ThemeContext";
+import { AuthProvider } from "./context/AuthContext";
+import { ToastProvider } from "./components/ui/Toast";
+import ErrorBoundary from "./components/ErrorBoundary";
+import Layout from "./components/layout/Layout";
+import LoadingPage from "./components/LoadingPage";
+import Login from "./pages/auth/Login";
+import Dashboard from "./pages/dashboard/Dashboard";
+import Rooms from "./pages/rooms/Rooms";
+import Guests from "./pages/guests/Guests";
+import Bookings from "./pages/bookings/Bookings";
+import NotFound from "./pages/NotFound";
+import { lazy, Suspense } from "react";
 
-const ForgotPassword = lazy(() => import('./pages/auth/ForgotPassword'));
-const ResetPassword = lazy(() => import('./pages/auth/ResetPassword'));
-const RoomDetail = lazy(() => import('./pages/rooms/RoomDetail'));
-const RoomTypes = lazy(() => import('./pages/rooms/RoomTypes'));
-const BookingDetail = lazy(() => import('./pages/bookings/BookingDetail'));
-const GuestDetail = lazy(() => import('./pages/guests/GuestDetail'));
-const Payments = lazy(() => import('./pages/billing/Payments'));
-const Invoices = lazy(() => import('./pages/billing/Invoices'));
-const InvoiceDetail = lazy(() => import('./pages/billing/InvoiceDetail'));
-const Housekeeping = lazy(() => import('./pages/housekeeping/Housekeeping'));
-const Staff = lazy(() => import('./pages/staff/Staff'));
-const Departments = lazy(() => import('./pages/staff/Departments'));
-const Restaurant = lazy(() => import('./pages/restaurant/Restaurant'));
-const Inventory = lazy(() => import('./pages/inventory/Inventory'));
-const Suppliers = lazy(() => import('./pages/services/Suppliers'));
-const Expenses = lazy(() => import('./pages/finance/Expenses'));
-const Revenue = lazy(() => import('./pages/finance/Revenue'));
-const Reports = lazy(() => import('./pages/reports/Reports'));
-const Settings = lazy(() => import('./pages/settings/Settings'));
-const AuditLogs = lazy(() => import('./pages/settings/AuditLogs'));
+const ForgotPassword = lazy(() => import("./pages/auth/ForgotPassword"));
+const ResetPassword = lazy(() => import("./pages/auth/ResetPassword"));
+const RoomDetail = lazy(() => import("./pages/rooms/RoomDetail"));
+const RoomTypes = lazy(() => import("./pages/rooms/RoomTypes"));
+const BookingDetail = lazy(() => import("./pages/bookings/BookingDetail"));
+const GuestDetail = lazy(() => import("./pages/guests/GuestDetail"));
+const Payments = lazy(() => import("./pages/billing/Payments"));
+const Invoices = lazy(() => import("./pages/billing/Invoices"));
+const InvoiceDetail = lazy(() => import("./pages/billing/InvoiceDetail"));
+const Housekeeping = lazy(() => import("./pages/housekeeping/Housekeeping"));
+const Staff = lazy(() => import("./pages/staff/Staff"));
+const Departments = lazy(() => import("./pages/staff/Departments"));
+const Restaurant = lazy(() => import("./pages/restaurant/Restaurant"));
+const Inventory = lazy(() => import("./pages/inventory/Inventory"));
+const Suppliers = lazy(() => import("./pages/services/Suppliers"));
+const Expenses = lazy(() => import("./pages/finance/Expenses"));
+const Revenue = lazy(() => import("./pages/finance/Revenue"));
+const Reports = lazy(() => import("./pages/reports/Reports"));
+const Settings = lazy(() => import("./pages/settings/Settings"));
+const AuditLogs = lazy(() => import("./pages/settings/AuditLogs"));
 
 export default function App() {
   return (
@@ -68,7 +68,7 @@ export default function App() {
                 />
 
                 <Route element={<Layout />}>
-                  <Route path="/" element={<Dashboard />} />
+                  <Route path="/dashboard" element={<Dashboard />} />
                   <Route path="/rooms" element={<Rooms />} />
                   <Route
                     path="/rooms/:id"
