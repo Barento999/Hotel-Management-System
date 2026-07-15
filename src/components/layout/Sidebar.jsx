@@ -68,11 +68,11 @@ export default function Sidebar({ open, onClose }) {
                       ${
                         isActive
                           ? "bg-navy-50 dark:bg-navy-800 text-navy-800 dark:text-cream-100"
-                          : "text-cream-700 dark:text-navy-300 hover:bg-navy-50 dark:hover:bg-navy-800 hover:text-navy-800 dark:hover:text-cream-100"
+                          : "text-cream-700 dark:text-navy-400 hover:bg-navy-50 dark:hover:bg-navy-800 hover:text-navy-800 dark:hover:text-cream-100"
                       }`
                     }
                   >
-                    <item.icon className="w-4 h-4 flex-shrink-0 text-cream-500 dark:text-navy-500 group-[[data-active]]:text-gold-500" />
+                    <item.icon className="w-4 h-4 flex-shrink-0 text-cream-500 dark:text-navy-500" />
                     <span>{item.label}</span>
                   </NavLink>
                 ))}
