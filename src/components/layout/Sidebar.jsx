@@ -68,7 +68,7 @@ export default function Sidebar({ open, onClose }) {
                       ${
                         isActive
                           ? "bg-navy-50 dark:bg-[#152035] text-navy-800 dark:text-cream-100"
-                          : "text-cream-700 dark:text-navy-400 hover:bg-navy-50 dark:hover:bg-navy-800 hover:text-navy-800 dark:hover:text-cream-100"
+                          : "text-blue-600 dark:text-navy-400 hover:bg-navy-50 dark:hover:bg-navy-800 hover:text-navy-800 dark:hover:text-cream-100"
                       }`
                     }
                   >
