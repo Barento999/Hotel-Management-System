@@ -6,8 +6,8 @@ import { createPaymentValidation } from '../validators/paymentValidator.js';
 
 const router = Router();
 
-router.get('/stats', auth, authorize('SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT'), getStats);
-router.get('/', auth, getAll);
+router.get('/stats', auth, authorize('SUPER_ADMIN', 'HOTEL_MANAGER', 'RECEPTIONIST', 'CASHIER', 'ACCOUNTANT'), getStats);
+router.get('/', auth, authorize('SUPER_ADMIN', 'HOTEL_MANAGER', 'RECEPTIONIST', 'CASHIER', 'ACCOUNTANT'), getAll);
 router.post('/', auth, authorize('RECEPTIONIST', 'CASHIER'), createPaymentValidation, validate, create);
 router.patch('/:id/refund', auth, authorize('SUPER_ADMIN', 'CASHIER'), refund);
 

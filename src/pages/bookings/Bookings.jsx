@@ -16,6 +16,7 @@ import FilterDropdown from '../../components/ui/FilterDropdown.jsx';
 import Pagination from '../../components/ui/Pagination.jsx';
 import Tabs from '../../components/ui/Tabs.jsx';
 import { useToast } from '../../components/ui/Toast.jsx';
+import { useAuth } from '../../context/AuthContext.jsx';
 import { formatDate, formatCurrency } from '../../utils/helpers.js';
 import bookingService from '../../services/bookingService.js';
 import customerService from '../../services/customerService.js';
@@ -74,6 +75,7 @@ const emptyGuestForm = {
 };
 
 export default function Bookings() {
+  const { can } = useAuth();
   const toast = useToast();
   const navigate = useNavigate();
 
@@ -382,17 +384,17 @@ export default function Bookings() {
           <Button variant="ghost" size="sm" onClick={() => openDetail(row)} title="View Details">
             <Eye size={14} />
           </Button>
-          {row.status === 'CONFIRMED' && (
+          {row.status === 'CONFIRMED' && can('RECEPTIONIST') && (
             <Button variant="ghost" size="sm" onClick={() => handleCheckIn(row.id)} title="Check In" className="text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50 dark:hover:bg-emerald-900/20">
               <LogIn size={14} />
             </Button>
           )}
-          {row.status === 'CHECKED_IN' && (
+          {row.status === 'CHECKED_IN' && can('RECEPTIONIST', 'CASHIER') && (
             <Button variant="ghost" size="sm" onClick={() => handleCheckOut(row.id)} title="Check Out" className="text-amber-600 hover:text-amber-700 hover:bg-amber-50 dark:hover:bg-amber-900/20">
               <LogOut size={14} />
             </Button>
           )}
-          {(row.status === 'PENDING' || row.status === 'CONFIRMED') && (
+          {(row.status === 'PENDING' || row.status === 'CONFIRMED') && can('SUPER_ADMIN', 'HOTEL_MANAGER', 'RECEPTIONIST') && (
             <Button variant="ghost" size="sm" onClick={() => handleCancel(row.id)} title="Cancel" className="text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20">
               <Ban size={14} />
             </Button>
@@ -409,9 +411,11 @@ export default function Bookings() {
           <h1 className="text-2xl font-bold text-navy-800 dark:text-cream-100">Bookings</h1>
           <p className="text-sm text-cream-600 dark:text-navy-400 mt-1">Manage reservations and check-ins</p>
         </div>
-        <Button leftIcon={Plus} onClick={openNewBooking}>
-          New Booking
-        </Button>
+        {can('SUPER_ADMIN', 'HOTEL_MANAGER', 'RECEPTIONIST') && (
+          <Button leftIcon={Plus} onClick={openNewBooking}>
+            New Booking
+          </Button>
+        )}
       </div>
 
       <div className="bg-white dark:bg-navy-800 rounded-xl border border-cream-300 dark:border-navy-700 shadow-sm">
@@ -673,17 +677,17 @@ export default function Bookings() {
                 View Full Details
               </Button>
               <div className="flex-1" />
-              {selectedBooking.status === 'CONFIRMED' && (
+              {selectedBooking.status === 'CONFIRMED' && can('RECEPTIONIST') && (
                 <Button variant="success" leftIcon={LogIn} onClick={() => handleCheckIn(selectedBooking.id)}>
                   Check In
                 </Button>
               )}
-              {selectedBooking.status === 'CHECKED_IN' && (
+              {selectedBooking.status === 'CHECKED_IN' && can('RECEPTIONIST', 'CASHIER') && (
                 <Button variant="warning" leftIcon={LogOut} onClick={() => handleCheckOut(selectedBooking.id)}>
                   Check Out
                 </Button>
               )}
-              {(selectedBooking.status === 'PENDING' || selectedBooking.status === 'CONFIRMED') && (
+              {(selectedBooking.status === 'PENDING' || selectedBooking.status === 'CONFIRMED') && can('SUPER_ADMIN', 'HOTEL_MANAGER', 'RECEPTIONIST') && (
                 <Button variant="danger" leftIcon={Ban} onClick={() => handleCancel(selectedBooking.id)}>
                   Cancel
                 </Button>

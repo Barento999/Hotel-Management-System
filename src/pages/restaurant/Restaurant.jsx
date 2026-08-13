@@ -16,6 +16,7 @@ import Card from '../../components/ui/Card';
 import { useToast } from '../../components/ui/Toast';
 import { formatCurrency, formatDateTime } from '../../utils/helpers';
 import restaurantService from '../../services/restaurantService';
+import { useAuth } from '../../context/AuthContext';
 
 const ORDER_STATUS_VARIANT = { PENDING: 'warning', PREPARING: 'info', SERVED: 'purple', COMPLETED: 'success', CANCELLED: 'danger' };
 const TABLE_STATUS_VARIANT = { AVAILABLE: 'success', OCCUPIED: 'danger', RESERVED: 'warning' };
@@ -25,6 +26,7 @@ const emptyOrder = { table_number: '', items: [] };
 
 export default function Restaurant() {
   const toast = useToast();
+  const { can } = useAuth();
   const [activeTab, setActiveTab] = useState('menu');
   const [loading, setLoading] = useState(true);
 
@@ -208,9 +210,9 @@ export default function Restaurant() {
       key: 'actions', label: 'Actions',
       render: (_, row) => (
         <div className="flex items-center gap-1">
-          {row.status === 'PENDING' && <Button variant="ghost" size="sm" onClick={() => handleStatusUpdate(row.id, 'PREPARING')}>Prepare</Button>}
-          {row.status === 'PREPARING' && <Button variant="ghost" size="sm" onClick={() => handleStatusUpdate(row.id, 'SERVED')}>Serve</Button>}
-          {row.status === 'SERVED' && <Button variant="ghost" size="sm" onClick={() => handleStatusUpdate(row.id, 'COMPLETED')}>Complete</Button>}
+          {can('CHEF', 'WAITER', 'RESTAURANT_MANAGER') && row.status === 'PENDING' && <Button variant="ghost" size="sm" onClick={() => handleStatusUpdate(row.id, 'PREPARING')}>Prepare</Button>}
+          {can('CHEF', 'WAITER', 'RESTAURANT_MANAGER') && row.status === 'PREPARING' && <Button variant="ghost" size="sm" onClick={() => handleStatusUpdate(row.id, 'SERVED')}>Serve</Button>}
+          {can('CHEF', 'WAITER', 'RESTAURANT_MANAGER') && row.status === 'SERVED' && <Button variant="ghost" size="sm" onClick={() => handleStatusUpdate(row.id, 'COMPLETED')}>Complete</Button>}
         </div>
       ),
     },
@@ -241,7 +243,7 @@ export default function Restaurant() {
               <SearchInput value={menuSearch} onChange={handleMenuSearch} placeholder="Search menu items..." className="flex-1 min-w-0" />
               <FilterDropdown label="Category" options={categoryOptions} value={menuCategoryFilter} onChange={handleMenuCatFilter} placeholder="All" />
             </div>
-            <Button leftIcon={Plus} onClick={openAddMenu}>Add Item</Button>
+            {can('SUPER_ADMIN', 'RESTAURANT_MANAGER', 'CHEF') && <Button leftIcon={Plus} onClick={openAddMenu}>Add Item</Button>}
           </div>
           {loading ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
@@ -254,7 +256,7 @@ export default function Restaurant() {
               ))}
             </div>
           ) : paginatedMenu.length === 0 ? (
-            <EmptyState icon={UtensilsCrossed} title="No menu items found" description="Add your first menu item" actionLabel="Add Item" onAction={openAddMenu} />
+            <EmptyState icon={UtensilsCrossed} title="No menu items found" description="Add your first menu item" actionLabel={can('SUPER_ADMIN', 'RESTAURANT_MANAGER', 'CHEF') ? 'Add Item' : undefined} onAction={can('SUPER_ADMIN', 'RESTAURANT_MANAGER', 'CHEF') ? openAddMenu : undefined} />
           ) : (
             <>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
@@ -274,11 +276,11 @@ export default function Restaurant() {
                         {item.preparation_time && <span className="text-xs text-navy-400 flex items-center gap-1"><Clock size={12} />{item.preparation_time}min</span>}
                       </div>
                       <div className="flex items-center gap-2 pt-3 border-t border-cream-100 dark:border-navy-700">
-                        <Button variant="ghost" size="sm" onClick={() => toggleAvailability(item)} className="flex-1">
+                        {can('SUPER_ADMIN', 'RESTAURANT_MANAGER') && <Button variant="ghost" size="sm" onClick={() => toggleAvailability(item)} className="flex-1">
                           {item.available !== false ? <ToggleRight size={14} className="text-emerald-500" /> : <ToggleLeft size={14} className="text-navy-400" />}
                           {item.available !== false ? 'Available' : 'Unavailable'}
-                        </Button>
-                        <Button variant="ghost" size="sm" onClick={() => openEditMenu(item)}><Edit2 size={14} /></Button>
+                        </Button>}
+                        {can('SUPER_ADMIN', 'RESTAURANT_MANAGER') && <Button variant="ghost" size="sm" onClick={() => openEditMenu(item)}><Edit2 size={14} /></Button>}
                       </div>
                     </div>
                   </div>
@@ -299,17 +301,17 @@ export default function Restaurant() {
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <p className="text-sm text-navy-500 dark:text-navy-400">{categories.length} categor{categories.length !== 1 ? 'ies' : 'y'}</p>
-            <Button leftIcon={Plus} onClick={openAddCat}>Add Category</Button>
+            {can('SUPER_ADMIN', 'RESTAURANT_MANAGER') && <Button leftIcon={Plus} onClick={openAddCat}>Add Category</Button>}
           </div>
           {loading ? <LoadingSkeleton rows={3} columns={3} /> : categories.length === 0 ? (
-            <EmptyState icon={Tag} title="No categories" description="Add your first category" actionLabel="Add Category" onAction={openAddCat} />
+            <EmptyState icon={Tag} title="No categories" description="Add your first category" actionLabel={can('SUPER_ADMIN', 'RESTAURANT_MANAGER') ? 'Add Category' : undefined} onAction={can('SUPER_ADMIN', 'RESTAURANT_MANAGER') ? openAddCat : undefined} />
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {categories.map((cat) => (
                 <Card key={cat.id} hoverable>
                   <div className="flex items-start justify-between">
                     <div className="w-10 h-10 bg-purple-100 dark:bg-purple-900/30 rounded-lg flex items-center justify-center mb-3"><Tag size={20} className="text-purple-600 dark:text-purple-400" /></div>
-                    <Button variant="ghost" size="sm" onClick={() => openEditCat(cat)}><Edit2 size={14} /></Button>
+                    {can('SUPER_ADMIN', 'RESTAURANT_MANAGER') && <Button variant="ghost" size="sm" onClick={() => openEditCat(cat)}><Edit2 size={14} /></Button>}
                   </div>
                   <h3 className="font-bold text-navy-900 dark:text-cream-100 mb-1">{cat.name}</h3>
                   <p className="text-sm text-navy-500 dark:text-navy-400 mb-3">{cat.description || 'No description'}</p>
@@ -328,10 +330,10 @@ export default function Restaurant() {
               <SearchInput value={orderSearch} onChange={handleOrderSearch} placeholder="Search orders..." className="flex-1 min-w-0" />
               <FilterDropdown label="Status" options={[{ value: 'PENDING', label: 'Pending' }, { value: 'PREPARING', label: 'Preparing' }, { value: 'SERVED', label: 'Served' }, { value: 'COMPLETED', label: 'Completed' }, { value: 'CANCELLED', label: 'Cancelled' }]} value={orderStatusFilter} onChange={handleOrderStatusFilter} placeholder="All Status" />
             </div>
-            <Button leftIcon={Plus} onClick={openCreateOrder}>Create Order</Button>
+            {can('WAITER', 'RECEPTIONIST') && <Button leftIcon={Plus} onClick={openCreateOrder}>Create Order</Button>}
           </div>
           {ordersLoading ? <LoadingSkeleton rows={5} columns={7} /> : paginatedOrders.length === 0 ? (
-            <EmptyState icon={ShoppingBag} title="No orders found" description="Create your first order" actionLabel="Create Order" onAction={openCreateOrder} />
+            <EmptyState icon={ShoppingBag} title="No orders found" description="Create your first order" actionLabel={can('WAITER', 'RECEPTIONIST') ? 'Create Order' : undefined} onAction={can('WAITER', 'RECEPTIONIST') ? openCreateOrder : undefined} />
           ) : (
             <>
               <DataTable columns={orderColumns} data={paginatedOrders} />

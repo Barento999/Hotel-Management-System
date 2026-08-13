@@ -13,6 +13,7 @@ import StatCard from '../../components/ui/StatCard';
 import EmptyState from '../../components/ui/EmptyState';
 import LoadingSkeleton from '../../components/ui/LoadingSkeleton';
 import { useToast } from '../../components/ui/Toast';
+import { useAuth } from '../../context/AuthContext';
 import { formatCurrency, downloadFile } from '../../utils/helpers';
 import payrollService from '../../services/payrollService';
 import employeeService from '../../services/employeeService';
@@ -45,6 +46,7 @@ const emptyProcessForm = {
 
 export default function Payroll() {
   const toast = useToast();
+  const { can } = useAuth();
   const [payrolls, setPayrolls] = useState([]);
   const [employees, setEmployees] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -228,7 +230,9 @@ export default function Payroll() {
       label: 'Actions',
       render: (_, row) => (
         <div className="flex items-center gap-1">
-          <Button variant="ghost" size="sm" title="Edit" onClick={() => openEdit(row)}><PenLine size={14} /></Button>
+          {can('SUPER_ADMIN', 'ACCOUNTANT') && (
+            <Button variant="ghost" size="sm" title="Edit" onClick={() => openEdit(row)}><PenLine size={14} /></Button>
+          )}
           <Button variant="ghost" size="sm" title="Download payslip" onClick={() => handleDownloadPayslip(row.id)}><Download size={14} /></Button>
         </div>
       ),
@@ -242,7 +246,9 @@ export default function Payroll() {
           <h1 className="text-2xl font-bold text-navy-900 dark:text-cream-100">Payroll</h1>
           <p className="text-navy-500 dark:text-navy-400 text-sm mt-1">Process monthly payroll and manage salaries</p>
         </div>
-        <Button leftIcon={CalendarPlus} onClick={openProcess}>Process Payroll</Button>
+        {can('SUPER_ADMIN', 'ACCOUNTANT') && (
+          <Button leftIcon={CalendarPlus} onClick={openProcess}>Process Payroll</Button>
+        )}
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -272,8 +278,8 @@ export default function Payroll() {
           icon={Wallet}
           title="No payroll records"
           description="Process payroll for your staff to get started"
-          actionLabel="Process Payroll"
-          onAction={openProcess}
+          actionLabel={can('SUPER_ADMIN', 'ACCOUNTANT') ? 'Process Payroll' : undefined}
+          onAction={can('SUPER_ADMIN', 'ACCOUNTANT') ? openProcess : undefined}
         />
       ) : (
         <>

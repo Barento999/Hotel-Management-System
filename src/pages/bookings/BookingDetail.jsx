@@ -9,6 +9,7 @@ import Button from '../../components/ui/Button.jsx';
 import Card from '../../components/ui/Card.jsx';
 import Badge from '../../components/ui/Badge.jsx';
 import { useToast } from '../../components/ui/Toast.jsx';
+import { useAuth } from '../../context/AuthContext.jsx';
 import { formatDate, formatCurrency } from '../../utils/helpers.js';
 import bookingService from '../../services/bookingService.js';
 
@@ -26,6 +27,7 @@ const formatStatusLabel = (status) =>
 export default function BookingDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { can } = useAuth();
   const toast = useToast();
 
   const [booking, setBooking] = useState(null);
@@ -158,17 +160,17 @@ export default function BookingDetail() {
           <Button variant="outline" leftIcon={Printer} onClick={handlePrint} size="sm">
             Print
           </Button>
-          {booking.status === 'CONFIRMED' && (
+          {booking.status === 'CONFIRMED' && can('RECEPTIONIST') && (
             <Button variant="success" leftIcon={LogIn} onClick={handleCheckIn}>
               Check In
             </Button>
           )}
-          {booking.status === 'CHECKED_IN' && (
+          {booking.status === 'CHECKED_IN' && can('RECEPTIONIST', 'CASHIER') && (
             <Button variant="warning" leftIcon={LogOut} onClick={handleCheckOut}>
               Check Out
             </Button>
           )}
-          {(booking.status === 'PENDING' || booking.status === 'CONFIRMED') && (
+          {(booking.status === 'PENDING' || booking.status === 'CONFIRMED') && can('SUPER_ADMIN', 'HOTEL_MANAGER', 'RECEPTIONIST') && (
             <Button variant="danger" leftIcon={Ban} onClick={handleCancel}>
               Cancel Booking
             </Button>

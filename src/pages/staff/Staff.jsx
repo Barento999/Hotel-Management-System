@@ -14,6 +14,7 @@ import Tabs from '../../components/ui/Tabs';
 import EmptyState from '../../components/ui/EmptyState';
 import LoadingSkeleton from '../../components/ui/LoadingSkeleton';
 import { useToast } from '../../components/ui/Toast';
+import { useAuth } from '../../context/AuthContext';
 import { formatDate, formatCurrency } from '../../utils/helpers';
 import employeeService from '../../services/employeeService';
 import departmentService from '../../services/departmentService';
@@ -48,6 +49,7 @@ const statusVariant = {
 
 export default function Staff() {
   const toast = useToast();
+  const { can } = useAuth();
   const [employees, setEmployees] = useState([]);
   const [departments, setDepartments] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -261,8 +263,12 @@ export default function Staff() {
       render: (_, row) => (
         <div className="flex items-center gap-1">
           <Button variant="ghost" size="sm" onClick={() => setShowDetail(row)}><Eye size={14} /></Button>
-          <Button variant="ghost" size="sm" onClick={() => openEdit(row)}><Edit2 size={14} /></Button>
-          <Button variant="ghost" size="sm" onClick={() => handleDelete(row.id)} className="text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20"><Trash2 size={14} /></Button>
+          {can('SUPER_ADMIN', 'HOTEL_MANAGER') && (
+            <Button variant="ghost" size="sm" onClick={() => openEdit(row)}><Edit2 size={14} /></Button>
+          )}
+          {can('SUPER_ADMIN', 'HOTEL_MANAGER') && (
+            <Button variant="ghost" size="sm" onClick={() => handleDelete(row.id)} className="text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20"><Trash2 size={14} /></Button>
+          )}
         </div>
       ),
     },
@@ -275,7 +281,9 @@ export default function Staff() {
           <h1 className="text-2xl font-bold text-navy-900 dark:text-cream-100">Staff</h1>
           <p className="text-navy-500 dark:text-navy-400 text-sm mt-1">Manage hotel employees and roles</p>
         </div>
-        <Button leftIcon={Plus} onClick={openAdd}>Add Employee</Button>
+        {can('SUPER_ADMIN', 'HOTEL_MANAGER') && (
+          <Button leftIcon={Plus} onClick={openAdd}>Add Employee</Button>
+        )}
       </div>
 
       <div className="bg-white dark:bg-navy-800 rounded-xl border border-cream-200 dark:border-navy-700 shadow-sm">
@@ -299,7 +307,7 @@ export default function Staff() {
       {loading ? (
         <LoadingSkeleton rows={5} columns={7} />
       ) : paginatedEmployees.length === 0 ? (
-        <EmptyState icon={Users} title="No employees found" description={hasFilters ? 'Try adjusting your search or filters' : 'Add your first employee'} actionLabel={!hasFilters ? 'Add Employee' : undefined} onAction={!hasFilters ? openAdd : undefined} />
+        <EmptyState icon={Users} title="No employees found" description={hasFilters ? 'Try adjusting your search or filters' : 'Add your first employee'} actionLabel={!hasFilters && can('SUPER_ADMIN', 'HOTEL_MANAGER') ? 'Add Employee' : undefined} onAction={!hasFilters && can('SUPER_ADMIN', 'HOTEL_MANAGER') ? openAdd : undefined} />
       ) : (
         <>
           <DataTable columns={columns} data={paginatedEmployees} />

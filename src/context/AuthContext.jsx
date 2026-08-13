@@ -87,6 +87,10 @@ export function AuthProvider({ children }) {
 
   const isAuthenticated = !!token && !!user;
 
+  const can = useCallback((...roles) => {
+    return !!user && roles.includes(user.role);
+  }, [user]);
+
   return (
     <AuthContext.Provider
       value={{
@@ -94,6 +98,7 @@ export function AuthProvider({ children }) {
         token,
         loading,
         isAuthenticated,
+        can,
         login,
         register,
         logout,

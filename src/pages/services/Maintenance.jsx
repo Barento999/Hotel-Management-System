@@ -12,6 +12,7 @@ import StatCard from '../../components/ui/StatCard';
 import EmptyState from '../../components/ui/EmptyState';
 import LoadingSkeleton from '../../components/ui/LoadingSkeleton';
 import { useToast } from '../../components/ui/Toast';
+import { useAuth } from '../../context/AuthContext';
 import { formatDate, formatCurrency } from '../../utils/helpers';
 import maintenanceService from '../../services/maintenanceService';
 import employeeService from '../../services/employeeService';
@@ -44,6 +45,7 @@ const emptyForm = {
 
 export default function Maintenance() {
   const toast = useToast();
+  const { can } = useAuth();
   const [tasks, setTasks] = useState([]);
   const [employees, setEmployees] = useState([]);
   const [rooms, setRooms] = useState([]);
@@ -214,7 +216,9 @@ export default function Maintenance() {
           <h1 className="text-2xl font-bold text-navy-900 dark:text-cream-100">Maintenance</h1>
           <p className="text-navy-500 dark:text-navy-400 text-sm mt-1">Track room maintenance and repairs</p>
         </div>
-        <Button leftIcon={Plus} onClick={openAdd}>New Task</Button>
+        {can('SUPER_ADMIN', 'HOTEL_MANAGER') && (
+          <Button leftIcon={Plus} onClick={openAdd}>New Task</Button>
+        )}
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -244,8 +248,8 @@ export default function Maintenance() {
           icon={Wrench}
           title="No maintenance tasks"
           description={hasFilters ? 'Try adjusting your search or filters' : 'Create your first maintenance task'}
-          actionLabel={!hasFilters ? 'New Task' : undefined}
-          onAction={!hasFilters ? openAdd : undefined}
+          actionLabel={!hasFilters && can('SUPER_ADMIN', 'HOTEL_MANAGER') ? 'New Task' : undefined}
+          onAction={!hasFilters && can('SUPER_ADMIN', 'HOTEL_MANAGER') ? openAdd : undefined}
         />
       ) : (
         <>
@@ -259,7 +263,9 @@ export default function Maintenance() {
                   </div>
                   <div className="flex items-center gap-1">
                     <Badge variant={statusVariant[task.status] || 'default'} size="sm">{task.status?.replace(/_/g, ' ')}</Badge>
-                    <Button variant="ghost" size="sm" className="text-red-500" onClick={() => handleDelete(task.id)}><Trash2 size={14} /></Button>
+                    {can('SUPER_ADMIN', 'HOTEL_MANAGER') && (
+                      <Button variant="ghost" size="sm" className="text-red-500" onClick={() => handleDelete(task.id)}><Trash2 size={14} /></Button>
+                    )}
                   </div>
                 </div>
 
@@ -298,12 +304,12 @@ export default function Maintenance() {
                 </div>
 
                 <div className="flex items-center gap-2 pt-3 border-t border-cream-100 dark:border-navy-700">
-                  {task.status === 'PENDING' && (
+                  {task.status === 'PENDING' && can('SUPER_ADMIN', 'HOTEL_MANAGER') && (
                     <Button variant="outline" size="sm" leftIcon={Play} className="flex-1" onClick={() => handleStart(task.id)}>
                       Start
                     </Button>
                   )}
-                  {task.status === 'IN_PROGRESS' && (
+                  {task.status === 'IN_PROGRESS' && can('SUPER_ADMIN', 'HOTEL_MANAGER', 'HOUSEKEEPING') && (
                     <Button variant="success" size="sm" leftIcon={CheckCircle2} className="flex-1" onClick={() => { setShowComplete(task); setActualCost(task.actual_cost ?? ''); }}>
                       Complete
                     </Button>

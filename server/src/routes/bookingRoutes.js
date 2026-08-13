@@ -6,9 +6,9 @@ import { createBookingValidation } from '../validators/bookingValidator.js';
 
 const router = Router();
 
-router.get('/stats', auth, authorize('SUPER_ADMIN', 'HOTEL_MANAGER'), getStats);
-router.get('/', auth, getAll);
-router.get('/:id', auth, getById);
+router.get('/stats', auth, authorize('SUPER_ADMIN', 'HOTEL_MANAGER', 'RECEPTIONIST'), getStats);
+router.get('/', auth, authorize('SUPER_ADMIN', 'HOTEL_MANAGER', 'RECEPTIONIST'), getAll);
+router.get('/:id', auth, authorize('SUPER_ADMIN', 'HOTEL_MANAGER', 'RECEPTIONIST'), getById);
 router.post('/', auth, authorize('SUPER_ADMIN', 'HOTEL_MANAGER', 'RECEPTIONIST'), createBookingValidation, validate, create);
 router.patch('/:id/check-in', auth, authorize('RECEPTIONIST'), checkIn);
 router.patch('/:id/check-out', auth, authorize('RECEPTIONIST', 'CASHIER'), checkOut);

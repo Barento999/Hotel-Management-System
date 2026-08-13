@@ -12,11 +12,13 @@ import LoadingSkeleton from '../../components/ui/LoadingSkeleton';
 import { useToast } from '../../components/ui/Toast';
 import { formatDate, formatCurrency } from '../../utils/helpers';
 import supplierService from '../../services/supplierService';
+import { useAuth } from '../../context/AuthContext';
 
 const emptyForm = { name: '', contact_person: '', email: '', phone: '', address: '', city: '', country: '' };
 
 export default function Suppliers() {
   const toast = useToast();
+  const { can } = useAuth();
   const [suppliers, setSuppliers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -95,7 +97,7 @@ export default function Suppliers() {
     { key: 'email', label: 'Email', sortable: true, render: (val) => <span className="flex items-center gap-1.5 text-sm text-navy-600 dark:text-navy-400"><Mail size={12} />{val || '-'}</span> },
     { key: 'phone', label: 'Phone', sortable: true, render: (val) => <span className="flex items-center gap-1.5 text-sm text-navy-600 dark:text-navy-400"><Phone size={12} />{val || '-'}</span> },
     { key: 'location', label: 'Location', sortable: true, render: (_, row) => <span className="flex items-center gap-1.5 text-sm text-navy-600 dark:text-navy-400"><MapPin size={12} />{[row.city, row.country].filter(Boolean).join(', ') || '-'}</span> },
-    { key: 'actions', label: 'Actions', render: (_, row) => <div className="flex items-center gap-1"><Button variant="ghost" size="sm" onClick={() => openDetail(row)}><Eye size={14} /></Button><Button variant="ghost" size="sm" onClick={() => openEdit(row)}><Edit2 size={14} /></Button><Button variant="ghost" size="sm" onClick={() => handleDelete(row.id)} className="text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20"><Trash2 size={14} /></Button></div> },
+    { key: 'actions', label: 'Actions', render: (_, row) => <div className="flex items-center gap-1"><Button variant="ghost" size="sm" onClick={() => openDetail(row)}><Eye size={14} /></Button>{can('SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT') && <Button variant="ghost" size="sm" onClick={() => openEdit(row)}><Edit2 size={14} /></Button>}{can('SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT') && <Button variant="ghost" size="sm" onClick={() => handleDelete(row.id)} className="text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20"><Trash2 size={14} /></Button>}</div> },
   ];
 
   return (
@@ -105,13 +107,13 @@ export default function Suppliers() {
           <h1 className="text-2xl font-bold text-navy-900 dark:text-cream-100">Suppliers</h1>
           <p className="text-navy-500 dark:text-navy-400 text-sm mt-1">Manage vendor contacts and supply chain</p>
         </div>
-        <Button leftIcon={Plus} onClick={openAdd}>Add Supplier</Button>
+        {can('SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT') && <Button leftIcon={Plus} onClick={openAdd}>Add Supplier</Button>}
       </div>
 
       <div className="max-w-md"><SearchInput value={search} onChange={handleSearchChange} placeholder="Search suppliers..." /></div>
 
       {loading ? <LoadingSkeleton rows={5} columns={5} /> : paginatedSuppliers.length === 0 ? (
-        <EmptyState icon={Truck} title="No suppliers found" description={search ? 'Try adjusting your search' : 'Add your first supplier'} actionLabel={!search ? 'Add Supplier' : undefined} onAction={!search ? openAdd : undefined} />
+        <EmptyState icon={Truck} title="No suppliers found" description={search ? 'Try adjusting your search' : 'Add your first supplier'} actionLabel={!search && can('SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT') ? 'Add Supplier' : undefined} onAction={!search && can('SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT') ? openAdd : undefined} />
       ) : (
         <>
           <DataTable columns={columns} data={paginatedSuppliers} />

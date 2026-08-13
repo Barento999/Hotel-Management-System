@@ -18,6 +18,7 @@ import Card from '../../components/ui/Card';
 import { useToast } from '../../components/ui/Toast';
 import { formatCurrency, formatDate } from '../../utils/helpers';
 import { usePagination } from '../../hooks/usePagination';
+import { useAuth } from '../../context/AuthContext';
 
 const STATUS_CONFIG = {
   DRAFT: { variant: 'default', label: 'Draft' },
@@ -31,6 +32,7 @@ const EMPTY_LINE_ITEM = { description: '', quantity: 1, unit_price: 0 };
 const EMPTY_FORM = { booking_id: '', line_items: [{ ...EMPTY_LINE_ITEM }], tax_rate: 10, discount: 0 };
 
 export default function Invoices() {
+  const { can } = useAuth();
   const { success, error: showError, info } = useToast();
   const [invoices, setInvoices] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -167,9 +169,11 @@ export default function Invoices() {
           <h1 className="text-2xl font-bold text-navy-800 dark:text-white">Invoices</h1>
           <p className="text-sm text-navy-500 dark:text-navy-400">Manage guest invoices and billing</p>
         </div>
-        <Button leftIcon={Plus} onClick={() => { setForm(EMPTY_FORM); setModalOpen(true); }}>
-          Create Invoice
-        </Button>
+        {can('SUPER_ADMIN', 'HOTEL_MANAGER', 'RECEPTIONIST', 'CASHIER') && (
+          <Button leftIcon={Plus} onClick={() => { setForm(EMPTY_FORM); setModalOpen(true); }}>
+            Create Invoice
+          </Button>
+        )}
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -258,7 +262,7 @@ export default function Invoices() {
                             >
                               <Download size={16} />
                             </button>
-                            {inv.status !== 'PAID' && inv.status !== 'VOID' && (
+                            {inv.status !== 'PAID' && inv.status !== 'VOID' && can('SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT') && (
                               <button
                                 onClick={() => handleSend(inv)}
                                 className="p-1.5 rounded-lg text-navy-400 hover:text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-900/20 transition-colors"

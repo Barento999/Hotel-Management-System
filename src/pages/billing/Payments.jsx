@@ -17,6 +17,7 @@ import { useToast } from '../../components/ui/Toast.jsx';
 import { formatDate, formatCurrency } from '../../utils/helpers.js';
 import paymentService from '../../services/paymentService.js';
 import bookingService from '../../services/bookingService.js';
+import { useAuth } from '../../context/AuthContext';
 
 const PAYMENT_STATUS_BADGE = {
   COMPLETED: 'success',
@@ -71,6 +72,7 @@ const emptyPaymentForm = {
 };
 
 export default function Payments() {
+  const { can } = useAuth();
   const toast = useToast();
 
   const [payments, setPayments] = useState([]);
@@ -337,7 +339,7 @@ export default function Payments() {
       width: 'w-24',
       render: (_, row) => (
         <div className="flex items-center gap-1">
-          {row.status === 'COMPLETED' && (
+          {row.status === 'COMPLETED' && can('SUPER_ADMIN', 'CASHIER') && (
             <Button
               variant="ghost"
               size="sm"
@@ -360,9 +362,11 @@ export default function Payments() {
           <h1 className="text-2xl font-bold text-navy-900 dark:text-cream-100">Payments</h1>
           <p className="text-navy-500 dark:text-navy-400 text-sm mt-1">Track and manage all transactions</p>
         </div>
-        <Button leftIcon={Plus} onClick={openRecord}>
-          Record Payment
-        </Button>
+        {can('RECEPTIONIST', 'CASHIER') && (
+          <Button leftIcon={Plus} onClick={openRecord}>
+            Record Payment
+          </Button>
+        )}
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

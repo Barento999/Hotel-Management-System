@@ -17,6 +17,7 @@ import { formatDate, formatCurrency } from '../../utils/helpers';
 import purchaseService from '../../services/purchaseService';
 import supplierService from '../../services/supplierService';
 import inventoryService from '../../services/inventoryService';
+import { useAuth } from '../../context/AuthContext';
 
 const PURCHASE_STATUSES = [
   { value: 'PENDING', label: 'Pending' },
@@ -34,6 +35,7 @@ const emptyItemRow = { item_id: '', quantity: '1', unit_price: '' };
 
 export default function Purchases() {
   const toast = useToast();
+  const { can } = useAuth();
   const [purchases, setPurchases] = useState([]);
   const [suppliers, setSuppliers] = useState([]);
   const [items, setItems] = useState([]);
@@ -233,13 +235,13 @@ export default function Purchases() {
       render: (_, row) => (
         <div className="flex items-center gap-1">
           <Button variant="ghost" size="sm" title="View" onClick={() => setShowDetail(row)}><Eye size={14} /></Button>
-          {row.status === 'PENDING' && (
+          {can('SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT') && row.status === 'PENDING' && (
             <>
               <Button variant="ghost" size="sm" title="Mark received" onClick={() => handleReceive(row.id)}><Truck size={14} /></Button>
               <Button variant="ghost" size="sm" title="Cancel" onClick={() => handleCancel(row.id)}><XCircle size={14} /></Button>
             </>
           )}
-          {row.status !== 'RECEIVED' && (
+          {can('SUPER_ADMIN', 'HOTEL_MANAGER') && row.status !== 'RECEIVED' && (
             <Button variant="ghost" size="sm" className="text-red-500" title="Delete" onClick={() => handleDelete(row.id)}><Trash2 size={14} /></Button>
           )}
         </div>
@@ -254,7 +256,7 @@ export default function Purchases() {
           <h1 className="text-2xl font-bold text-navy-900 dark:text-cream-100">Purchases</h1>
           <p className="text-navy-500 dark:text-navy-400 text-sm mt-1">Create purchase orders and receive stock</p>
         </div>
-        <Button leftIcon={Plus} onClick={openAdd}>New Purchase Order</Button>
+        {can('SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT') && <Button leftIcon={Plus} onClick={openAdd}>New Purchase Order</Button>}
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -283,8 +285,8 @@ export default function Purchases() {
           icon={ShoppingCart}
           title="No purchase orders"
           description={hasFilters ? 'Try adjusting your search or filters' : 'Create your first purchase order'}
-          actionLabel={!hasFilters ? 'New Purchase Order' : undefined}
-          onAction={!hasFilters ? openAdd : undefined}
+          actionLabel={!hasFilters && can('SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT') ? 'New Purchase Order' : undefined}
+          onAction={!hasFilters && can('SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT') ? openAdd : undefined}
         />
       ) : (
         <>

@@ -4,17 +4,18 @@ import { auth, authorize } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
 
 const router = Router();
+const RESTAURANT_ROLES = ['SUPER_ADMIN', 'HOTEL_MANAGER', 'RESTAURANT_MANAGER', 'CHEF', 'WAITER'];
 
-router.get('/categories', auth, getCategories);
+router.get('/categories', auth, authorize(...RESTAURANT_ROLES), getCategories);
 router.post('/categories', auth, authorize('SUPER_ADMIN', 'RESTAURANT_MANAGER'), createCategory);
 router.put('/categories/:id', auth, authorize('SUPER_ADMIN', 'RESTAURANT_MANAGER'), updateCategory);
 
-router.get('/items', auth, getItems);
+router.get('/items', auth, authorize(...RESTAURANT_ROLES), getItems);
 router.post('/items', auth, authorize('SUPER_ADMIN', 'RESTAURANT_MANAGER', 'CHEF'), createItem);
 router.put('/items/:id', auth, authorize('SUPER_ADMIN', 'RESTAURANT_MANAGER'), updateItem);
 
-router.get('/orders', auth, getOrders);
-router.get('/orders/:id', auth, getOrderById);
+router.get('/orders', auth, authorize(...RESTAURANT_ROLES), getOrders);
+router.get('/orders/:id', auth, authorize(...RESTAURANT_ROLES), getOrderById);
 router.post('/orders', auth, authorize('RECEPTIONIST', 'WAITER'), createOrder);
 router.patch('/orders/:id/status', auth, authorize('CHEF', 'WAITER', 'RESTAURANT_MANAGER'), updateOrderStatus);
 

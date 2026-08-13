@@ -8,6 +8,7 @@ import SearchInput from '../../components/ui/SearchInput';
 import EmptyState from '../../components/ui/EmptyState';
 import Card from '../../components/ui/Card';
 import { useToast } from '../../components/ui/Toast';
+import { useAuth } from '../../context/AuthContext';
 import departmentService from '../../services/departmentService';
 import employeeService from '../../services/employeeService';
 
@@ -15,6 +16,7 @@ const emptyForm = { name: '', description: '', head_id: '' };
 
 export default function Departments() {
   const toast = useToast();
+  const { can } = useAuth();
   const [departments, setDepartments] = useState([]);
   const [employees, setEmployees] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -117,7 +119,9 @@ export default function Departments() {
           <h1 className="text-2xl font-bold text-navy-900 dark:text-cream-100">Departments</h1>
           <p className="text-navy-500 dark:text-navy-400 text-sm mt-1">Manage hotel departments and their heads</p>
         </div>
-        <Button leftIcon={Plus} onClick={openAdd}>Add Department</Button>
+        {can('SUPER_ADMIN', 'HOTEL_MANAGER') && (
+          <Button leftIcon={Plus} onClick={openAdd}>Add Department</Button>
+        )}
       </div>
 
       <div className="max-w-md">
@@ -135,7 +139,7 @@ export default function Departments() {
           ))}
         </div>
       ) : filteredDepartments.length === 0 ? (
-        <EmptyState icon={Building2} title="No departments found" description={search ? 'Try adjusting your search' : 'Add your first department'} actionLabel={!search ? 'Add Department' : undefined} onAction={!search ? openAdd : undefined} />
+        <EmptyState icon={Building2} title="No departments found" description={search ? 'Try adjusting your search' : 'Add your first department'} actionLabel={!search && can('SUPER_ADMIN', 'HOTEL_MANAGER') ? 'Add Department' : undefined} onAction={!search && can('SUPER_ADMIN', 'HOTEL_MANAGER') ? openAdd : undefined} />
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {filteredDepartments.map((dept) => (
@@ -146,8 +150,12 @@ export default function Departments() {
                     <Building2 size={20} className="text-blue-600 dark:text-blue-400" />
                   </div>
                   <div className="flex items-center gap-1">
-                    <Button variant="ghost" size="sm" onClick={() => openEdit(dept)}><Edit2 size={14} /></Button>
-                    <Button variant="ghost" size="sm" onClick={() => handleDelete(dept.id)} className="text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20"><Trash2 size={14} /></Button>
+                    {can('SUPER_ADMIN', 'HOTEL_MANAGER') && (
+                      <Button variant="ghost" size="sm" onClick={() => openEdit(dept)}><Edit2 size={14} /></Button>
+                    )}
+                    {can('SUPER_ADMIN', 'HOTEL_MANAGER') && (
+                      <Button variant="ghost" size="sm" onClick={() => handleDelete(dept.id)} className="text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20"><Trash2 size={14} /></Button>
+                    )}
                   </div>
                 </div>
                 <h3 className="font-bold text-lg text-navy-900 dark:text-cream-100 mb-1">{dept.name}</h3>

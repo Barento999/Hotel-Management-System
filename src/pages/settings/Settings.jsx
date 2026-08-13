@@ -10,6 +10,7 @@ import Input from '../../components/ui/Input';
 import Modal from '../../components/ui/Modal';
 import Badge from '../../components/ui/Badge';
 import { useToast } from '../../components/ui/Toast';
+import { useAuth } from '../../context/AuthContext';
 
 const ACCENT_COLORS = [
   { name: 'Blue', value: '#3b82f6' },
@@ -37,6 +38,7 @@ const EMPTY_BRANCH = { name: '', address: '', city: '', phone: '', isMain: false
 export default function Settings() {
   const { theme, toggleTheme } = useTheme();
   const { success, error: showError, info } = useToast();
+  const { can } = useAuth();
   const [activeTab, setActiveTab] = useState('hotel');
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -244,7 +246,9 @@ export default function Settings() {
         </div>
       </div>
       <div className="flex justify-end">
-        <Button leftIcon={Save} onClick={handleSaveHotelInfo} loading={saving}>Save Changes</Button>
+        {can('SUPER_ADMIN', 'HOTEL_MANAGER') && (
+          <Button leftIcon={Save} onClick={handleSaveHotelInfo} loading={saving}>Save Changes</Button>
+        )}
       </div>
     </div>
   );
@@ -256,13 +260,15 @@ export default function Settings() {
           <h2 className="text-lg font-semibold text-navy-800 dark:text-white mb-1">Branches</h2>
           <p className="text-sm text-navy-500 dark:text-navy-400">Manage your hotel branches</p>
         </div>
-        <Button
-          leftIcon={Plus}
-          size="sm"
-          onClick={() => { setEditingBranch(null); setBranchForm(EMPTY_BRANCH); setBranchModal(true); }}
-        >
-          Add Branch
-        </Button>
+        {can('SUPER_ADMIN', 'HOTEL_MANAGER') && (
+          <Button
+            leftIcon={Plus}
+            size="sm"
+            onClick={() => { setEditingBranch(null); setBranchForm(EMPTY_BRANCH); setBranchModal(true); }}
+          >
+            Add Branch
+          </Button>
+        )}
       </div>
       {branches.length === 0 ? (
         <div className="text-center py-12 text-navy-400">
@@ -287,18 +293,22 @@ export default function Settings() {
                 </div>
               </div>
               <div className="flex items-center gap-1">
-                <button
-                  onClick={() => { setEditingBranch(branch); setBranchForm({ name: branch.name, address: branch.address || '', city: branch.city || '', phone: branch.phone || '', isMain: branch.isMain || false }); setBranchModal(true); }}
-                  className="p-1.5 rounded-lg text-navy-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors"
-                >
-                  <Edit2 size={16} />
-                </button>
-                <button
-                  onClick={() => handleDeleteBranch(branch)}
-                  className="p-1.5 rounded-lg text-navy-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
-                >
-                  <Trash2 size={16} />
-                </button>
+                {can('SUPER_ADMIN', 'HOTEL_MANAGER') && (
+                  <button
+                    onClick={() => { setEditingBranch(branch); setBranchForm({ name: branch.name, address: branch.address || '', city: branch.city || '', phone: branch.phone || '', isMain: branch.isMain || false }); setBranchModal(true); }}
+                    className="p-1.5 rounded-lg text-navy-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors"
+                  >
+                    <Edit2 size={16} />
+                  </button>
+                )}
+                {can('SUPER_ADMIN', 'HOTEL_MANAGER') && (
+                  <button
+                    onClick={() => handleDeleteBranch(branch)}
+                    className="p-1.5 rounded-lg text-navy-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+                  >
+                    <Trash2 size={16} />
+                  </button>
+                )}
               </div>
             </div>
           ))}
@@ -349,7 +359,9 @@ export default function Settings() {
         </div>
       </div>
       <div className="flex justify-end">
-        <Button leftIcon={Save} onClick={handleSaveBilling} loading={saving}>Save Billing Settings</Button>
+        {can('SUPER_ADMIN', 'HOTEL_MANAGER') && (
+          <Button leftIcon={Save} onClick={handleSaveBilling} loading={saving}>Save Billing Settings</Button>
+        )}
       </div>
     </div>
   );
@@ -389,7 +401,9 @@ export default function Settings() {
           ))}
         </div>
         <div className="flex justify-end">
-          <Button leftIcon={Save} onClick={handleSaveNotifications} loading={saving}>Save Preferences</Button>
+          {can('SUPER_ADMIN', 'HOTEL_MANAGER') && (
+            <Button leftIcon={Save} onClick={handleSaveNotifications} loading={saving}>Save Preferences</Button>
+          )}
         </div>
       </div>
     );
@@ -451,7 +465,9 @@ export default function Settings() {
         </div>
       </div>
       <div className="flex justify-end">
-        <Button leftIcon={Save} onClick={handleSaveAppearance} loading={saving}>Save Appearance</Button>
+        {can('SUPER_ADMIN', 'HOTEL_MANAGER') && (
+          <Button leftIcon={Save} onClick={handleSaveAppearance} loading={saving}>Save Appearance</Button>
+        )}
       </div>
     </div>
   );
@@ -476,9 +492,11 @@ export default function Settings() {
               Last backup: {new Date(backupDate).toLocaleString()}
             </p>
           )}
-          <Button leftIcon={Download} onClick={handleCreateBackup} variant="outline" size="sm">
-            Create Backup
-          </Button>
+          {can('SUPER_ADMIN', 'HOTEL_MANAGER') && (
+            <Button leftIcon={Download} onClick={handleCreateBackup} variant="outline" size="sm">
+              Create Backup
+            </Button>
+          )}
         </div>
         <div className="p-6 rounded-xl border border-cream-200 dark:border-navy-700 space-y-4">
           <div className="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-900/30 flex items-center justify-center">
@@ -495,9 +513,11 @@ export default function Settings() {
               className="text-sm text-navy-600 dark:text-navy-400 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-amber-50 file:text-amber-600 dark:file:bg-amber-900/30 dark:file:text-amber-400 hover:file:bg-amber-100 mb-3"
             />
             <br />
-            <Button leftIcon={Upload} onClick={handleRestore} variant="outline" size="sm">
-              Restore
-            </Button>
+            {can('SUPER_ADMIN', 'HOTEL_MANAGER') && (
+              <Button leftIcon={Upload} onClick={handleRestore} variant="outline" size="sm">
+                Restore
+              </Button>
+            )}
           </div>
         </div>
       </div>
@@ -564,7 +584,9 @@ export default function Settings() {
         footer={
           <>
             <Button variant="ghost" onClick={() => setBranchModal(false)}>Cancel</Button>
-            <Button onClick={handleSaveBranch} loading={saving}>{editingBranch ? 'Update' : 'Add'} Branch</Button>
+            {can('SUPER_ADMIN', 'HOTEL_MANAGER') && (
+              <Button onClick={handleSaveBranch} loading={saving}>{editingBranch ? 'Update' : 'Add'} Branch</Button>
+            )}
           </>
         }
       >

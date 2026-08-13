@@ -16,6 +16,7 @@ import Card from '../../components/ui/Card';
 import { useToast } from '../../components/ui/Toast';
 import { formatCurrency, formatDate } from '../../utils/helpers';
 import inventoryService from '../../services/inventoryService';
+import { useAuth } from '../../context/AuthContext';
 
 const emptyItem = { name: '', description: '', category_id: '', unit: '', quantity: '', minimum_stock: '', cost_price: '', selling_price: '', barcode: '', supplier: '' };
 const emptyCategory = { name: '', description: '' };
@@ -24,6 +25,7 @@ const TX_TYPE_OPTIONS = [{ value: 'IN', label: 'Stock In' }, { value: 'OUT', lab
 
 export default function Inventory() {
   const toast = useToast();
+  const { can } = useAuth();
   const [activeTab, setActiveTab] = useState('items');
   const [loading, setLoading] = useState(true);
 
@@ -165,7 +167,7 @@ export default function Inventory() {
     { key: 'cost_price', label: 'Unit Price', sortable: true, render: (val) => <span>{formatCurrency(val)}</span> },
     { key: 'total_value', label: 'Total Value', sortable: true, render: (_, row) => <span className="font-medium">{formatCurrency((row.cost_price || 0) * (row.quantity || 0))}</span> },
     { key: 'status', label: 'Status', sortable: true, render: (_, row) => { const isLow = row.minimum_stock > 0 && row.quantity < row.minimum_stock; const isOut = row.quantity === 0; if (isOut) return <Badge variant="danger" dot>Out of Stock</Badge>; if (isLow) return <Badge variant="warning" dot>Low Stock</Badge>; return <Badge variant="success" dot>In Stock</Badge>; } },
-    { key: 'actions', label: 'Actions', render: (_, row) => <Button variant="ghost" size="sm" onClick={() => openEditItem(row)}><Edit2 size={14} /></Button> },
+    { key: 'actions', label: 'Actions', render: (_, row) => can('SUPER_ADMIN', 'HOTEL_MANAGER', 'RESTAURANT_MANAGER') && <Button variant="ghost" size="sm" onClick={() => openEditItem(row)}><Edit2 size={14} /></Button> },
   ];
 
   const txColumns = [
@@ -190,9 +192,9 @@ export default function Inventory() {
           </div>
           {lowStockItems.length > 0 && <Badge variant="danger" size="sm" dot><AlertTriangle size={12} />{lowStockItems.length} Low Stock</Badge>}
         </div>
-        {activeTab === 'items' && <Button leftIcon={Plus} onClick={openAddItem}>Add Item</Button>}
-        {activeTab === 'categories' && <Button leftIcon={Plus} onClick={openAddCat}>Add Category</Button>}
-        {activeTab === 'transactions' && <Button leftIcon={Plus} onClick={() => { setTxForm(emptyTransaction); setTxFormErrors({}); setShowTxModal(true); }}>Record Transaction</Button>}
+        {activeTab === 'items' && can('SUPER_ADMIN', 'HOTEL_MANAGER', 'RESTAURANT_MANAGER') && <Button leftIcon={Plus} onClick={openAddItem}>Add Item</Button>}
+        {activeTab === 'categories' && can('SUPER_ADMIN', 'HOTEL_MANAGER') && <Button leftIcon={Plus} onClick={openAddCat}>Add Category</Button>}
+        {activeTab === 'transactions' && can('SUPER_ADMIN', 'HOTEL_MANAGER', 'RESTAURANT_MANAGER') && <Button leftIcon={Plus} onClick={() => { setTxForm(emptyTransaction); setTxFormErrors({}); setShowTxModal(true); }}>Record Transaction</Button>}
       </div>
 
       {lowStockItems.length > 0 && (
@@ -210,18 +212,18 @@ export default function Inventory() {
         {activeTab === 'transactions' && <div className="px-4 pb-4"><div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center"><SearchInput value={txSearch} onChange={handleTxSearch} placeholder="Search transactions..." className="flex-1 min-w-0" /><FilterDropdown label="Type" options={TX_TYPE_OPTIONS} value={txTypeFilter} onChange={handleTxTypeFilter} placeholder="All Types" /></div></div>}
       </div>
 
-      {activeTab === 'items' && (loading ? <LoadingSkeleton rows={5} columns={8} /> : paginatedItems.length === 0 ? <EmptyState icon={Package} title="No items found" description="Add your first inventory item" actionLabel="Add Item" onAction={openAddItem} /> : <>
+      {activeTab === 'items' && (loading ? <LoadingSkeleton rows={5} columns={8} /> : paginatedItems.length === 0 ? <EmptyState icon={Package} title="No items found" description="Add your first inventory item" actionLabel={can('SUPER_ADMIN', 'HOTEL_MANAGER', 'RESTAURANT_MANAGER') ? 'Add Item' : undefined} onAction={can('SUPER_ADMIN', 'HOTEL_MANAGER', 'RESTAURANT_MANAGER') ? openAddItem : undefined} /> : <>
         <DataTable columns={itemColumns} data={paginatedItems} />
         {itemTotalPages > 1 && <div className="flex items-center justify-between pt-2"><span className="text-sm text-navy-500 dark:text-navy-400">Page {itemCurrentPage} of {itemTotalPages}</span><Pagination currentPage={itemCurrentPage} totalPages={itemTotalPages} onPageChange={setItemCurrentPage} /></div>}
       </>)}
 
-      {activeTab === 'categories' && (loading ? <LoadingSkeleton rows={3} columns={3} /> : categories.length === 0 ? <EmptyState icon={Tag} title="No categories" description="Add your first category" actionLabel="Add Category" onAction={openAddCat} /> : (
+      {activeTab === 'categories' && (loading ? <LoadingSkeleton rows={3} columns={3} /> : categories.length === 0 ? <EmptyState icon={Tag} title="No categories" description="Add your first category" actionLabel={can('SUPER_ADMIN', 'HOTEL_MANAGER') ? 'Add Category' : undefined} onAction={can('SUPER_ADMIN', 'HOTEL_MANAGER') ? openAddCat : undefined} /> : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {categories.map((cat) => (
             <Card key={cat.id} hoverable>
               <div className="flex items-start justify-between">
                 <div className="w-10 h-10 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center mb-3"><Tag size={20} className="text-blue-600 dark:text-blue-400" /></div>
-                <Button variant="ghost" size="sm" onClick={() => openEditCat(cat)}><Edit2 size={14} /></Button>
+                {can('SUPER_ADMIN', 'HOTEL_MANAGER') && <Button variant="ghost" size="sm" onClick={() => openEditCat(cat)}><Edit2 size={14} /></Button>}
               </div>
               <h3 className="font-bold text-navy-900 dark:text-cream-100 mb-1">{cat.name}</h3>
               <p className="text-sm text-navy-500 dark:text-navy-400 mb-3">{cat.description || 'No description'}</p>
@@ -231,7 +233,7 @@ export default function Inventory() {
         </div>
       ))}
 
-      {activeTab === 'transactions' && (loading ? <LoadingSkeleton rows={5} columns={7} /> : paginatedTx.length === 0 ? <EmptyState icon={RefreshCw} title="No transactions" description="Record your first transaction" actionLabel="Record Transaction" onAction={() => { setTxForm(emptyTransaction); setTxFormErrors({}); setShowTxModal(true); }} /> : <>
+      {activeTab === 'transactions' && (loading ? <LoadingSkeleton rows={5} columns={7} /> : paginatedTx.length === 0 ? <EmptyState icon={RefreshCw} title="No transactions" description="Record your first transaction" actionLabel={can('SUPER_ADMIN', 'HOTEL_MANAGER', 'RESTAURANT_MANAGER') ? 'Record Transaction' : undefined} onAction={can('SUPER_ADMIN', 'HOTEL_MANAGER', 'RESTAURANT_MANAGER') ? () => { setTxForm(emptyTransaction); setTxFormErrors({}); setShowTxModal(true); } : undefined} /> : <>
         <DataTable columns={txColumns} data={paginatedTx} />
         {txTotalPages > 1 && <div className="flex items-center justify-between pt-2"><span className="text-sm text-navy-500 dark:text-navy-400">Page {txCurrentPage} of {txTotalPages}</span><Pagination currentPage={txCurrentPage} totalPages={txTotalPages} onPageChange={setTxCurrentPage} /></div>}
       </>)}

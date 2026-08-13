@@ -33,7 +33,7 @@ const emptyForm = {
 };
 
 export default function RoomTypes() {
-  const { user } = useAuth();
+  const { can } = useAuth();
   const toast = useToast();
 
   const [roomTypes, setRoomTypes] = useState([]);
@@ -174,9 +174,11 @@ export default function RoomTypes() {
           <h1 className="text-2xl font-bold text-navy-900 dark:text-cream-100">Room Types</h1>
           <p className="text-navy-500 dark:text-navy-400 text-sm mt-1">Define and manage room categories and pricing</p>
         </div>
-        <Button leftIcon={Plus} onClick={openAdd}>
-          Add Room Type
-        </Button>
+        {can('SUPER_ADMIN', 'HOTEL_MANAGER') && (
+          <Button leftIcon={Plus} onClick={openAdd}>
+            Add Room Type
+          </Button>
+        )}
       </div>
 
       <div className="bg-white dark:bg-navy-800 rounded-xl border border-cream-200 dark:border-navy-700 shadow-sm p-4">
@@ -216,8 +218,8 @@ export default function RoomTypes() {
           icon={Layers}
           title="No room types found"
           description={search ? 'Try adjusting your search' : 'Create your first room type to get started'}
-          actionLabel={!search ? 'Add Room Type' : undefined}
-          onAction={!search ? openAdd : undefined}
+          actionLabel={!search && can('SUPER_ADMIN', 'HOTEL_MANAGER') ? 'Add Room Type' : undefined}
+          onAction={!search && can('SUPER_ADMIN', 'HOTEL_MANAGER') ? openAdd : undefined}
         />
       ) : (
         <>
@@ -286,18 +288,22 @@ export default function RoomTypes() {
                 )}
 
                 <div className="flex items-center gap-2 pt-3 border-t border-cream-100 dark:border-navy-700">
-                  <Button variant="ghost" size="sm" leftIcon={Edit2} className="flex-1" onClick={() => openEdit(rt)}>
-                    Edit
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    leftIcon={Trash2}
-                    className="flex-1 text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20"
-                    onClick={() => handleDelete(rt.id)}
-                  >
-                    Delete
-                  </Button>
+                  {can('SUPER_ADMIN', 'HOTEL_MANAGER') && (
+                    <Button variant="ghost" size="sm" leftIcon={Edit2} className="flex-1" onClick={() => openEdit(rt)}>
+                      Edit
+                    </Button>
+                  )}
+                  {can('SUPER_ADMIN', 'HOTEL_MANAGER') && (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      leftIcon={Trash2}
+                      className="flex-1 text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20"
+                      onClick={() => handleDelete(rt.id)}
+                    >
+                      Delete
+                    </Button>
+                  )}
                 </div>
               </div>
             ))}

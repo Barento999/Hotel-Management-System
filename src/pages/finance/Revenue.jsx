@@ -12,6 +12,7 @@ import Card from '../../components/ui/Card';
 import EmptyState from '../../components/ui/EmptyState';
 import { useToast } from '../../components/ui/Toast';
 import { formatDate, formatCurrency } from '../../utils/helpers';
+import { useAuth } from '../../context/AuthContext';
 
 const REVENUE_CATEGORIES = [
   { value: 'Room Service', label: 'Room Service' },
@@ -39,6 +40,7 @@ const EMPTY_FORM = {
 };
 
 export default function Revenue() {
+  const { can } = useAuth();
   const { success, error: showError } = useToast();
   const [revenues, setRevenues] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -172,9 +174,11 @@ export default function Revenue() {
           <h1 className="text-2xl font-bold text-navy-800 dark:text-white">Revenue</h1>
           <p className="text-sm text-navy-500 dark:text-navy-400">Track and manage revenue streams</p>
         </div>
-        <Button leftIcon={Plus} onClick={openAddModal}>
-          Add Revenue
-        </Button>
+        {can('SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT') && (
+          <Button leftIcon={Plus} onClick={openAddModal}>
+            Add Revenue
+          </Button>
+        )}
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -284,18 +288,22 @@ export default function Revenue() {
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex items-center justify-end gap-1">
-                        <button
-                          onClick={() => openEditModal(rev)}
-                          className="p-1.5 rounded-lg text-navy-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors"
-                        >
-                          <Edit2 size={16} />
-                        </button>
-                        <button
-                          onClick={() => handleDelete(rev)}
-                          className="p-1.5 rounded-lg text-navy-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
-                        >
-                          <Trash2 size={16} />
-                        </button>
+                        {can('SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT') && (
+                          <button
+                            onClick={() => openEditModal(rev)}
+                            className="p-1.5 rounded-lg text-navy-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors"
+                          >
+                            <Edit2 size={16} />
+                          </button>
+                        )}
+                        {can('SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT') && (
+                          <button
+                            onClick={() => handleDelete(rev)}
+                            className="p-1.5 rounded-lg text-navy-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+                          >
+                            <Trash2 size={16} />
+                          </button>
+                        )}
                       </div>
                     </td>
                   </tr>

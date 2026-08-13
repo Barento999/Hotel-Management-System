@@ -13,6 +13,7 @@ import Tabs from '../../components/ui/Tabs';
 import EmptyState from '../../components/ui/EmptyState';
 import LoadingSkeleton from '../../components/ui/LoadingSkeleton';
 import { useToast } from '../../components/ui/Toast';
+import { useAuth } from '../../context/AuthContext';
 import { formatDateTime } from '../../utils/helpers';
 import housekeepingService from '../../services/housekeepingService';
 import employeeService from '../../services/employeeService';
@@ -54,6 +55,7 @@ const emptyForm = {
 
 export default function Housekeeping() {
   const toast = useToast();
+  const { can } = useAuth();
   const [tasks, setTasks] = useState([]);
   const [employees, setEmployees] = useState([]);
   const [rooms, setRooms] = useState([]);
@@ -243,7 +245,9 @@ export default function Housekeeping() {
           <h1 className="text-2xl font-bold text-navy-900 dark:text-cream-100">Housekeeping</h1>
           <p className="text-navy-500 dark:text-navy-400 text-sm mt-1">Manage cleaning, inspection, and maintenance tasks</p>
         </div>
-        <Button leftIcon={Plus} onClick={openAdd}>New Task</Button>
+        {can('SUPER_ADMIN', 'HOTEL_MANAGER') && (
+          <Button leftIcon={Plus} onClick={openAdd}>New Task</Button>
+        )}
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -279,8 +283,8 @@ export default function Housekeeping() {
           icon={SprayCan}
           title="No tasks found"
           description={hasFilters ? 'Try adjusting your search or filters' : 'Create your first housekeeping task'}
-          actionLabel={!hasFilters ? 'New Task' : undefined}
-          onAction={!hasFilters ? openAdd : undefined}
+          actionLabel={!hasFilters && can('SUPER_ADMIN', 'HOTEL_MANAGER') ? 'New Task' : undefined}
+          onAction={!hasFilters && can('SUPER_ADMIN', 'HOTEL_MANAGER') ? openAdd : undefined}
         />
       ) : (
         <>
@@ -321,12 +325,12 @@ export default function Housekeeping() {
                 </div>
 
                 <div className="flex items-center gap-2 pt-3 border-t border-cream-100 dark:border-navy-700">
-                  {task.status === 'PENDING' && (
+                  {task.status === 'PENDING' && can('SUPER_ADMIN', 'HOTEL_MANAGER', 'HOUSEKEEPING') && (
                     <Button variant="outline" size="sm" leftIcon={Play} className="flex-1" onClick={() => handleStatusChange(task.id, 'IN_PROGRESS')}>
                       Start
                     </Button>
                   )}
-                  {task.status === 'IN_PROGRESS' && (
+                  {task.status === 'IN_PROGRESS' && can('SUPER_ADMIN', 'HOTEL_MANAGER', 'HOUSEKEEPING') && (
                     <Button variant="success" size="sm" leftIcon={CheckCircle2} className="flex-1" onClick={() => handleStatusChange(task.id, 'COMPLETED')}>
                       Complete
                     </Button>

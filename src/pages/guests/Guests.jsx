@@ -15,6 +15,7 @@ import FilterDropdown from '../../components/ui/FilterDropdown.jsx';
 import Pagination from '../../components/ui/Pagination.jsx';
 import EmptyState from '../../components/ui/EmptyState.jsx';
 import { useToast } from '../../components/ui/Toast.jsx';
+import { useAuth } from '../../context/AuthContext.jsx';
 import customerService from '../../services/customerService.js';
 
 const ID_TYPE_OPTIONS = [
@@ -58,6 +59,7 @@ const emptyGuestForm = {
 };
 
 export default function Guests() {
+  const { can } = useAuth();
   const toast = useToast();
   const navigate = useNavigate();
 
@@ -278,18 +280,22 @@ export default function Guests() {
           <Button variant="ghost" size="sm" onClick={() => navigate(`/guests/${row.id}`)} title="View Details">
             <Eye size={14} />
           </Button>
-          <Button variant="ghost" size="sm" onClick={() => openEdit(row)} title="Edit">
-            <Edit2 size={14} />
-          </Button>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => handleDelete(row.id)}
-            title="Delete"
-            className="text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20"
-          >
-            <Trash2 size={14} />
-          </Button>
+          {can('SUPER_ADMIN', 'HOTEL_MANAGER', 'RECEPTIONIST') && (
+            <Button variant="ghost" size="sm" onClick={() => openEdit(row)} title="Edit">
+              <Edit2 size={14} />
+            </Button>
+          )}
+          {can('SUPER_ADMIN', 'HOTEL_MANAGER', 'RECEPTIONIST') && (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => handleDelete(row.id)}
+              title="Delete"
+              className="text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20"
+            >
+              <Trash2 size={14} />
+            </Button>
+          )}
         </div>
       ),
     },
@@ -302,9 +308,11 @@ export default function Guests() {
           <h1 className="text-2xl font-bold text-navy-900 dark:text-cream-100">Guests</h1>
           <p className="text-navy-500 dark:text-navy-400 text-sm mt-1">Manage guest profiles and loyalty</p>
         </div>
-        <Button leftIcon={Plus} onClick={openAdd}>
-          Add Guest
-        </Button>
+        {can('SUPER_ADMIN', 'HOTEL_MANAGER', 'RECEPTIONIST') && (
+          <Button leftIcon={Plus} onClick={openAdd}>
+            Add Guest
+          </Button>
+        )}
       </div>
 
       <div className="bg-white dark:bg-navy-800 rounded-xl border border-cream-200 dark:border-navy-700 shadow-sm p-4">
@@ -363,8 +371,8 @@ export default function Guests() {
                 ? 'Try adjusting your search or filters'
                 : 'Add your first guest to get started'
             }
-            actionLabel={!search && !filterCountry ? 'Add Guest' : undefined}
-            onAction={!search && !filterCountry ? openAdd : undefined}
+            actionLabel={!search && !filterCountry && can('SUPER_ADMIN', 'HOTEL_MANAGER', 'RECEPTIONIST') ? 'Add Guest' : undefined}
+            onAction={!search && !filterCountry && can('SUPER_ADMIN', 'HOTEL_MANAGER', 'RECEPTIONIST') ? openAdd : undefined}
           />
         ) : (
           paginatedGuests.map((guest) => (
@@ -399,16 +407,18 @@ export default function Guests() {
                   <p className="text-xs text-navy-400 dark:text-navy-500">
                     {guest.loyalty_points || 0} pts
                   </p>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      openEdit(guest);
-                    }}
-                  >
-                    <Edit2 size={14} />
-                  </Button>
+                  {can('SUPER_ADMIN', 'HOTEL_MANAGER', 'RECEPTIONIST') && (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        openEdit(guest);
+                      }}
+                    >
+                      <Edit2 size={14} />
+                    </Button>
+                  )}
                 </div>
               </div>
             </div>

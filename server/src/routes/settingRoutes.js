@@ -5,8 +5,8 @@ import { validate } from '../middleware/validate.js';
 
 const router = Router();
 
-router.get('/', auth, getAll);
-router.get('/:category', auth, getByCategory);
+router.get('/', auth, authorize('SUPER_ADMIN', 'HOTEL_MANAGER'), getAll);
+router.get('/:category', auth, authorize('SUPER_ADMIN', 'HOTEL_MANAGER'), getByCategory);
 router.put('/', auth, authorize('SUPER_ADMIN', 'HOTEL_MANAGER'), set);
 
 export default router;

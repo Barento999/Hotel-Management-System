@@ -14,6 +14,7 @@ import StatCard from '../../components/ui/StatCard';
 import EmptyState from '../../components/ui/EmptyState';
 import LoadingSkeleton from '../../components/ui/LoadingSkeleton';
 import { useToast } from '../../components/ui/Toast';
+import { useAuth } from '../../context/AuthContext';
 import { formatDate, formatDateTime } from '../../utils/helpers';
 import { ATTENDANCE_STATUSES } from '../../constants';
 import attendanceService from '../../services/attendanceService';
@@ -28,6 +29,7 @@ const statusVariant = {
 
 export default function Attendance() {
   const toast = useToast();
+  const { can } = useAuth();
   const [records, setRecords] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -145,7 +147,9 @@ export default function Attendance() {
       key: 'actions',
       label: 'Actions',
       render: (_, row) => (
-        <Button variant="ghost" size="sm" onClick={() => openEdit(row)}><PenLine size={14} /></Button>
+        can('SUPER_ADMIN', 'HOTEL_MANAGER') && (
+          <Button variant="ghost" size="sm" onClick={() => openEdit(row)}><PenLine size={14} /></Button>
+        )
       ),
     },
   ];

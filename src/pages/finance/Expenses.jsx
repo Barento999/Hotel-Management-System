@@ -17,6 +17,7 @@ import Card from '../../components/ui/Card';
 import { useToast } from '../../components/ui/Toast';
 import { formatDate, formatCurrency } from '../../utils/helpers';
 import { usePagination } from '../../hooks/usePagination';
+import { useAuth } from '../../context/AuthContext';
 
 const EXPENSE_CATEGORIES = [
   { value: 'Maintenance', label: 'Maintenance' },
@@ -49,6 +50,7 @@ const EMPTY_FORM = {
 const CHART_COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4', '#64748b'];
 
 export default function Expenses() {
+  const { can } = useAuth();
   const { success, error: showError } = useToast();
   const [expenses, setExpenses] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -217,9 +219,11 @@ export default function Expenses() {
           <h1 className="text-2xl font-bold text-navy-800 dark:text-white">Expenses</h1>
           <p className="text-sm text-navy-500 dark:text-navy-400">Track and manage all expenses</p>
         </div>
-        <Button leftIcon={Plus} onClick={openAddModal}>
-          Add Expense
-        </Button>
+        {can('SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT') && (
+          <Button leftIcon={Plus} onClick={openAddModal}>
+            Add Expense
+          </Button>
+        )}
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -344,18 +348,22 @@ export default function Expenses() {
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex items-center justify-end gap-1">
-                          <button
-                            onClick={() => openEditModal(expense)}
-                            className="p-1.5 rounded-lg text-navy-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors"
-                          >
-                            <Edit2 size={16} />
-                          </button>
-                          <button
-                            onClick={() => handleDelete(expense)}
-                            className="p-1.5 rounded-lg text-navy-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
-                          >
-                            <Trash2 size={16} />
-                          </button>
+                          {can('SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT') && (
+                            <button
+                              onClick={() => openEditModal(expense)}
+                              className="p-1.5 rounded-lg text-navy-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors"
+                            >
+                              <Edit2 size={16} />
+                            </button>
+                          )}
+                          {can('SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT') && (
+                            <button
+                              onClick={() => handleDelete(expense)}
+                              className="p-1.5 rounded-lg text-navy-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+                            >
+                              <Trash2 size={16} />
+                            </button>
+                          )}
                         </div>
                       </td>
                     </tr>

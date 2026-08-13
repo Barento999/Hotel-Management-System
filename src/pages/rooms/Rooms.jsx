@@ -65,7 +65,7 @@ const emptyForm = {
 };
 
 export default function Rooms() {
-  const { user } = useAuth();
+  const { can } = useAuth();
   const toast = useToast();
 
   const [rooms, setRooms] = useState([]);
@@ -298,12 +298,16 @@ export default function Rooms() {
       label: 'Actions',
       render: (_, row) => (
         <div className="flex items-center gap-1">
-          <Button variant="ghost" size="sm" onClick={() => openEdit(row)}>
-            <Edit2 size={14} />
-          </Button>
-          <Button variant="ghost" size="sm" onClick={() => handleDelete(row.id)} className="text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20">
-            <Trash2 size={14} />
-          </Button>
+          {can('SUPER_ADMIN', 'HOTEL_MANAGER') && (
+            <Button variant="ghost" size="sm" onClick={() => openEdit(row)}>
+              <Edit2 size={14} />
+            </Button>
+          )}
+          {can('SUPER_ADMIN') && (
+            <Button variant="ghost" size="sm" onClick={() => handleDelete(row.id)} className="text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20">
+              <Trash2 size={14} />
+            </Button>
+          )}
         </div>
       ),
     },
@@ -316,9 +320,11 @@ export default function Rooms() {
           <h1 className="text-2xl font-bold text-navy-800 dark:text-cream-100">Rooms</h1>
           <p className="text-sm text-cream-600 dark:text-navy-400 mt-1">Manage hotel rooms, availability, and pricing</p>
         </div>
-        <Button leftIcon={Plus} onClick={openAdd}>
-          Add Room
-        </Button>
+        {can('SUPER_ADMIN', 'HOTEL_MANAGER') && (
+          <Button leftIcon={Plus} onClick={openAdd}>
+            Add Room
+          </Button>
+        )}
       </div>
 
       <div className="bg-white dark:bg-navy-800 rounded-xl border border-cream-300 dark:border-navy-700 shadow-sm p-4">
@@ -405,8 +411,8 @@ export default function Rooms() {
           icon={BedDouble}
           title="No rooms found"
           description={hasFilters ? 'Try adjusting your search or filters' : 'Get started by adding your first room'}
-          actionLabel={!hasFilters ? 'Add Room' : undefined}
-          onAction={!hasFilters ? openAdd : undefined}
+          actionLabel={!hasFilters && can('SUPER_ADMIN', 'HOTEL_MANAGER') ? 'Add Room' : undefined}
+          onAction={!hasFilters && can('SUPER_ADMIN', 'HOTEL_MANAGER') ? openAdd : undefined}
         />
       ) : viewMode === 'grid' ? (
         <>
@@ -478,18 +484,22 @@ export default function Rooms() {
                 )}
 
                 <div className="flex items-center gap-2 pt-3 border-t border-cream-100 dark:border-navy-700">
-                  <Button variant="ghost" size="sm" leftIcon={Edit2} className="flex-1" onClick={() => openEdit(room)}>
-                    Edit
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    leftIcon={Trash2}
-                    className="flex-1 text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20"
-                    onClick={() => handleDelete(room.id)}
-                  >
-                    Delete
-                  </Button>
+                  {can('SUPER_ADMIN', 'HOTEL_MANAGER') && (
+                    <Button variant="ghost" size="sm" leftIcon={Edit2} className="flex-1" onClick={() => openEdit(room)}>
+                      Edit
+                    </Button>
+                  )}
+                  {can('SUPER_ADMIN') && (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      leftIcon={Trash2}
+                      className="flex-1 text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20"
+                      onClick={() => handleDelete(room.id)}
+                    >
+                      Delete
+                    </Button>
+                  )}
                 </div>
               </div>
             ))}

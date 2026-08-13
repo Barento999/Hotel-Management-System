@@ -16,6 +16,7 @@ import DataTable from '../../components/ui/DataTable.jsx';
 import Tabs from '../../components/ui/Tabs.jsx';
 import EmptyState from '../../components/ui/EmptyState.jsx';
 import { useToast } from '../../components/ui/Toast.jsx';
+import { useAuth } from '../../context/AuthContext.jsx';
 import { formatDate, formatCurrency } from '../../utils/helpers.js';
 import customerService from '../../services/customerService.js';
 
@@ -62,6 +63,7 @@ const PAYMENT_STATUS_BADGE = {
 export default function GuestDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { can } = useAuth();
   const toast = useToast();
 
   const [guest, setGuest] = useState(null);
@@ -363,9 +365,11 @@ export default function GuestDetail() {
                 )}
               </div>
             </div>
-            <Button leftIcon={Edit2} onClick={openEdit}>
-              Edit Profile
-            </Button>
+            {can('SUPER_ADMIN', 'HOTEL_MANAGER', 'RECEPTIONIST') && (
+              <Button leftIcon={Edit2} onClick={openEdit}>
+                Edit Profile
+              </Button>
+            )}
           </div>
         </div>
       </Card>

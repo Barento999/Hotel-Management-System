@@ -9,6 +9,7 @@ import Button from '../../components/ui/Button';
 import Badge from '../../components/ui/Badge';
 import { useToast } from '../../components/ui/Toast';
 import { formatCurrency, formatDate } from '../../utils/helpers';
+import { useAuth } from '../../context/AuthContext';
 
 const STATUS_CONFIG = {
   DRAFT: { variant: 'default', label: 'Draft' },
@@ -20,6 +21,7 @@ const STATUS_CONFIG = {
 
 export default function InvoiceDetail() {
   const { id } = useParams();
+  const { can } = useAuth();
   const { success, error: showError, info } = useToast();
   const [invoice, setInvoice] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -113,7 +115,7 @@ export default function InvoiceDetail() {
           <Button variant="ghost" size="sm" leftIcon={Download} onClick={handleDownloadPDF}>
             Download PDF
           </Button>
-          {invoice.status !== 'PAID' && invoice.status !== 'VOID' && (
+          {invoice.status !== 'PAID' && invoice.status !== 'VOID' && can('SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT') && (
             <>
               <Button variant="ghost" size="sm" leftIcon={Send} onClick={handleSend}>
                 Send
