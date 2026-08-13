@@ -8,7 +8,7 @@ export const customerService = {
     const { page = 1, limit = 20, skip = 0, sortBy = 'createdAt', sortOrder = 'desc' } = pagination;
     const { search, isVip, isBlacklisted } = filters;
 
-    const where = {};
+    const where = { isActive: true };
     if (isVip !== undefined) where.isVip = isVip === 'true' || isVip === true;
     if (isBlacklisted !== undefined) where.isBlacklisted = isBlacklisted === 'true' || isBlacklisted === true;
     if (search) {
@@ -50,7 +50,7 @@ export const customerService = {
 
   async getCustomerById(id) {
     const customer = await prisma.customer.findUnique({
-      where: { id },
+      where: { id, isActive: true },
       include: {
         user: { select: { id: true, email: true, fullName: true, phone: true, avatar: true, role: true, isEmailVerified: true } },
         bookings: {
@@ -138,23 +138,12 @@ export const customerService = {
   },
 
   async deleteCustomer(id) {
-    const customer = await prisma.customer.findUnique({
-      where: { id },
-      include: {
-        _count: { select: { bookings: true } },
-      },
-    });
-
+    const customer = await prisma.customer.findUnique({ where: { id } });
     if (!customer) {
       throw new Error('Customer not found');
     }
 
-    if (customer._count.bookings > 0) {
-      throw new Error('Cannot delete customer with existing bookings');
-    }
-
-    await prisma.customer.delete({ where: { id } });
-    await prisma.user.delete({ where: { id: customer.userId } });
+    await prisma.customer.update({ where: { id }, data: { isActive: false } });
 
     return { message: 'Customer deleted successfully' };
   },

@@ -118,7 +118,7 @@ export default function Restaurant() {
   const openAddMenu = () => { setEditingMenu(null); setMenuForm(emptyMenuItem); setMenuFormErrors({}); setShowMenuModal(true); };
   const openEditMenu = (item) => {
     setEditingMenu(item.id);
-    setMenuForm({ name: item.name || '', description: item.description || '', price: item.price || '', category_id: item.category_id || '', preparation_time: item.preparation_time || '', available: item.available !== false });
+    setMenuForm({ name: item.name || '', description: item.description || '', price: item.price || '', category_id: item.category_id || '', preparation_time: item.preparation_time || '', available: item.is_available !== false });
     setMenuFormErrors({}); setShowMenuModal(true);
   };
 
@@ -128,7 +128,7 @@ export default function Restaurant() {
     if (!menuForm.price || parseFloat(menuForm.price) < 0) { setMenuFormErrors({ price: 'Valid price is required' }); return; }
     setMenuSubmitting(true);
     try {
-      const payload = { name: menuForm.name.trim(), description: menuForm.description.trim(), price: parseFloat(menuForm.price), category_id: menuForm.category_id || null, preparation_time: menuForm.preparation_time ? parseInt(menuForm.preparation_time) : null, available: menuForm.available };
+      const payload = { name: menuForm.name.trim(), description: menuForm.description.trim(), price: parseFloat(menuForm.price), categoryId: menuForm.category_id || null, preparationTime: menuForm.preparation_time ? parseInt(menuForm.preparation_time) : null, isAvailable: menuForm.available };
       if (editingMenu) { await restaurantService.updateItem(editingMenu, payload); toast.success('Menu item updated'); }
       else { await restaurantService.createItem(payload); toast.success('Menu item created'); }
       setShowMenuModal(false); fetchAll();
@@ -137,9 +137,9 @@ export default function Restaurant() {
 
   const toggleAvailability = async (item) => {
     try {
-      await restaurantService.updateItem(item.id, { available: !item.available });
-      setMenuItems((prev) => prev.map((m) => m.id === item.id ? { ...m, available: !m.available } : m));
-      toast.success(`Item ${item.available ? 'disabled' : 'enabled'}`);
+      await restaurantService.updateItem(item.id, { isAvailable: item.is_available !== false ? false : true });
+      setMenuItems((prev) => prev.map((m) => m.id === item.id ? { ...m, is_available: m.is_available !== false ? false : true } : m));
+      toast.success(`Item ${item.is_available !== false ? 'disabled' : 'enabled'}`);
     } catch { toast.error('Failed to update availability'); }
   };
 
@@ -189,7 +189,7 @@ export default function Restaurant() {
     if (!orderForm.items.length || orderForm.items.every((i) => !i.menu_item_id)) { setOrderFormErrors({ items: 'Add at least one item' }); return; }
     setOrderSubmitting(true);
     try {
-      await restaurantService.createOrder({ table_number: orderForm.table_number, items: orderForm.items.filter((i) => i.menu_item_id).map((i) => ({ menu_item_id: i.menu_item_id, quantity: parseInt(i.quantity), price: parseFloat(i.price) })), total: orderTotal });
+      await restaurantService.createOrder({ tableNumber: orderForm.table_number, items: orderForm.items.filter((i) => i.menu_item_id).map((i) => ({ itemId: i.menu_item_id, quantity: parseInt(i.quantity) })) });
       toast.success('Order created'); setShowOrderModal(false); fetchOrders();
     } catch (err) { toast.error(err.response?.data?.message || 'Failed to create order'); } finally { setOrderSubmitting(false); }
   };
@@ -203,7 +203,7 @@ export default function Restaurant() {
     { key: 'order_number', label: 'Order #', sortable: true, render: (val) => <span className="font-semibold">{val || 'N/A'}</span> },
     { key: 'table_number', label: 'Table', sortable: true, render: (val) => <span>Table {val}</span> },
     { key: 'items', label: 'Items', sortable: true, render: (val) => <Badge variant="info" size="sm">{Array.isArray(val) ? val.length : val || 0} items</Badge> },
-    { key: 'total', label: 'Total', sortable: true, render: (val) => <span className="font-medium">{formatCurrency(val)}</span> },
+    { key: 'total_amount', label: 'Total', sortable: true, render: (val) => <span className="font-medium">{formatCurrency(val)}</span> },
     { key: 'status', label: 'Status', sortable: true, render: (val) => <Badge variant={ORDER_STATUS_VARIANT[val] || 'default'} dot>{val}</Badge> },
     { key: 'created_at', label: 'Created', sortable: true, render: (val) => <span className="text-sm text-navy-500 dark:text-navy-400">{formatDateTime(val)}</span> },
     {
@@ -268,7 +268,7 @@ export default function Restaurant() {
                     <div className="p-4 flex-1 flex flex-col">
                       <div className="flex items-start justify-between mb-2">
                         <h3 className="font-bold text-navy-900 dark:text-cream-100">{item.name}</h3>
-                        {item.category_name && <Badge variant="info" size="sm">{item.category_name}</Badge>}
+                        {item.category?.name && <Badge variant="info" size="sm">{item.category?.name}</Badge>}
                       </div>
                       <p className="text-xs text-navy-500 dark:text-navy-400 mb-3 line-clamp-2 flex-1">{item.description || 'No description'}</p>
                       <div className="flex items-center justify-between mb-3">
@@ -277,8 +277,8 @@ export default function Restaurant() {
                       </div>
                       <div className="flex items-center gap-2 pt-3 border-t border-cream-100 dark:border-navy-700">
                         {can('SUPER_ADMIN', 'RESTAURANT_MANAGER') && <Button variant="ghost" size="sm" onClick={() => toggleAvailability(item)} className="flex-1">
-                          {item.available !== false ? <ToggleRight size={14} className="text-emerald-500" /> : <ToggleLeft size={14} className="text-navy-400" />}
-                          {item.available !== false ? 'Available' : 'Unavailable'}
+                          {item.is_available !== false ? <ToggleRight size={14} className="text-emerald-500" /> : <ToggleLeft size={14} className="text-navy-400" />}
+                          {item.is_available !== false ? 'Available' : 'Unavailable'}
                         </Button>}
                         {can('SUPER_ADMIN', 'RESTAURANT_MANAGER') && <Button variant="ghost" size="sm" onClick={() => openEditMenu(item)}><Edit2 size={14} /></Button>}
                       </div>
@@ -411,7 +411,7 @@ export default function Restaurant() {
             <div className="space-y-2">
               {orderForm.items.map((item, idx) => (
                 <div key={idx} className="flex items-center gap-2">
-                  <Select options={menuItems.filter((m) => m.available !== false).map((m) => ({ value: m.id, label: `${m.name} - ${formatCurrency(m.price)}` }))} value={item.menu_item_id} onChange={(e) => updateOrderItem(idx, 'menu_item_id', e.target.value)} placeholder="Select item" className="flex-1" />
+                  <Select options={menuItems.filter((m) => m.is_available !== false).map((m) => ({ value: m.id, label: `${m.name} - ${formatCurrency(m.price)}` }))} value={item.menu_item_id} onChange={(e) => updateOrderItem(idx, 'menu_item_id', e.target.value)} placeholder="Select item" className="flex-1" />
                   <div className="flex items-center gap-1">
                     <button type="button" onClick={() => updateOrderItem(idx, 'quantity', Math.max(1, item.quantity - 1))} className="p-1 rounded bg-cream-100 dark:bg-navy-700"><Minus size={14} /></button>
                     <span className="w-8 text-center text-sm font-medium">{item.quantity}</span>

@@ -3,6 +3,7 @@ import { prisma } from '../config/database.js';
 export const departmentService = {
   async getAll() {
     const departments = await prisma.department.findMany({
+      where: { isActive: true },
       orderBy: { name: 'asc' },
       include: {
         _count: { select: { employees: true } },
@@ -14,7 +15,7 @@ export const departmentService = {
 
   async getById(id) {
     const department = await prisma.department.findUnique({
-      where: { id },
+      where: { id, isActive: true },
       include: {
         employees: {
           include: {
@@ -33,7 +34,7 @@ export const departmentService = {
 
   async create(data) {
     const existing = await prisma.department.findFirst({
-      where: { name: data.name },
+      where: { name: data.name, isActive: true },
     });
 
     if (existing) {
@@ -59,7 +60,7 @@ export const departmentService = {
 
     if (data.name && data.name !== department.name) {
       const duplicate = await prisma.department.findFirst({
-        where: { name: data.name, id: { not: id } },
+        where: { name: data.name, id: { not: id }, isActive: true },
       });
       if (duplicate) {
         throw new Error('Department name already exists');
@@ -79,20 +80,13 @@ export const departmentService = {
   },
 
   async delete(id) {
-    const department = await prisma.department.findUnique({
-      where: { id },
-      include: { _count: { select: { employees: true } } },
-    });
+    const department = await prisma.department.findUnique({ where: { id } });
 
     if (!department) {
       throw new Error('Department not found');
     }
 
-    if (department._count.employees > 0) {
-      throw new Error('Cannot delete department with existing employees');
-    }
-
-    await prisma.department.delete({ where: { id } });
+    await prisma.department.update({ where: { id }, data: { isActive: false } });
     return { message: 'Department deleted successfully' };
   },
 };

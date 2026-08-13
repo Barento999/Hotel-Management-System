@@ -4,8 +4,11 @@ export const roomTypeService = {
   async getAll(pagination = {}) {
     const { page = 1, limit = 20, skip = 0, sortBy = 'createdAt', sortOrder = 'desc' } = pagination;
 
+    const where = { isActive: true };
+
     const [roomTypes, total] = await Promise.all([
       prisma.roomType.findMany({
+        where,
         skip,
         take: limit,
         orderBy: { [sortBy]: sortOrder },
@@ -13,7 +16,7 @@ export const roomTypeService = {
           _count: { select: { rooms: true } },
         },
       }),
-      prisma.roomType.count(),
+      prisma.roomType.count({ where }),
     ]);
 
     return {
@@ -31,7 +34,7 @@ export const roomTypeService = {
 
   async getById(id) {
     const roomType = await prisma.roomType.findUnique({
-      where: { id },
+      where: { id, isActive: true },
       include: {
         rooms: {
           select: { id: true, roomNumber: true, status: true },
@@ -49,7 +52,7 @@ export const roomTypeService = {
 
   async create(data) {
     const existing = await prisma.roomType.findFirst({
-      where: { name: data.name },
+      where: { name: data.name, isActive: true },
     });
 
     if (existing) {
@@ -80,7 +83,7 @@ export const roomTypeService = {
 
     if (data.name && data.name !== roomType.name) {
       const duplicate = await prisma.roomType.findFirst({
-        where: { name: data.name, id: { not: id } },
+        where: { name: data.name, id: { not: id }, isActive: true },
       });
       if (duplicate) {
         throw new Error('Room type name already exists');
@@ -96,20 +99,13 @@ export const roomTypeService = {
   },
 
   async delete(id) {
-    const roomType = await prisma.roomType.findUnique({
-      where: { id },
-      include: { _count: { select: { rooms: true } } },
-    });
+    const roomType = await prisma.roomType.findUnique({ where: { id } });
 
     if (!roomType) {
       throw new Error('Room type not found');
     }
 
-    if (roomType._count.rooms > 0) {
-      throw new Error('Cannot delete room type with existing rooms');
-    }
-
-    await prisma.roomType.delete({ where: { id } });
+    await prisma.roomType.update({ where: { id }, data: { isActive: false } });
     return { message: 'Room type deleted successfully' };
   },
 };
