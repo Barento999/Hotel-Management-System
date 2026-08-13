@@ -5,7 +5,7 @@ import { validate } from '../middleware/validate.js';
 
 const router = Router();
 
-router.get('/categories', auth, authorize('SUPER_ADMIN', 'RESTAURANT_MANAGER'), getCategories);
+router.get('/categories', auth, getCategories);
 router.post('/categories', auth, authorize('SUPER_ADMIN', 'RESTAURANT_MANAGER'), createCategory);
 router.put('/categories/:id', auth, authorize('SUPER_ADMIN', 'RESTAURANT_MANAGER'), updateCategory);
 

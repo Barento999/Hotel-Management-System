@@ -21,4 +21,6 @@ export { default as notificationService } from '../services/notificationService'
 export { default as settingsService } from '../services/settingsService';
 export { default as attendanceService } from '../services/attendanceService';
 export { default as payrollService } from '../services/payrollService';
+export { default as maintenanceService } from '../services/maintenanceService';
+export { default as purchaseService } from '../services/purchaseService';
 export { default as dashboardService } from '../services/dashboardService';

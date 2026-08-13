@@ -13,9 +13,10 @@ import Tabs from '../../components/ui/Tabs';
 import EmptyState from '../../components/ui/EmptyState';
 import LoadingSkeleton from '../../components/ui/LoadingSkeleton';
 import { useToast } from '../../components/ui/Toast';
-import { formatDate } from '../../utils/helpers';
+import { formatDateTime } from '../../utils/helpers';
 import housekeepingService from '../../services/housekeepingService';
 import employeeService from '../../services/employeeService';
+import roomService from '../../services/roomService';
 
 const TASK_TYPES = [
   { value: 'CLEANING', label: 'Cleaning' },
@@ -42,7 +43,7 @@ const statusVariant = { PENDING: 'warning', IN_PROGRESS: 'info', COMPLETED: 'suc
 const typeVariant = { CLEANING: 'info', INSPECTION: 'purple', LAUNDRY: 'default', MAINTENANCE: 'warning' };
 
 const emptyForm = {
-  room_number: '',
+  room_id: '',
   task_type: 'CLEANING',
   priority: 'MEDIUM',
   assigned_to: '',
@@ -55,6 +56,7 @@ export default function Housekeeping() {
   const toast = useToast();
   const [tasks, setTasks] = useState([]);
   const [employees, setEmployees] = useState([]);
+  const [rooms, setRooms] = useState([]);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('all');
   const [search, setSearch] = useState('');
@@ -88,10 +90,18 @@ export default function Housekeeping() {
     } catch { /* silent */ }
   }, []);
 
+  const fetchRooms = useCallback(async () => {
+    try {
+      const res = await roomService.getAll({ limit: 200 });
+      setRooms(Array.isArray(res.data) ? res.data : res.data?.rooms || []);
+    } catch { /* silent */ }
+  }, []);
+
   useEffect(() => {
     fetchTasks();
     fetchEmployees();
-  }, [fetchTasks, fetchEmployees]);
+    fetchRooms();
+  }, [fetchTasks, fetchEmployees, fetchRooms]);
 
   const handleTabChange = useCallback((tab) => {
     setActiveTab(tab);
@@ -122,18 +132,18 @@ export default function Housekeeping() {
     let result = [...tasks];
     if (activeTab !== 'all') {
       const tabMap = { cleaning: 'CLEANING', inspection: 'INSPECTION', laundry: 'LAUNDRY', maintenance: 'MAINTENANCE' };
-      result = result.filter((t) => t.task_type === tabMap[activeTab]);
+      result = result.filter((t) => t.type === tabMap[activeTab]);
     }
     if (search) {
       const q = search.toLowerCase();
       result = result.filter((t) =>
-        t.room_number?.toLowerCase().includes(q) ||
-        t.assigned_to_name?.toLowerCase().includes(q)
+        t.room?.room_number?.toLowerCase().includes(q) ||
+        t.assignee?.full_name?.toLowerCase().includes(q)
       );
     }
     if (filterStatus) result = result.filter((t) => t.status === filterStatus);
     if (filterPriority) result = result.filter((t) => t.priority === filterPriority);
-    if (filterStaff) result = result.filter((t) => t.assigned_to === filterStaff);
+    if (filterStaff) result = result.filter((t) => t.assignee?.id === filterStaff);
     return result;
   }, [tasks, activeTab, search, filterStatus, filterPriority, filterStaff]);
 
@@ -151,16 +161,24 @@ export default function Housekeeping() {
   }, [tasks]);
 
   const staffOptions = useMemo(() =>
-    employees.map((e) => ({ value: e.id, label: e.full_name || `${e.first_name} ${e.last_name}` })),
+    employees.map((e) => ({ value: e.user?.id || e.id, label: e.user?.full_name || e.full_name || `${e.first_name} ${e.last_name}` })),
     [employees]
+  );
+
+  const roomOptions = useMemo(() =>
+    rooms.map((r) => ({
+      value: r.id,
+      label: `${r.room_number}${r.room_type?.name ? ` - ${r.room_type.name}` : ''}`,
+    })),
+    [rooms]
   );
 
   const tabList = useMemo(() => [
     { key: 'all', label: 'All', count: tasks.length },
-    { key: 'cleaning', label: 'Cleaning', count: tasks.filter((t) => t.task_type === 'CLEANING').length },
-    { key: 'inspection', label: 'Inspection', count: tasks.filter((t) => t.task_type === 'INSPECTION').length },
-    { key: 'laundry', label: 'Laundry', count: tasks.filter((t) => t.task_type === 'LAUNDRY').length },
-    { key: 'maintenance', label: 'Maintenance', count: tasks.filter((t) => t.task_type === 'MAINTENANCE').length },
+    { key: 'cleaning', label: 'Cleaning', count: tasks.filter((t) => t.type === 'CLEANING').length },
+    { key: 'inspection', label: 'Inspection', count: tasks.filter((t) => t.type === 'INSPECTION').length },
+    { key: 'laundry', label: 'Laundry', count: tasks.filter((t) => t.type === 'LAUNDRY').length },
+    { key: 'maintenance', label: 'Maintenance', count: tasks.filter((t) => t.type === 'MAINTENANCE').length },
   ], [tasks]);
 
   const openAdd = () => {
@@ -171,7 +189,7 @@ export default function Housekeeping() {
 
   const validateForm = () => {
     const errors = {};
-    if (!form.room_number.trim()) errors.room_number = 'Room number is required';
+    if (!form.room_id) errors.room_id = 'Select a room';
     if (!form.scheduled_date) errors.scheduled_date = 'Date is required';
     if (!form.scheduled_time) errors.scheduled_time = 'Time is required';
     setFormErrors(errors);
@@ -183,13 +201,13 @@ export default function Housekeeping() {
     if (!validateForm()) return;
     setSubmitting(true);
     try {
+      const scheduledAt = new Date(`${form.scheduled_date}T${form.scheduled_time}`);
       await housekeepingService.create({
-        room_number: form.room_number.trim(),
-        task_type: form.task_type,
+        roomId: form.room_id,
+        type: form.task_type,
         priority: form.priority,
-        assigned_to: form.assigned_to || null,
-        scheduled_date: form.scheduled_date,
-        scheduled_time: form.scheduled_time,
+        assignedTo: form.assigned_to || null,
+        scheduledAt: scheduledAt.toISOString(),
         notes: form.notes.trim(),
       });
       toast.success('Task created successfully');
@@ -272,13 +290,13 @@ export default function Housekeeping() {
                 <div className="flex items-start justify-between mb-3">
                   <div>
                     <div className="flex items-center gap-2">
-                      <h3 className="font-bold text-navy-900 dark:text-cream-100">Room {task.room_number}</h3>
-                      <Badge variant={typeVariant[task.task_type] || 'default'} size="sm">
-                        {task.task_type?.replace(/_/g, ' ')}
+                      <h3 className="font-bold text-navy-900 dark:text-cream-100">Room {task.room?.room_number || 'N/A'}</h3>
+                      <Badge variant={typeVariant[task.type] || 'default'} size="sm">
+                        {task.type?.replace(/_/g, ' ')}
                       </Badge>
                     </div>
                     <p className="text-xs text-navy-500 dark:text-navy-400 mt-1">
-                      {task.scheduled_date ? formatDate(task.scheduled_date) : ''} {task.scheduled_time || ''}
+                      {task.scheduled_at ? formatDateTime(task.scheduled_at) : ''}
                     </p>
                   </div>
                   <Badge variant={priorityVariant[task.priority] || 'default'} size="sm" dot>
@@ -289,7 +307,7 @@ export default function Housekeeping() {
                 <div className="space-y-2 text-sm mb-4">
                   <div className="flex items-center justify-between text-navy-600 dark:text-navy-400">
                     <span>Assigned to</span>
-                    <span className="font-medium text-navy-900 dark:text-cream-100">{task.assigned_to_name || 'Unassigned'}</span>
+                    <span className="font-medium text-navy-900 dark:text-cream-100">{task.assignee?.full_name || 'Unassigned'}</span>
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-navy-600 dark:text-navy-400">Status</span>
@@ -342,7 +360,7 @@ export default function Housekeeping() {
         }
       >
         <form onSubmit={handleSubmit} className="space-y-4">
-          <Input label="Room Number" value={form.room_number} onChange={(e) => setForm({ ...form, room_number: e.target.value })} placeholder="e.g. 205" required error={formErrors.room_number} />
+          <Select label="Room" options={roomOptions} value={form.room_id} onChange={(e) => setForm({ ...form, room_id: e.target.value })} placeholder="Select room" required error={formErrors.room_id} />
           <div className="grid grid-cols-2 gap-4">
             <Select label="Task Type" options={TASK_TYPES} value={form.task_type} onChange={(e) => setForm({ ...form, task_type: e.target.value })} />
             <Select label="Priority" options={PRIORITY_OPTIONS} value={form.priority} onChange={(e) => setForm({ ...form, priority: e.target.value })} />

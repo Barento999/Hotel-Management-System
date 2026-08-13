@@ -5,6 +5,7 @@ import { ToastProvider } from "./components/ui/Toast";
 import ErrorBoundary from "./components/ErrorBoundary";
 import Layout from "./components/layout/Layout";
 import LoadingPage from "./components/LoadingPage";
+import ProtectedRoute from "./components/ProtectedRoute";
 import Login from "./pages/auth/Login";
 import Dashboard from "./pages/dashboard/Dashboard";
 import Rooms from "./pages/rooms/Rooms";
@@ -23,16 +24,24 @@ const Payments = lazy(() => import("./pages/billing/Payments"));
 const Invoices = lazy(() => import("./pages/billing/Invoices"));
 const InvoiceDetail = lazy(() => import("./pages/billing/InvoiceDetail"));
 const Housekeeping = lazy(() => import("./pages/housekeeping/Housekeeping"));
+const Maintenance = lazy(() => import("./pages/services/Maintenance"));
 const Staff = lazy(() => import("./pages/staff/Staff"));
 const Departments = lazy(() => import("./pages/staff/Departments"));
+const Attendance = lazy(() => import("./pages/staff/Attendance"));
+const Payroll = lazy(() => import("./pages/staff/Payroll"));
 const Restaurant = lazy(() => import("./pages/restaurant/Restaurant"));
 const Inventory = lazy(() => import("./pages/inventory/Inventory"));
 const Suppliers = lazy(() => import("./pages/services/Suppliers"));
+const Purchases = lazy(() => import("./pages/services/Purchases"));
 const Expenses = lazy(() => import("./pages/finance/Expenses"));
 const Revenue = lazy(() => import("./pages/finance/Revenue"));
 const Reports = lazy(() => import("./pages/reports/Reports"));
 const Settings = lazy(() => import("./pages/settings/Settings"));
 const AuditLogs = lazy(() => import("./pages/settings/AuditLogs"));
+
+const SUSPENSE = (element) => <Suspense fallback={<LoadingPage />}>{element}</Suspense>;
+
+const GUARD = (roles, element) => <ProtectedRoute allowedRoles={roles}>{element}</ProtectedRoute>;
 
 export default function App() {
   return (
@@ -44,179 +53,45 @@ export default function App() {
               <Routes>
                 <Route
                   path="/login"
-                  element={
-                    <Suspense fallback={<LoadingPage />}>
-                      <Login />
-                    </Suspense>
-                  }
+                  element={SUSPENSE(<Login />)}
                 />
                 <Route
                   path="/forgot-password"
-                  element={
-                    <Suspense fallback={<LoadingPage />}>
-                      <ForgotPassword />
-                    </Suspense>
-                  }
+                  element={SUSPENSE(<ForgotPassword />)}
                 />
                 <Route
                   path="/reset-password"
-                  element={
-                    <Suspense fallback={<LoadingPage />}>
-                      <ResetPassword />
-                    </Suspense>
-                  }
+                  element={SUSPENSE(<ResetPassword />)}
                 />
 
                 <Route element={<Layout />}>
                   <Route index element={<Navigate to="/dashboard" replace />} />
-                  <Route path="/dashboard" element={<Dashboard />} />
-                  <Route path="/rooms" element={<Rooms />} />
-                  <Route
-                    path="/rooms/:id"
-                    element={
-                      <Suspense fallback={<LoadingPage />}>
-                        <RoomDetail />
-                      </Suspense>
-                    }
-                  />
-                  <Route
-                    path="/room-types"
-                    element={
-                      <Suspense fallback={<LoadingPage />}>
-                        <RoomTypes />
-                      </Suspense>
-                    }
-                  />
-                  <Route path="/bookings" element={<Bookings />} />
-                  <Route
-                    path="/bookings/:id"
-                    element={
-                      <Suspense fallback={<LoadingPage />}>
-                        <BookingDetail />
-                      </Suspense>
-                    }
-                  />
-                  <Route path="/guests" element={<Guests />} />
-                  <Route
-                    path="/guests/:id"
-                    element={
-                      <Suspense fallback={<LoadingPage />}>
-                        <GuestDetail />
-                      </Suspense>
-                    }
-                  />
-                  <Route
-                    path="/payments"
-                    element={
-                      <Suspense fallback={<LoadingPage />}>
-                        <Payments />
-                      </Suspense>
-                    }
-                  />
-                  <Route
-                    path="/invoices"
-                    element={
-                      <Suspense fallback={<LoadingPage />}>
-                        <Invoices />
-                      </Suspense>
-                    }
-                  />
-                  <Route
-                    path="/invoices/:id"
-                    element={
-                      <Suspense fallback={<LoadingPage />}>
-                        <InvoiceDetail />
-                      </Suspense>
-                    }
-                  />
-                  <Route
-                    path="/housekeeping"
-                    element={
-                      <Suspense fallback={<LoadingPage />}>
-                        <Housekeeping />
-                      </Suspense>
-                    }
-                  />
-                  <Route
-                    path="/staff"
-                    element={
-                      <Suspense fallback={<LoadingPage />}>
-                        <Staff />
-                      </Suspense>
-                    }
-                  />
-                  <Route
-                    path="/departments"
-                    element={
-                      <Suspense fallback={<LoadingPage />}>
-                        <Departments />
-                      </Suspense>
-                    }
-                  />
-                  <Route
-                    path="/restaurant"
-                    element={
-                      <Suspense fallback={<LoadingPage />}>
-                        <Restaurant />
-                      </Suspense>
-                    }
-                  />
-                  <Route
-                    path="/inventory"
-                    element={
-                      <Suspense fallback={<LoadingPage />}>
-                        <Inventory />
-                      </Suspense>
-                    }
-                  />
-                  <Route
-                    path="/suppliers"
-                    element={
-                      <Suspense fallback={<LoadingPage />}>
-                        <Suppliers />
-                      </Suspense>
-                    }
-                  />
-                  <Route
-                    path="/expenses"
-                    element={
-                      <Suspense fallback={<LoadingPage />}>
-                        <Expenses />
-                      </Suspense>
-                    }
-                  />
-                  <Route
-                    path="/revenue"
-                    element={
-                      <Suspense fallback={<LoadingPage />}>
-                        <Revenue />
-                      </Suspense>
-                    }
-                  />
-                  <Route
-                    path="/reports"
-                    element={
-                      <Suspense fallback={<LoadingPage />}>
-                        <Reports />
-                      </Suspense>
-                    }
-                  />
-                  <Route
-                    path="/settings"
-                    element={
-                      <Suspense fallback={<LoadingPage />}>
-                        <Settings />
-                      </Suspense>
-                    }
-                  />
-                  <Route
-                    path="/audit-logs"
-                    element={
-                      <Suspense fallback={<LoadingPage />}>
-                        <AuditLogs />
-                      </Suspense>
-                    }
-                  />
+                  <Route path="/dashboard" element={GUARD(["SUPER_ADMIN", "HOTEL_MANAGER", "RECEPTIONIST", "ACCOUNTANT"], <Dashboard />)} />
+                  <Route path="/rooms" element={GUARD(["SUPER_ADMIN", "HOTEL_MANAGER", "RECEPTIONIST"], <Rooms />)} />
+                  <Route path="/rooms/:id" element={GUARD(["SUPER_ADMIN", "HOTEL_MANAGER", "RECEPTIONIST"], SUSPENSE(<RoomDetail />))} />
+                  <Route path="/room-types" element={GUARD(["SUPER_ADMIN", "HOTEL_MANAGER"], SUSPENSE(<RoomTypes />))} />
+                  <Route path="/bookings" element={GUARD(["SUPER_ADMIN", "HOTEL_MANAGER", "RECEPTIONIST"], <Bookings />)} />
+                  <Route path="/bookings/:id" element={GUARD(["SUPER_ADMIN", "HOTEL_MANAGER", "RECEPTIONIST"], SUSPENSE(<BookingDetail />))} />
+                  <Route path="/guests" element={GUARD(["SUPER_ADMIN", "HOTEL_MANAGER", "RECEPTIONIST"], <Guests />)} />
+                  <Route path="/guests/:id" element={GUARD(["SUPER_ADMIN", "HOTEL_MANAGER", "RECEPTIONIST"], SUSPENSE(<GuestDetail />))} />
+                  <Route path="/payments" element={GUARD(["SUPER_ADMIN", "HOTEL_MANAGER", "ACCOUNTANT", "RECEPTIONIST", "CASHIER"], SUSPENSE(<Payments />))} />
+                  <Route path="/invoices" element={GUARD(["SUPER_ADMIN", "HOTEL_MANAGER", "ACCOUNTANT"], SUSPENSE(<Invoices />))} />
+                  <Route path="/invoices/:id" element={GUARD(["SUPER_ADMIN", "HOTEL_MANAGER", "ACCOUNTANT"], SUSPENSE(<InvoiceDetail />))} />
+                  <Route path="/housekeeping" element={GUARD(["SUPER_ADMIN", "HOTEL_MANAGER", "HOUSEKEEPING"], SUSPENSE(<Housekeeping />))} />
+                  <Route path="/maintenance" element={GUARD(["SUPER_ADMIN", "HOTEL_MANAGER", "HOUSEKEEPING"], SUSPENSE(<Maintenance />))} />
+                  <Route path="/staff" element={GUARD(["SUPER_ADMIN", "HOTEL_MANAGER"], SUSPENSE(<Staff />))} />
+                  <Route path="/departments" element={GUARD(["SUPER_ADMIN", "HOTEL_MANAGER"], SUSPENSE(<Departments />))} />
+                  <Route path="/attendance" element={GUARD(["SUPER_ADMIN", "HOTEL_MANAGER"], SUSPENSE(<Attendance />))} />
+                  <Route path="/payroll" element={GUARD(["SUPER_ADMIN", "HOTEL_MANAGER", "ACCOUNTANT"], SUSPENSE(<Payroll />))} />
+                  <Route path="/restaurant" element={GUARD(["SUPER_ADMIN", "HOTEL_MANAGER", "RESTAURANT_MANAGER", "CHEF", "WAITER"], SUSPENSE(<Restaurant />))} />
+                  <Route path="/inventory" element={GUARD(["SUPER_ADMIN", "HOTEL_MANAGER", "RESTAURANT_MANAGER"], SUSPENSE(<Inventory />))} />
+                  <Route path="/suppliers" element={GUARD(["SUPER_ADMIN", "HOTEL_MANAGER", "ACCOUNTANT"], SUSPENSE(<Suppliers />))} />
+                  <Route path="/purchases" element={GUARD(["SUPER_ADMIN", "HOTEL_MANAGER", "ACCOUNTANT"], SUSPENSE(<Purchases />))} />
+                  <Route path="/expenses" element={GUARD(["SUPER_ADMIN", "HOTEL_MANAGER", "ACCOUNTANT"], SUSPENSE(<Expenses />))} />
+                  <Route path="/revenue" element={GUARD(["SUPER_ADMIN", "HOTEL_MANAGER", "ACCOUNTANT"], SUSPENSE(<Revenue />))} />
+                  <Route path="/reports" element={GUARD(["SUPER_ADMIN", "HOTEL_MANAGER", "ACCOUNTANT"], SUSPENSE(<Reports />))} />
+                  <Route path="/settings" element={GUARD(["SUPER_ADMIN", "HOTEL_MANAGER"], SUSPENSE(<Settings />))} />
+                  <Route path="/audit-logs" element={GUARD(["SUPER_ADMIN"], SUSPENSE(<AuditLogs />))} />
                 </Route>
 
                 <Route path="*" element={<NotFound />} />

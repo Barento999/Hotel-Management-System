@@ -48,7 +48,7 @@ export async function update(req, res) {
 
 export async function assign(req, res) {
   try {
-    const { employeeId } = req.body;
+    const employeeId = req.body.employeeId || req.user?.id;
     const task = await housekeepingService.assignTask(req.params.id, employeeId);
     return success(res, task, 'Task assigned');
   } catch (err) {

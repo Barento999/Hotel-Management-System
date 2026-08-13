@@ -12,19 +12,15 @@ import {
   UtensilsCrossed,
   Package,
   Truck,
-  DollarSign,
   TrendingUp,
   BarChart3,
   Settings,
   ScrollText,
   ClipboardList,
   CircleDollarSign,
-  Wallet,
   ReceiptText,
-  Bell,
-  ShieldCheck,
-  Home,
-  BellRing,
+  Wrench,
+  ShoppingCart,
 } from 'lucide-react';
 
 export const ROLES = [
@@ -123,6 +119,10 @@ export const NAV_ITEMS = [
   { path: '/restaurant', label: 'Restaurant', icon: 'UtensilsCrossed', roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'RESTAURANT_MANAGER', 'CHEF', 'WAITER'] },
   { path: '/inventory', label: 'Inventory', icon: 'Package', roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'RESTAURANT_MANAGER'] },
   { path: '/suppliers', label: 'Suppliers', icon: 'Truck', roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT'] },
+  { path: '/attendance', label: 'Attendance', icon: 'ClipboardList', roles: ['SUPER_ADMIN', 'HOTEL_MANAGER'] },
+  { path: '/payroll', label: 'Payroll', icon: 'CircleDollarSign', roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT'] },
+  { path: '/maintenance', label: 'Maintenance', icon: 'Wrench', roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'HOUSEKEEPING'] },
+  { path: '/purchases', label: 'Purchases', icon: 'ShoppingCart', roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT'] },
   { path: '/expenses', label: 'Expenses', icon: 'DollarSign', roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT'] },
   { path: '/revenue', label: 'Revenue', icon: 'TrendingUp', roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT'] },
   { path: '/reports', label: 'Reports', icon: 'BarChart3', roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT'] },
@@ -145,8 +145,11 @@ export const SIDEBAR_NAV = [
     category: 'Operations',
     items: [
       { path: '/housekeeping', label: 'Housekeeping', icon: SprayCan, roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'HOUSEKEEPING'] },
+      { path: '/maintenance', label: 'Maintenance', icon: Wrench, roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'HOUSEKEEPING'] },
       { path: '/staff', label: 'Staff', icon: UserCog, roles: ['SUPER_ADMIN', 'HOTEL_MANAGER'] },
       { path: '/departments', label: 'Departments', icon: Building2, roles: ['SUPER_ADMIN', 'HOTEL_MANAGER'] },
+      { path: '/attendance', label: 'Attendance', icon: ClipboardList, roles: ['SUPER_ADMIN', 'HOTEL_MANAGER'] },
+      { path: '/payroll', label: 'Payroll', icon: CircleDollarSign, roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT'] },
     ],
   },
   {
@@ -160,6 +163,7 @@ export const SIDEBAR_NAV = [
     items: [
       { path: '/inventory', label: 'Inventory', icon: Package, roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'RESTAURANT_MANAGER'] },
       { path: '/suppliers', label: 'Suppliers', icon: Truck, roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT'] },
+      { path: '/purchases', label: 'Purchases', icon: ShoppingCart, roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT'] },
     ],
   },
   {

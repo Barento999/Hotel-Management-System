@@ -29,6 +29,8 @@ import notificationRoutes from './routes/notificationRoutes.js';
 import settingRoutes from './routes/settingRoutes.js';
 import attendanceRoutes from './routes/attendanceRoutes.js';
 import payrollRoutes from './routes/payrollRoutes.js';
+import maintenanceRoutes from './routes/maintenanceRoutes.js';
+import purchaseRoutes from './routes/purchaseRoutes.js';
 import dashboardRoutes from './routes/dashboardRoutes.js';
 
 const app = express();
@@ -78,6 +80,8 @@ app.use('/api/notifications', notificationRoutes);
 app.use('/api/settings', settingRoutes);
 app.use('/api/attendance', attendanceRoutes);
 app.use('/api/payroll', payrollRoutes);
+app.use('/api/maintenance', maintenanceRoutes);
+app.use('/api/purchases', purchaseRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 
 app.use((req, res) => {
