@@ -1,11 +1,12 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { ThemeProvider } from "./context/ThemeContext";
-import { AuthProvider } from "./context/AuthContext";
+import { AuthProvider, useAuth } from "./context/AuthContext";
 import { ToastProvider } from "./components/ui/Toast";
 import ErrorBoundary from "./components/ErrorBoundary";
 import Layout from "./components/layout/Layout";
 import LoadingPage from "./components/LoadingPage";
 import ProtectedRoute from "./components/ProtectedRoute";
+import { ROLE_HOME } from "./constants";
 import Login from "./pages/auth/Login";
 import Dashboard from "./pages/dashboard/Dashboard";
 import Rooms from "./pages/rooms/Rooms";
@@ -43,6 +44,15 @@ const SUSPENSE = (element) => <Suspense fallback={<LoadingPage />}>{element}</Su
 
 const GUARD = (roles, element) => <ProtectedRoute allowedRoles={roles}>{element}</ProtectedRoute>;
 
+function HomeRedirect() {
+  const { user, loading } = useAuth();
+  if (loading) {
+    return null;
+  }
+  const target = user ? ROLE_HOME[user.role] || "/dashboard" : "/login";
+  return <Navigate to={target} replace />;
+}
+
 export default function App() {
   return (
     <ErrorBoundary>
@@ -65,7 +75,7 @@ export default function App() {
                 />
 
                 <Route element={<Layout />}>
-                  <Route index element={<Navigate to="/dashboard" replace />} />
+                  <Route index element={<HomeRedirect />} />
                   <Route path="/dashboard" element={GUARD(["SUPER_ADMIN", "HOTEL_MANAGER", "RECEPTIONIST", "ACCOUNTANT"], <Dashboard />)} />
                   <Route path="/rooms" element={GUARD(["SUPER_ADMIN", "HOTEL_MANAGER", "RECEPTIONIST"], <Rooms />)} />
                   <Route path="/rooms/:id" element={GUARD(["SUPER_ADMIN", "HOTEL_MANAGER", "RECEPTIONIST"], SUSPENSE(<RoomDetail />))} />

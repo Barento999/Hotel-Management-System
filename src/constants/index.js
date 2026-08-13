@@ -184,3 +184,16 @@ export const SIDEBAR_NAV = [
     ],
   },
 ];
+
+export const ROLE_HOME = {
+  SUPER_ADMIN: '/dashboard',
+  HOTEL_MANAGER: '/dashboard',
+  RECEPTIONIST: '/dashboard',
+  ACCOUNTANT: '/dashboard',
+  CASHIER: '/payments',
+  HOUSEKEEPING: '/housekeeping',
+  RESTAURANT_MANAGER: '/restaurant',
+  CHEF: '/restaurant',
+  WAITER: '/restaurant',
+  CUSTOMER: '/login',
+};

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext.jsx";
 import { useToast } from "../../components/ui/Toast.jsx";
+import { ROLE_HOME } from "../../constants";
 import { Hotel, Eye, EyeOff, Mail, Lock, Loader2 } from "lucide-react";
 
 export default function Login() {
@@ -34,9 +35,9 @@ export default function Login() {
 
     setLoading(true);
     try {
-      await login(email, password);
+      const payload = await login(email, password);
       toast.success("Welcome back!");
-      navigate("/dashboard");
+      navigate(ROLE_HOME[payload.user?.role] || "/dashboard");
     } catch (err) {
       const msg =
         err.response?.data?.error ||
