@@ -32,6 +32,7 @@ import payrollRoutes from './routes/payrollRoutes.js';
 import maintenanceRoutes from './routes/maintenanceRoutes.js';
 import purchaseRoutes from './routes/purchaseRoutes.js';
 import dashboardRoutes from './routes/dashboardRoutes.js';
+import portalRoutes from './routes/portalRoutes.js';
 
 const app = express();
 
@@ -83,6 +84,7 @@ app.use('/api/payroll', payrollRoutes);
 app.use('/api/maintenance', maintenanceRoutes);
 app.use('/api/purchases', purchaseRoutes);
 app.use('/api/dashboard', dashboardRoutes);
+app.use('/api/customer-portal', portalRoutes);
 
 app.use((req, res) => {
   res.status(404).json({

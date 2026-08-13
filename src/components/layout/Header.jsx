@@ -157,7 +157,7 @@ export default function Header({ onMenuToggle, pathname }) {
               <button
                 onClick={() => {
                   setProfileOpen(false);
-                  navigate('/settings');
+                  navigate(user?.role === 'CUSTOMER' ? '/my-account' : '/settings');
                 }}
                 className="flex items-center gap-3 w-full px-4 py-2.5 text-sm text-cream-700 dark:text-navy-200 hover:bg-cream-100 dark:hover:bg-navy-700 transition-colors"
               >

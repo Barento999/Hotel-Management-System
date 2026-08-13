@@ -39,6 +39,7 @@ const Revenue = lazy(() => import("./pages/finance/Revenue"));
 const Reports = lazy(() => import("./pages/reports/Reports"));
 const Settings = lazy(() => import("./pages/settings/Settings"));
 const AuditLogs = lazy(() => import("./pages/settings/AuditLogs"));
+const CustomerPortal = lazy(() => import("./pages/portal/CustomerPortal"));
 
 const SUSPENSE = (element) => <Suspense fallback={<LoadingPage />}>{element}</Suspense>;
 
@@ -85,8 +86,8 @@ export default function App() {
                   <Route path="/guests" element={GUARD(["SUPER_ADMIN", "HOTEL_MANAGER", "RECEPTIONIST"], <Guests />)} />
                   <Route path="/guests/:id" element={GUARD(["SUPER_ADMIN", "HOTEL_MANAGER", "RECEPTIONIST"], SUSPENSE(<GuestDetail />))} />
                   <Route path="/payments" element={GUARD(["SUPER_ADMIN", "HOTEL_MANAGER", "ACCOUNTANT", "RECEPTIONIST", "CASHIER"], SUSPENSE(<Payments />))} />
-                  <Route path="/invoices" element={GUARD(["SUPER_ADMIN", "HOTEL_MANAGER", "ACCOUNTANT"], SUSPENSE(<Invoices />))} />
-                  <Route path="/invoices/:id" element={GUARD(["SUPER_ADMIN", "HOTEL_MANAGER", "ACCOUNTANT"], SUSPENSE(<InvoiceDetail />))} />
+                  <Route path="/invoices" element={GUARD(["SUPER_ADMIN", "HOTEL_MANAGER", "RECEPTIONIST", "CASHIER", "ACCOUNTANT"], SUSPENSE(<Invoices />))} />
+                  <Route path="/invoices/:id" element={GUARD(["SUPER_ADMIN", "HOTEL_MANAGER", "RECEPTIONIST", "CASHIER", "ACCOUNTANT"], SUSPENSE(<InvoiceDetail />))} />
                   <Route path="/housekeeping" element={GUARD(["SUPER_ADMIN", "HOTEL_MANAGER", "HOUSEKEEPING"], SUSPENSE(<Housekeeping />))} />
                   <Route path="/maintenance" element={GUARD(["SUPER_ADMIN", "HOTEL_MANAGER", "HOUSEKEEPING"], SUSPENSE(<Maintenance />))} />
                   <Route path="/staff" element={GUARD(["SUPER_ADMIN", "HOTEL_MANAGER"], SUSPENSE(<Staff />))} />
@@ -102,6 +103,7 @@ export default function App() {
                   <Route path="/reports" element={GUARD(["SUPER_ADMIN", "HOTEL_MANAGER", "ACCOUNTANT"], SUSPENSE(<Reports />))} />
                   <Route path="/settings" element={GUARD(["SUPER_ADMIN", "HOTEL_MANAGER"], SUSPENSE(<Settings />))} />
                   <Route path="/audit-logs" element={GUARD(["SUPER_ADMIN"], SUSPENSE(<AuditLogs />))} />
+                  <Route path="/my-account" element={GUARD(["CUSTOMER"], SUSPENSE(<CustomerPortal />))} />
                 </Route>
 
                 <Route path="*" element={<NotFound />} />

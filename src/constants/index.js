@@ -21,6 +21,7 @@ import {
   ReceiptText,
   Wrench,
   ShoppingCart,
+  User,
 } from 'lucide-react';
 
 export const ROLES = [
@@ -112,7 +113,7 @@ export const NAV_ITEMS = [
   { path: '/bookings', label: 'Bookings', icon: 'CalendarCheck', roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'RECEPTIONIST'] },
   { path: '/guests', label: 'Guests', icon: 'Users', roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'RECEPTIONIST'] },
   { path: '/payments', label: 'Payments', icon: 'CreditCard', roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT', 'RECEPTIONIST', 'CASHIER'] },
-  { path: '/invoices', label: 'Invoices', icon: 'FileText', roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT'] },
+  { path: '/invoices', label: 'Invoices', icon: 'FileText', roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'RECEPTIONIST', 'CASHIER', 'ACCOUNTANT'] },
   { path: '/housekeeping', label: 'Housekeeping', icon: 'SprayCan', roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'HOUSEKEEPING'] },
   { path: '/staff', label: 'Staff', icon: 'UserCog', roles: ['SUPER_ADMIN', 'HOTEL_MANAGER'] },
   { path: '/departments', label: 'Departments', icon: 'Building2', roles: ['SUPER_ADMIN', 'HOTEL_MANAGER'] },
@@ -170,7 +171,7 @@ export const SIDEBAR_NAV = [
     category: 'Finance',
     items: [
       { path: '/payments', label: 'Payments', icon: CreditCard, roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT', 'RECEPTIONIST', 'CASHIER'] },
-      { path: '/invoices', label: 'Invoices', icon: FileText, roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT'] },
+      { path: '/invoices', label: 'Invoices', icon: FileText, roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'RECEPTIONIST', 'CASHIER', 'ACCOUNTANT'] },
       { path: '/expenses', label: 'Expenses', icon: ReceiptText, roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT'] },
       { path: '/revenue', label: 'Revenue', icon: TrendingUp, roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT'] },
       { path: '/reports', label: 'Reports', icon: BarChart3, roles: ['SUPER_ADMIN', 'HOTEL_MANAGER', 'ACCOUNTANT'] },
@@ -181,6 +182,12 @@ export const SIDEBAR_NAV = [
     items: [
       { path: '/settings', label: 'Settings', icon: Settings, roles: ['SUPER_ADMIN', 'HOTEL_MANAGER'] },
       { path: '/audit-logs', label: 'Audit Logs', icon: ScrollText, roles: ['SUPER_ADMIN'] },
+    ],
+  },
+  {
+    category: 'My Account',
+    items: [
+      { path: '/my-account', label: 'My Account', icon: User, roles: ['CUSTOMER'] },
     ],
   },
 ];
@@ -195,5 +202,5 @@ export const ROLE_HOME = {
   RESTAURANT_MANAGER: '/restaurant',
   CHEF: '/restaurant',
   WAITER: '/restaurant',
-  CUSTOMER: '/login',
+  CUSTOMER: '/my-account',
 };
