@@ -714,6 +714,7 @@ model Supplier {
   address       String?
   city          String?
   country       String?
+  isActive      Boolean  @default(true)
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 

@@ -6,6 +6,7 @@ export const supplierService = {
 
     const [suppliers, total] = await Promise.all([
       prisma.supplier.findMany({
+        where: { isActive: true },
         skip,
         take: limit,
         orderBy: { [sortBy]: sortOrder },
@@ -13,7 +14,7 @@ export const supplierService = {
           _count: { select: { items: true, purchases: true } },
         },
       }),
-      prisma.supplier.count(),
+      prisma.supplier.count({ where: { isActive: true } }),
     ]);
 
     return {
@@ -87,24 +88,13 @@ export const supplierService = {
   },
 
   async delete(id) {
-    const supplier = await prisma.supplier.findUnique({
-      where: { id },
-      include: { _count: { select: { items: true, purchases: true } } },
-    });
+    const supplier = await prisma.supplier.findUnique({ where: { id } });
 
     if (!supplier) {
       throw new Error('Supplier not found');
     }
 
-    if (supplier._count.items > 0) {
-      throw new Error('Cannot delete supplier with existing inventory items');
-    }
-
-    if (supplier._count.purchases > 0) {
-      throw new Error('Cannot delete supplier with existing purchase records');
-    }
-
-    await prisma.supplier.delete({ where: { id } });
+    await prisma.supplier.update({ where: { id }, data: { isActive: false } });
     return { message: 'Supplier deleted successfully' };
   },
 };

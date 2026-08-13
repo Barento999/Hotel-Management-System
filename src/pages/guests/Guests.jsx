@@ -285,7 +285,7 @@ export default function Guests() {
               <Edit2 size={14} />
             </Button>
           )}
-          {can('SUPER_ADMIN', 'HOTEL_MANAGER', 'RECEPTIONIST') && (
+          {can('SUPER_ADMIN', 'HOTEL_MANAGER') && (
             <Button
               variant="ghost"
               size="sm"
