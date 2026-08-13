@@ -16,7 +16,7 @@ router.put('/items/:id', auth, authorize('SUPER_ADMIN', 'RESTAURANT_MANAGER'), u
 
 router.get('/orders', auth, authorize(...RESTAURANT_ROLES), getOrders);
 router.get('/orders/:id', auth, authorize(...RESTAURANT_ROLES), getOrderById);
-router.post('/orders', auth, authorize('RECEPTIONIST', 'WAITER'), createOrder);
-router.patch('/orders/:id/status', auth, authorize('CHEF', 'WAITER', 'RESTAURANT_MANAGER'), updateOrderStatus);
+router.post('/orders', auth, authorize('SUPER_ADMIN', 'RECEPTIONIST', 'WAITER'), createOrder);
+router.patch('/orders/:id/status', auth, authorize('SUPER_ADMIN', 'CHEF', 'WAITER', 'RESTAURANT_MANAGER'), updateOrderStatus);
 
 export default router;

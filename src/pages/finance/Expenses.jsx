@@ -183,7 +183,7 @@ export default function Expenses() {
         amount: Number(form.amount),
       };
       if (editingExpense) {
-        await expenseService.create({ ...payload, id: editingExpense.id });
+        await expenseService.update(editingExpense.id, payload);
         success('Expense updated successfully');
       } else {
         await expenseService.create(payload);
@@ -201,7 +201,7 @@ export default function Expenses() {
   const handleDelete = async (expense) => {
     if (!confirm('Are you sure you want to delete this expense?')) return;
     try {
-      await expenseService.create({ id: expense.id, _delete: true });
+      await expenseService.remove(expense.id);
       success('Expense deleted');
       fetchData();
     } catch {

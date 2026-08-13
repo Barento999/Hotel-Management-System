@@ -46,4 +46,22 @@ export async function create(req, res) {
   }
 }
 
-export default { getAll, getStats, create };
+export async function update(req, res) {
+  try {
+    const revenue = await revenueService.update(req.params.id, req.body);
+    return success(res, revenue, 'Revenue updated');
+  } catch (err) {
+    return error(res, err.message, err.statusCode || 400);
+  }
+}
+
+export async function remove(req, res) {
+  try {
+    const result = await revenueService.remove(req.params.id);
+    return success(res, result, 'Revenue deleted');
+  } catch (err) {
+    return error(res, err.message, err.statusCode || 400);
+  }
+}
+
+export default { getAll, getStats, create, update, remove };

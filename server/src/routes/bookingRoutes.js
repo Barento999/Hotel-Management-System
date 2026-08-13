@@ -10,8 +10,8 @@ router.get('/stats', auth, authorize('SUPER_ADMIN', 'HOTEL_MANAGER', 'RECEPTIONI
 router.get('/', auth, authorize('SUPER_ADMIN', 'HOTEL_MANAGER', 'RECEPTIONIST'), getAll);
 router.get('/:id', auth, authorize('SUPER_ADMIN', 'HOTEL_MANAGER', 'RECEPTIONIST'), getById);
 router.post('/', auth, authorize('SUPER_ADMIN', 'HOTEL_MANAGER', 'RECEPTIONIST'), createBookingValidation, validate, create);
-router.patch('/:id/check-in', auth, authorize('RECEPTIONIST'), checkIn);
-router.patch('/:id/check-out', auth, authorize('RECEPTIONIST', 'CASHIER'), checkOut);
+router.patch('/:id/check-in', auth, authorize('SUPER_ADMIN', 'RECEPTIONIST'), checkIn);
+router.patch('/:id/check-out', auth, authorize('SUPER_ADMIN', 'RECEPTIONIST', 'CASHIER'), checkOut);
 router.patch('/:id/cancel', auth, authorize('SUPER_ADMIN', 'HOTEL_MANAGER', 'RECEPTIONIST'), cancel);
 
 export default router;

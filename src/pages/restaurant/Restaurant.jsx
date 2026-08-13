@@ -210,9 +210,9 @@ export default function Restaurant() {
       key: 'actions', label: 'Actions',
       render: (_, row) => (
         <div className="flex items-center gap-1">
-          {can('CHEF', 'WAITER', 'RESTAURANT_MANAGER') && row.status === 'PENDING' && <Button variant="ghost" size="sm" onClick={() => handleStatusUpdate(row.id, 'PREPARING')}>Prepare</Button>}
-          {can('CHEF', 'WAITER', 'RESTAURANT_MANAGER') && row.status === 'PREPARING' && <Button variant="ghost" size="sm" onClick={() => handleStatusUpdate(row.id, 'SERVED')}>Serve</Button>}
-          {can('CHEF', 'WAITER', 'RESTAURANT_MANAGER') && row.status === 'SERVED' && <Button variant="ghost" size="sm" onClick={() => handleStatusUpdate(row.id, 'COMPLETED')}>Complete</Button>}
+          {can('SUPER_ADMIN', 'CHEF', 'WAITER', 'RESTAURANT_MANAGER') && row.status === 'PENDING' && <Button variant="ghost" size="sm" onClick={() => handleStatusUpdate(row.id, 'PREPARING')}>Prepare</Button>}
+          {can('SUPER_ADMIN', 'CHEF', 'WAITER', 'RESTAURANT_MANAGER') && row.status === 'PREPARING' && <Button variant="ghost" size="sm" onClick={() => handleStatusUpdate(row.id, 'SERVED')}>Serve</Button>}
+          {can('SUPER_ADMIN', 'CHEF', 'WAITER', 'RESTAURANT_MANAGER') && row.status === 'SERVED' && <Button variant="ghost" size="sm" onClick={() => handleStatusUpdate(row.id, 'COMPLETED')}>Complete</Button>}
         </div>
       ),
     },
@@ -330,10 +330,10 @@ export default function Restaurant() {
               <SearchInput value={orderSearch} onChange={handleOrderSearch} placeholder="Search orders..." className="flex-1 min-w-0" />
               <FilterDropdown label="Status" options={[{ value: 'PENDING', label: 'Pending' }, { value: 'PREPARING', label: 'Preparing' }, { value: 'SERVED', label: 'Served' }, { value: 'COMPLETED', label: 'Completed' }, { value: 'CANCELLED', label: 'Cancelled' }]} value={orderStatusFilter} onChange={handleOrderStatusFilter} placeholder="All Status" />
             </div>
-            {can('WAITER', 'RECEPTIONIST') && <Button leftIcon={Plus} onClick={openCreateOrder}>Create Order</Button>}
+            {can('SUPER_ADMIN', 'WAITER', 'RECEPTIONIST') && <Button leftIcon={Plus} onClick={openCreateOrder}>Create Order</Button>}
           </div>
           {ordersLoading ? <LoadingSkeleton rows={5} columns={7} /> : paginatedOrders.length === 0 ? (
-            <EmptyState icon={ShoppingBag} title="No orders found" description="Create your first order" actionLabel={can('WAITER', 'RECEPTIONIST') ? 'Create Order' : undefined} onAction={can('WAITER', 'RECEPTIONIST') ? openCreateOrder : undefined} />
+            <EmptyState icon={ShoppingBag} title="No orders found" description="Create your first order" actionLabel={can('SUPER_ADMIN', 'WAITER', 'RECEPTIONIST') ? 'Create Order' : undefined} onAction={can('SUPER_ADMIN', 'WAITER', 'RECEPTIONIST') ? openCreateOrder : undefined} />
           ) : (
             <>
               <DataTable columns={orderColumns} data={paginatedOrders} />

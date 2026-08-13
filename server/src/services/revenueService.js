@@ -67,6 +67,40 @@ export const revenueService = {
     return revenue;
   },
 
+  async update(id, data) {
+    const existing = await prisma.revenue.findUnique({ where: { id } });
+    if (!existing) {
+      throw new Error('Revenue not found');
+    }
+
+    const updateData = {};
+    if (data.description !== undefined) updateData.description = data.description;
+    if (data.amount !== undefined) updateData.amount = parseFloat(data.amount);
+    if (data.category !== undefined) updateData.category = data.category;
+    if (data.date) updateData.date = new Date(data.date);
+
+    const revenue = await prisma.revenue.update({
+      where: { id },
+      data: updateData,
+      include: {
+        branch: { select: { id: true, name: true } },
+        recorder: { select: { id: true, fullName: true, email: true } },
+      },
+    });
+
+    return revenue;
+  },
+
+  async remove(id) {
+    const existing = await prisma.revenue.findUnique({ where: { id } });
+    if (!existing) {
+      throw new Error('Revenue not found');
+    }
+
+    await prisma.revenue.delete({ where: { id } });
+    return { message: 'Revenue deleted successfully' };
+  },
+
   async getStats(filters = {}) {
     const { startDate, endDate, branchId, category } = filters;
 

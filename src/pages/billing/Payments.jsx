@@ -362,7 +362,7 @@ export default function Payments() {
           <h1 className="text-2xl font-bold text-navy-900 dark:text-cream-100">Payments</h1>
           <p className="text-navy-500 dark:text-navy-400 text-sm mt-1">Track and manage all transactions</p>
         </div>
-        {can('RECEPTIONIST', 'CASHIER') && (
+        {can('SUPER_ADMIN', 'RECEPTIONIST', 'CASHIER') && (
           <Button leftIcon={Plus} onClick={openRecord}>
             Record Payment
           </Button>

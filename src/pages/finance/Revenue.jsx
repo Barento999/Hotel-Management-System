@@ -141,7 +141,7 @@ export default function Revenue() {
       setSaving(true);
       const payload = { ...form, amount: Number(form.amount) };
       if (editingRevenue) {
-        await revenueService.create({ ...payload, id: editingRevenue.id });
+        await revenueService.update(editingRevenue.id, payload);
         success('Revenue updated successfully');
       } else {
         await revenueService.create(payload);
@@ -159,7 +159,7 @@ export default function Revenue() {
   const handleDelete = async (revenue) => {
     if (!confirm('Are you sure you want to delete this revenue entry?')) return;
     try {
-      await revenueService.create({ id: revenue.id, _delete: true });
+      await revenueService.remove(revenue.id);
       success('Revenue entry deleted');
       fetchData();
     } catch {

@@ -5,6 +5,10 @@ const revenueService = {
 
   create: (data) => api.post('/revenues', data),
 
+  update: (id, data) => api.put(`/revenues/${id}`, data),
+
+  remove: (id) => api.delete(`/revenues/${id}`),
+
   getStats: (params) => api.get('/revenues/stats', { params }),
 };
 

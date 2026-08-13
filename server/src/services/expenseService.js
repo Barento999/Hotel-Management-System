@@ -68,6 +68,41 @@ export const expenseService = {
     return expense;
   },
 
+  async update(id, data) {
+    const existing = await prisma.expense.findUnique({ where: { id } });
+    if (!existing) {
+      throw new Error('Expense not found');
+    }
+
+    const updateData = {};
+    if (data.description !== undefined) updateData.description = data.description;
+    if (data.amount !== undefined) updateData.amount = parseFloat(data.amount);
+    if (data.category !== undefined) updateData.category = data.category;
+    if (data.receiptUrl !== undefined) updateData.receiptUrl = data.receiptUrl;
+    if (data.date) updateData.date = new Date(data.date);
+
+    const expense = await prisma.expense.update({
+      where: { id },
+      data: updateData,
+      include: {
+        branch: { select: { id: true, name: true } },
+        recorder: { select: { id: true, fullName: true, email: true } },
+      },
+    });
+
+    return expense;
+  },
+
+  async remove(id) {
+    const existing = await prisma.expense.findUnique({ where: { id } });
+    if (!existing) {
+      throw new Error('Expense not found');
+    }
+
+    await prisma.expense.delete({ where: { id } });
+    return { message: 'Expense deleted successfully' };
+  },
+
   async getStats(filters = {}) {
     const { startDate, endDate, branchId, category } = filters;
 

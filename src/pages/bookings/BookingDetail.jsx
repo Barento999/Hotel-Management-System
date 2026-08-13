@@ -160,12 +160,12 @@ export default function BookingDetail() {
           <Button variant="outline" leftIcon={Printer} onClick={handlePrint} size="sm">
             Print
           </Button>
-          {booking.status === 'CONFIRMED' && can('RECEPTIONIST') && (
+          {booking.status === 'CONFIRMED' && can('SUPER_ADMIN', 'RECEPTIONIST') && (
             <Button variant="success" leftIcon={LogIn} onClick={handleCheckIn}>
               Check In
             </Button>
           )}
-          {booking.status === 'CHECKED_IN' && can('RECEPTIONIST', 'CASHIER') && (
+          {booking.status === 'CHECKED_IN' && can('SUPER_ADMIN', 'RECEPTIONIST', 'CASHIER') && (
             <Button variant="warning" leftIcon={LogOut} onClick={handleCheckOut}>
               Check Out
             </Button>

@@ -384,12 +384,12 @@ export default function Bookings() {
           <Button variant="ghost" size="sm" onClick={() => openDetail(row)} title="View Details">
             <Eye size={14} />
           </Button>
-          {row.status === 'CONFIRMED' && can('RECEPTIONIST') && (
+          {row.status === 'CONFIRMED' && can('SUPER_ADMIN', 'RECEPTIONIST') && (
             <Button variant="ghost" size="sm" onClick={() => handleCheckIn(row.id)} title="Check In" className="text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50 dark:hover:bg-emerald-900/20">
               <LogIn size={14} />
             </Button>
           )}
-          {row.status === 'CHECKED_IN' && can('RECEPTIONIST', 'CASHIER') && (
+          {row.status === 'CHECKED_IN' && can('SUPER_ADMIN', 'RECEPTIONIST', 'CASHIER') && (
             <Button variant="ghost" size="sm" onClick={() => handleCheckOut(row.id)} title="Check Out" className="text-amber-600 hover:text-amber-700 hover:bg-amber-50 dark:hover:bg-amber-900/20">
               <LogOut size={14} />
             </Button>
@@ -677,12 +677,12 @@ export default function Bookings() {
                 View Full Details
               </Button>
               <div className="flex-1" />
-              {selectedBooking.status === 'CONFIRMED' && can('RECEPTIONIST') && (
+              {selectedBooking.status === 'CONFIRMED' && can('SUPER_ADMIN', 'RECEPTIONIST') && (
                 <Button variant="success" leftIcon={LogIn} onClick={() => handleCheckIn(selectedBooking.id)}>
                   Check In
                 </Button>
               )}
-              {selectedBooking.status === 'CHECKED_IN' && can('RECEPTIONIST', 'CASHIER') && (
+              {selectedBooking.status === 'CHECKED_IN' && can('SUPER_ADMIN', 'RECEPTIONIST', 'CASHIER') && (
                 <Button variant="warning" leftIcon={LogOut} onClick={() => handleCheckOut(selectedBooking.id)}>
                   Check Out
                 </Button>
